@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSBYLFEM9T"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSBYLFEM9T');</script>
+<title>Laziest Player in the NHL: Skating Model, All 351 Forwards · Spreadsheet Sports</title>
+<meta name="description" content="Kaapo Kakko skates less than his role asks for more than any NHL forward, by the NHL&#x27;s tracking data. Search all 351 forwards in my effort model.">
+<link rel="canonical" href="https://spreadsheetsports.com/hockey/laziest.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spreadsheet Sports">
+<meta property="og:title" content="Laziest Player in the NHL: Skating Model, All 351 Forwards · Spreadsheet Sports">
+<meta property="og:description" content="Kaapo Kakko skates less than his role asks for more than any NHL forward, by the NHL&#x27;s tracking data. Search all 351 forwards in my effort model.">
+<meta property="og:url" content="https://spreadsheetsports.com/hockey/laziest.html">
+<meta property="og:image" content="https://spreadsheetsports.com/assets/img/og-hockey.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://spreadsheetsports.com/assets/img/og-hockey.png">
+<meta name="theme-color" content="#08090b">
+<link rel="icon" href="/assets/img/logo-hockey.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=39">
+<script src="/assets/js/site.js?v=40" defer></script>
+<style>
+.lz-def { max-width: 720px; font-size: 15px; margin: 14px 0 0; }
+.lz-stat .lz-big { font: 400 46px/1 var(--display); color: var(--yellow); margin: 10px 0 8px; }
+.lz-stat p { margin: 0; font-size: 14px; }
+.lz-rank { font: 400 34px/1 var(--display); margin: 8px 0 4px; }
+.lz-more { display: grid; gap: 14px; }
+.lz-find { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+.lz-find #find { flex: 1 1 260px; max-width: 420px; }
+#find-clear[hidden] { display: none; }
+#rows .lz-meta { white-space: nowrap; }
+#rows td.num .dim { font-size: 11px; }
+.lz-heat { display: grid; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+.lz-hrow { display: grid; grid-template-columns: 150px repeat(6, minmax(58px, 1fr)); gap: 6px; align-items: stretch; min-width: 540px; }
+.lz-hname { font-weight: 600; font-size: 14px; align-self: center; }
+.lz-cell { border-radius: 6px; padding: 9px 4px; text-align: center; font: 600 13px var(--mono); border: 1px solid var(--line); color: var(--text); }
+.lz-cell.out { opacity: .55; }
+.lz-cell.no { color: var(--dim); background-image: repeating-linear-gradient(45deg, transparent 0 5px, rgba(255,255,255,.05) 5px 10px); }
+.lz-cell.head { border: 0; padding: 0 4px 2px; color: var(--dim); font-size: 11px; }
+.lz-cell.head small { display: block; font-size: 9px; }
+@media (max-width: 560px) { #rows .lz-meta { display: block; font-size: 11px; margin-top: 2px; }
+  .ub-row { grid-template-columns: 22px minmax(0, 1fr) 64px 60px; gap: 8px; } .ub-row .lz-hide { display: none; } .ub-gap { font-size: 22px; }
+  .lz-hrow { grid-template-columns: 112px repeat(6, minmax(50px, 1fr)); min-width: 440px; } .lz-hname { font-size: 12px; } .lz-cell { font-size: 11px; padding: 8px 2px; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Laziest model · NHL forwards</span>
+      <h1 class="display">Who's the laziest<br><span class="hl">player</span> in the NHL?</h1>
+      <p class="lead">Kaapo Kakko. The NHL tracks every stride of every player, and by that tracking data he skates less than his role asks for more than any of the 351 forwards in my model. He has been at or near the very bottom in every season since tracking began, on two different teams.</p>
+      <p class="muted lz-def">"Lazy" here means skating less than your role asks for, by the NHL's tracking data. It isn't a claim about anyone's attitude: tracking can't tell "won't" from "can't".</p>
+      <div class="meta-row"><span><b>351</b> forwards ranked</span><span><b>5</b> seasons of tracking</span><span><b>4,000+</b> player seasons</span><span>Answer: <b>Kaapo Kakko</b></span></div>
+    </div>
+  </section>
+  <section style="padding-top:16px">
+    <div class="wrap grid g2" style="align-items:start">
+      <div class="card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap"><span class="card-label">The bottom five</span><span class="tag red">Effort gap · last 3 seasons</span></div>
+        <div class="ub-row"><span class="ub-n">1</span><span class="ub-name"><a href="/hockey/players/kaapo-kakko/">Kaapo Kakko</a><small>R · SEA · age 25</small></span><span class="ub-r lz-hide"><b>−2.47</b><small>2025-26</small></span><span class="ub-r"><b>−2.60</b><small>this season</small></span><span class="ub-gap">−2.50</span></div><div class="ub-row"><span class="ub-n">2</span><span class="ub-name"><a href="/hockey/players/brock-boeser/">Brock Boeser</a><small>R · VAN · age 29</small></span><span class="ub-r lz-hide"><b>−2.49</b><small>2025-26</small></span><span class="ub-r"><b>−2.27</b><small>this season</small></span><span class="ub-gap">−2.24</span></div><div class="ub-row"><span class="ub-n">3</span><span class="ub-name"><a href="/hockey/players/brady-tkachuk/">Brady Tkachuk</a><small>L · FLA · age 27</small></span><span class="ub-r lz-hide"><b>−2.24</b><small>2025-26</small></span><span class="ub-r"><b>−1.22</b><small>this season</small></span><span class="ub-gap">−2.22</span></div><div class="ub-row"><span class="ub-n">4</span><span class="ub-name"><a href="/hockey/players/matthew-tkachuk/">Matthew Tkachuk</a><small>L · FLA · age 28</small></span><span class="ub-r lz-hide"><b>31 GP</b><small>2025-26</small></span><span class="ub-r"><b>−1.60</b><small>this season</small></span><span class="ub-gap">−2.16</span></div><div class="ub-row"><span class="ub-n">5</span><span class="ub-name"><a href="/hockey/players/tyler-bertuzzi/">Tyler Bertuzzi</a><small>L · CHI · age 31</small></span><span class="ub-r lz-hide"><b>−2.08</b><small>2025-26</small></span><span class="ub-r"><b>−1.64</b><small>this season</small></span><span class="ub-gap">−1.97</span></div>
+        <p class="dim" style="font-size:13px;margin:18px 0 0">Big number = his effort gap: how much he skates compared with what his age and role predict, in standard deviations, over the last three seasons. 0 is normal; negative is less. Two of the bottom four are Tkachuks.</p>
+      </div>
+      <div class="reveal"><div id="video"></div>
+        <p class="muted" style="font-size:14px;margin:14px 2px 0">Watch the model get built, version by version.</p></div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">The answer</span><h2 class="display" style="margin-top:12px">The case for Kaapo Kakko</h2></div>
+        <p class="muted" style="max-width:440px;margin:0">The model can't find him an excuse. He's 25, his power-play time is about average, and his shifts and zone time are normal. To be fair to him: if I only count distance and ignore speed, he drops to sixth.</p></div>
+      <div class="grid g3"><div class="card reveal lz-stat"><span class="card-label">Effort gap</span><div class="lz-big">−2.50</div><p class="muted">The lowest of all 351 forwards. A gap of −2.50 means he skates two and a half standard deviations less than a forward his age, in his role, on his team normally would.</p></div><div class="card reveal lz-stat"><span class="card-label">Bursts over 22 mph last season</span><div class="lz-big">0</div><p class="muted">In 65 games. Connor McDavid had 151.</p></div><div class="card reveal lz-stat"><span class="card-label">Top speed last season</span><div class="lz-big">21.6 mph</div><p class="muted">Bottom 10% of forwards. His bursts over 20 mph per 60 minutes were in the bottom 5%.</p></div><div class="card reveal lz-stat"><span class="card-label">Seasons below −2.0</span><div class="lz-big">5 for 5</div><p class="muted">Every season since tracking began: −2.09, −2.44, −2.48, −2.56, −2.47. He was traded from the Rangers to Seattle in 2024-25, and the number didn't move.</p></div><div class="card reveal lz-stat"><span class="card-label">This season so far</span><div class="lz-big">−2.60</div><p class="muted">In 19 games: last again, out of 388 forwards with at least 8 games.</p></div><div class="card reveal lz-stat"><span class="card-label">What he does well</span><div class="lz-big">40 pts</div><p class="muted">Last season, a better scoring rate than 78% of forwards, and Seattle created more chances with him on the ice (+0.17 expected goals for per 60).</p></div></div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">Every forward</span><h2 class="display" style="margin-top:12px">All 351 forwards, ranked</h2></div>
+        <p class="muted" style="max-width:460px;margin:0">The final model (version 5). #1 skates the least for his role. Search any forward or tap a column to sort.</p></div>
+      <div class="lz-find"><div id="find"></div><button class="btn sm ghost" id="find-clear" hidden>Show the full board</button></div>
+      <div id="rows"></div>
+      <p class="dim" style="font-size:13px;margin:14px 2px 0">Effort gap = how much he skates compared with what his age, ice time, shift length, power-play and penalty-kill time, offensive-zone time and team predict, in standard deviations (0 = normal, negative = less). The final number weights 2023-24, 2024-25 and 2025-26 at 20/30/50 by games played. * = injury-shortened season, counted at half weight; "GP" alone = too few games to count (under 40, or under 10 minutes a game). This season = 2026-27 so far, forwards with 8+ games, not part of the ranking. ES miles/60, top speed and 22+ mph bursts are from 2025-26.</p>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap lz-more">
+      <details class="card lb-every"><summary>The bottom five, season by season</summary>
+        <p class="muted" style="margin:16px 0 18px">Each player's effort gap in every season the NHL has tracked. The darker the red, the less he skated for his role. The model uses 2023-24 to 2025-26 (the bright columns); the older seasons and this season are shown as a check.</p>
+        <div class="lz-heat"><div class="lz-hrow lz-hhead"><span class="lz-hname"></span><span class="lz-cell head out">21-22</span><span class="lz-cell head out">22-23</span><span class="lz-cell head">23-24</span><span class="lz-cell head">24-25</span><span class="lz-cell head">25-26</span><span class="lz-cell head">26-27<small>so far</small></span></div><div class="lz-hrow"><span class="lz-hname">Kaapo Kakko</span><span class="lz-cell out" style="background:rgba(227,20,30,0.70)" title="21-22: −2.09 in 43 GP (NYR)">−2.09</span><span class="lz-cell out" style="background:rgba(227,20,30,0.80)" title="22-23: −2.44 in 82 GP (NYR)">−2.44</span><span class="lz-cell" style="background:rgba(227,20,30,0.81)" title="23-24: −2.48 in 61 GP (NYR)">−2.48</span><span class="lz-cell" style="background:rgba(227,20,30,0.83)" title="24-25: −2.56 in 79 GP (SEA)">−2.56</span><span class="lz-cell" style="background:rgba(227,20,30,0.81)" title="25-26: −2.47 in 65 GP (SEA)">−2.47</span><span class="lz-cell" style="background:rgba(227,20,30,0.84)" title="26-27: −2.60 in 19 GP (SEA)">−2.60</span></div><div class="lz-hrow"><span class="lz-hname">Brock Boeser</span><span class="lz-cell out" style="background:rgba(227,20,30,0.62)" title="21-22: −1.79 in 71 GP (VAN)">−1.79</span><span class="lz-cell out" style="background:rgba(227,20,30,0.56)" title="22-23: −1.59 in 74 GP (VAN)">−1.59</span><span class="lz-cell" style="background:rgba(227,20,30,0.60)" title="23-24: −1.72 in 81 GP (VAN)">−1.72</span><span class="lz-cell" style="background:rgba(227,20,30,0.73)" title="24-25: −2.20 in 75 GP (VAN)">−2.20</span><span class="lz-cell" style="background:rgba(227,20,30,0.81)" title="25-26: −2.49 in 75 GP (VAN)">−2.49</span><span class="lz-cell" style="background:rgba(227,20,30,0.75)" title="26-27: −2.27 in 24 GP (VAN)">−2.27</span></div><div class="lz-hrow"><span class="lz-hname">Brady Tkachuk</span><span class="lz-cell out" style="background:rgba(227,20,30,0.72)" title="21-22: −2.14 in 79 GP (OTT)">−2.14</span><span class="lz-cell out" style="background:rgba(227,20,30,0.69)" title="22-23: −2.03 in 82 GP (OTT)">−2.03</span><span class="lz-cell" style="background:rgba(227,20,30,0.65)" title="23-24: −1.92 in 81 GP (OTT)">−1.92</span><span class="lz-cell" style="background:rgba(227,20,30,0.79)" title="24-25: −2.41 in 72 GP (OTT)">−2.41</span><span class="lz-cell" style="background:rgba(227,20,30,0.74)" title="25-26: −2.24 in 60 GP (OTT)">−2.24</span><span class="lz-cell" style="background:rgba(227,20,30,0.46)" title="26-27: −1.22 in 23 GP (FLA)">−1.22</span></div><div class="lz-hrow"><span class="lz-hname">Matthew Tkachuk</span><span class="lz-cell out" style="background:rgba(227,20,30,0.90)" title="21-22: −2.87 in 82 GP (CGY)">−2.87</span><span class="lz-cell out" style="background:rgba(227,20,30,0.79)" title="22-23: −2.41 in 79 GP (FLA)">−2.41</span><span class="lz-cell" style="background:rgba(227,20,30,0.69)" title="23-24: −2.05 in 80 GP (FLA)">−2.05</span><span class="lz-cell" style="background:rgba(227,20,30,0.79)" title="24-25: −2.39 in 52 GP (FLA), injury season: half weight">−2.39*</span><span class="lz-cell no" style="background:transparent" title="25-26: −2.71 in 31 GP (FLA), too few games to count">31 GP</span><span class="lz-cell" style="background:rgba(227,20,30,0.57)" title="26-27: −1.60 in 23 GP (FLA)">−1.60</span></div><div class="lz-hrow"><span class="lz-hname">Tyler Bertuzzi</span><span class="lz-cell out" style="background:rgba(227,20,30,0.51)" title="21-22: −1.39 in 68 GP (DET)">−1.39</span><span class="lz-cell out" style="background:rgba(227,20,30,0.46)" title="22-23: −1.23 in 50 GP (BOS)">−1.23</span><span class="lz-cell" style="background:rgba(227,20,30,0.60)" title="23-24: −1.74 in 80 GP (TOR)">−1.74</span><span class="lz-cell" style="background:rgba(227,20,30,0.66)" title="24-25: −1.93 in 82 GP (CHI)">−1.93</span><span class="lz-cell" style="background:rgba(227,20,30,0.70)" title="25-26: −2.08 in 79 GP (CHI)">−2.08</span><span class="lz-cell" style="background:rgba(227,20,30,0.58)" title="26-27: −1.64 in 22 GP (CHI)">−1.64</span></div></div>
+        <p class="dim" style="font-size:13px;margin:12px 0 0">Matthew Tkachuk's average over all five tracked seasons is actually lower than Kakko's. But his lowest season (2021-22) is older than the three-season window, he played only 31 games last season, and he's skating more this season. * = injury season, half weight.</p>
+      </details>
+      <details class="card lb-every"><summary>Version by version</summary>
+        <p class="muted" style="margin:16px 0 18px">I built the model one version at a time, each fixing the last one's flaw. Kakko's rank at each step. Versions 1 to 4 rank last season's 395 regular forwards; version 5 ranks the 351 with at least two qualifying seasons.</p>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px"><div class="card" style="padding:14px"><span class="card-label">V1 · Raw distance</span><div class="lz-rank">#59</div><div class="dim" style="font-size:13px">Kakko's rank of 395 · leader: Zach Hyman</div><p class="muted" style="font-size:13px;margin:10px 0 0">Miles skated per 60 minutes. The 10 lowest in the league are all defencemen, who skate less by design, so from version 2 on I only rank forwards.</p></div><div class="card" style="padding:14px"><span class="card-label">V2 · Even strength</span><div class="lz-rank">#24</div><div class="dim" style="font-size:13px">Kakko's rank of 395 · leader: Zach Hyman</div><p class="muted" style="font-size:13px;margin:10px 0 0">Power-play hockey is set-up hockey, so this counts even-strength miles only, compared with the other forwards from the same season.</p></div><div class="card" style="padding:14px"><span class="card-label">V3 · Intensity</span><div class="lz-rank">#10</div><div class="dim" style="font-size:13px">Kakko's rank of 395 · leader: Corey Perry</div><p class="muted" style="font-size:13px;margin:10px 0 0">Distance only measures ground covered, so this adds how often he bursts above 18, 20 and 22 mph, and his top speed. It ends up mostly measuring age.</p></div><div class="card" style="padding:14px"><span class="card-label">V4 · The effort gap</span><div class="lz-rank">#2</div><div class="dim" style="font-size:13px">Kakko's rank of 395 · leader: Brock Boeser</div><p class="muted" style="font-size:13px;margin:10px 0 0">A second model predicts how much a forward should skate from his age and role. The gap is what he actually skates minus that prediction.</p></div><div class="card" style="padding:14px"><span class="card-label">V5 · Trait or slump</span><div class="lz-rank">#1</div><div class="dim" style="font-size:13px">Kakko's rank of 351 · leader: Kaapo Kakko</div><p class="muted" style="font-size:13px;margin:10px 0 0">The last three seasons, weighted 20/30/50 by games played, with injury-shortened seasons at half weight, so one bad year can&#x27;t win it.</p></div></div>
+        <p class="dim" style="font-size:13px;margin:14px 0 0">Alex Ovechkin skated the second-fewest miles per 60 of any forward last season (Zach Hyman was lowest). Once his age (40 last season) and power-play role are counted, he lands at #73 of 351.</p>
+      </details>
+      <details class="card lb-every"><summary>Is it a trait? Does it matter?</summary>
+        <div class="grid g2" style="margin-top:22px;align-items:start">
+          <div class="card"><span class="card-label">It repeats</span>
+            <p class="muted" style="margin:10px 0 0">Comparing every player's effort gap from one season to the next (1,956 pairs), the correlation is 0.83. When I shuffled the seasons between players 10,000 times, the shuffled version never got above 0.09. In other words, if you skated less than your job asked last year, you almost certainly will again. Even 2026-27 after a few weeks already matches last season at 0.82.</p></div>
+          <div class="card"><span class="card-label">The backtest</span>
+            <p class="muted" style="margin:10px 0 12px">A backtest means I went back to past seasons, took the players the model would have called lazy that year, and checked what happened to them the next season, without letting the model see the future.</p>
+            <div class="table-wrap"><table><thead><tr><th>Next season</th><th class="num">Laziest 10%</th><th class="num">Middle</th><th class="num">Top 10%</th></tr></thead><tbody>
+              <tr><td>Ice time change, min/game</td><td class="num">−0.46</td><td class="num">−0.22</td><td class="num">+0.13</td></tr>
+              <tr><td>Minutes cut 2+ a game</td><td class="num">18%</td><td class="num">13%</td><td class="num">11%</td></tr>
+              <tr><td>Changed teams</td><td class="num">30%</td><td class="num">26%</td><td class="num">23%</td></tr>
+            </tbody></table></div>
+            <p class="dim" style="font-size:13px;margin:12px 0 0">The laziest 10% lost about 15 more seconds of ice time a game than the middle group. Coaches notice, but only a little. Top 10% = skated the most for their role. Seasons 2021-22 to 2024-25, outcomes the season after.</p></div>
+          <div class="card"><span class="card-label">Chances against</span>
+            <p class="muted" style="margin:10px 0 0">The forwards who skate the least for their role didn't give up more chances. Their teams' 5-on-5 expected goals against with them on the ice, compared with off it, showed no link to the effort gap (r = 0.03, 1,732 player seasons), and they created slightly more chances for. The "never comes back to help" forward mostly doesn't show up in the data.</p></div>
+          <div class="card"><span class="card-label">Skating isn't scoring</span>
+            <p class="muted" style="margin:10px 0 0">How much a forward skates has almost no connection to how much he scores (r = -0.13 with points per 60). The average forward skated about 10.7 miles for every goal last season; in 2024-25 Ovechkin needed 3.9 for his 44. Over five seasons he's second in goals per mile, behind Leon Draisaitl, and Hyman is sixth. Kakko is in the middle (204th of 399), which is why he's a fair answer rather than a "saves his legs for the net" one.</p></div>
+        </div>
+      </details>
+      <details class="card lb-every"><summary>How the model works</summary>
+        <div class="grid g2" style="margin-top:22px;align-items:start">
+          <div><div class="steps">
+            <div class="step"><div><h3>The data</h3><p>NHL EDGE puck and player tracking: distance per 60 at even strength, on the power play and on the penalty kill; sprint bursts over 18, 20 and 22 mph; top speed; zone time. Plus NHL stats (games, ice time, shifts, power-play and penalty-kill time, age) and public expected-goals data. 2021-22 to 2025-26, plus this season: 4,166 player seasons.</p></div></div>
+            <div class="step"><div><h3>Forwards only</h3><p>For defencemen, skating less mostly reflects style and positioning, and it showed no link to chances against, so they aren't ranked. Every number is compared within forwards from the same season.</p></div></div>
+            <div class="step"><div><h3>The effort score</h3><p>Half even-strength distance per 60, half intensity. Intensity is bursts per 60 (22+ mph counts triple, 20 to 22 double, 18 to 20 once) plus a little top speed.</p></div></div>
+            <div class="step"><div><h3>The effort gap</h3><p>A second model predicts each forward's effort score from his excuses (the table on the right). The gap is his actual score minus the prediction, in standard deviations. The excuses explain only 14% of the differences between forwards; the rest is the player.</p></div></div>
+            <div class="step"><div><h3>Trait, not slump</h3><p>The final number averages the last three seasons, weighted 20/30/50 and by games played. A season with a big drop in games (under 70% of his best other season and under 65 games) counts half. A forward needs two qualifying seasons (40+ games, 10+ minutes a game) and has to be active last season or this one: 351 qualify.</p></div></div>
+          </div></div>
+          <div>
+            <div class="card"><span class="card-label">The excuses</span>
+              <p class="muted" style="margin:10px 0 12px">How much each one moves a forward's expected effort, in standard deviations. Age and power-play time are the big two.</p>
+              <div class="table-wrap"><table><thead><tr><th>Excuse</th><th class="num">Effect</th></tr></thead><tbody><tr><td>+5 years of age</td><td class="num">−0.34</td></tr><tr><td>+10 points of ice time on the power play</td><td class="num">−0.42</td></tr><tr><td>His team skates +0.5 SD more</td><td class="num">+0.17</td></tr><tr><td>+2 minutes of ice time a game</td><td class="num">+0.09</td></tr><tr><td>+10 points of ice time on the penalty kill</td><td class="num">−0.11</td></tr><tr><td>+10 seconds per shift</td><td class="num">−0.13</td></tr><tr><td>+5 points of offensive-zone time</td><td class="num">+0.06</td></tr></tbody></table></div></div>
+            <div class="card" style="margin-top:14px"><span class="card-label">11 versions of the rules</span>
+              <p class="muted" style="margin:10px 0 12px">Kakko is #1 under 9 of them; Zach Hyman is #1 in the other two. Boeser is the only forward in the top 4 under all 11.</p>
+              <div class="table-wrap"><table><thead><tr><th>Rules</th><th class="num">Kakko</th><th class="num">Boeser</th></tr></thead><tbody><tr><td>Main rules: 40+ GP, 10+ min, 2 seasons</td><td class="num"><b>#1</b></td><td class="num">#2</td></tr><tr><td>Stricter: 60+ GP, 12+ min</td><td class="num"><b>#1</b></td><td class="num">#2</td></tr><tr><td>Looser: 20+ GP, 8+ min, 1 season</td><td class="num"><b>#1</b></td><td class="num">#3</td></tr><tr><td>Must qualify in all 3 seasons</td><td class="num"><b>#1</b></td><td class="num">#2</td></tr><tr><td>Injury seasons count in full</td><td class="num"><b>#1</b></td><td class="num">#2</td></tr><tr><td>Height and weight as excuses</td><td class="num"><b>#1</b></td><td class="num">#3</td></tr><tr><td>Bursts weighted by speed tier</td><td class="num"><b>#1</b></td><td class="num">#2</td></tr><tr><td>No top speed</td><td class="num"><b>#1</b></td><td class="num">#3</td></tr><tr><td>Net-front role as an excuse</td><td class="num"><b>#1</b></td><td class="num">#2</td></tr><tr><td>Distance only</td><td class="num"><b>#6</b></td><td class="num">#3</td></tr><tr><td>Distance vs his own top speed</td><td class="num"><b>#9</b></td><td class="num">#4</td></tr></tbody></table></div></div>
+            <div class="card" style="margin-top:14px"><span class="card-label">Caveats</span>
+              <ul class="muted" style="margin:10px 0 0;padding-left:18px;line-height:1.7">
+                <li>Tracking can't tell "won't" from "can't". Bursts and top speed are partly skating ability, and Kakko's #1 leans on them: on distance alone he's sixth, and Hyman is first.</li>
+                <li>Players who live in front of the net (Hyman, the Tkachuks) skate less by job description. Adding a net-front control barely changed the list.</li>
+                <li>The excuses don't include line role, linemates or the coach's system beyond how much the whole team skates.</li>
+                <li>Matthew Tkachuk is ranked without a qualifying 2025-26 (31 games).</li>
+              </ul>
+              <p class="dim" style="font-size:13px;margin:14px 0 0">Sources: NHL EDGE tracking and the NHL stats API; on-ice expected goals from MoneyPuck.</p></div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">More models</span><h2 class="display" style="margin-top:12px">Keep digging</h2></div></div>
+      <div class="grid g3">
+        <a class="card reveal" href="/hockey/overrated.html" style="display:block"><span class="card-label">Most overrated</span><h3 style="margin:10px 0 6px">The experts vs the data →</h3><p class="muted" style="margin:0">Which players the experts rank far higher than what they did on the ice, on every team.</p></a>
+        <a class="card reveal" href="/hockey/unluckiest.html" style="display:block"><span class="card-label">Unluckiest player ever</span><h3 style="margin:10px 0 6px">The bounces that went wrong</h3><p class="muted" style="margin:0">The career where the bounces, the dynasties and the timing went against him the most.</p></a>
+        <a class="card reveal" href="/hockey/luckiest.html" style="display:block"><span class="card-label">Luckiest player ever</span><h3 style="margin:10px 0 6px">The Cups he didn't earn</h3><p class="muted" style="margin:0">The career that got the most Stanley Cups its own play didn't earn.</p></a>
+      </div>
+    </div>
+  </section>
+  <section id="newsletter"><div class="wrap"><div class="card news reveal">
+    <div><span class="eyebrow">The newsletter</span><h2 class="display" style="margin:12px 0 10px">The numbers that didn't make the video</h2>
+      <p class="muted" style="margin:0 0 16px">Extra charts, cut segments and tracker updates between videos. Free.</p>
+      <a class="btn red" id="sub-page" href="https://www.youtube.com/@spreadsheetsportshockey?sub_confirmation=1" target="_blank" rel="noopener">▶&nbsp; Subscribe on YouTube</a></div>
+    <div id="nl-page"></div></div></div></section>
+</main>
+<script src="/assets/js/hockey-laziest.js?v=1" defer></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 // Spreadsheet Sports — shared site code (no dependencies)
 const SS = (() => {
-  const DATA_V = 10;   // bump after re-exporting data/*.json so browsers refetch
+  const DATA_V = 11;   // bump after re-exporting data/*.json so browsers refetch
   // /hockey/* pages get the hockey channel, logo and nav; everything else is the NBA site
   const HOCKEY = location.pathname.startsWith("/hockey");
   const YT_CHANNEL = HOCKEY ? "https://www.youtube.com/@spreadsheetsportshockey" : "https://www.youtube.com/@spreadsheetsportsanalytics";
@@ -51,7 +51,8 @@ const SS = (() => {
        ["/hockey/underrated.html", "Most underrated", "Impact vs the experts, every team"],
        ["/hockey/overrated.html", "Most overrated", "The experts vs the data, every team"],
        ["/hockey/unluckiest.html", "Unluckiest player ever", "The careers the bounces went against"],
-       ["/hockey/luckiest.html", "Luckiest player ever", "The most Cups a career didn't earn"]]
+       ["/hockey/luckiest.html", "Luckiest player ever", "The most Cups a career didn't earn"],
+       ["/hockey/laziest.html", "Laziest player", "Who skates least for his role, all 351 forwards"]]
     : [["/models/mvp.html", "MVP tracker", "2027 MVP odds for every projected starter"],
        ["/models/title.html", "Title odds", "All 30 teams, 10,000 simulated seasons"],
        ["/models/roy.html", "Rookie of the Year", "2027 odds for every rookie"],
@@ -156,7 +157,10 @@ const SS = (() => {
     const render = () => {
       const val = (r, c) => (c.sortVal ? c.sortVal(r) : r[c.key]);
       const col = cols.find((c) => c.key === key);
-      const sorted = [...rows].sort((a, b) => { const x = val(a, col), y = val(b, col); return (x > y ? 1 : x < y ? -1 : 0) * d; });
+      // missing values (null / undefined) always sort last, whichever way the column is sorted
+      const sorted = [...rows].sort((a, b) => { const x = val(a, col), y = val(b, col);
+        if (x == null || y == null) return (x == null) - (y == null);
+        return (x > y ? 1 : x < y ? -1 : 0) * d; });
       const list = shown ? sorted.slice(0, shown) : sorted;
       el.innerHTML = `<div class="table-wrap"><table><thead><tr>${cols.map((c) => `<th class="${c.num ? "num" : ""}" data-k="${c.key}" ${c.key === key ? `aria-sort="${d > 0 ? "ascending" : "descending"}"` : ""}>${c.label}</th>`).join("")}</tr></thead>
         <tbody>${list.map((r) => `<tr>${cols.map((c) => `<td class="${c.num ? "num" : ""}">${c.fmt ? c.fmt(r) : esc(r[c.key])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>

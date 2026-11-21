@@ -1,5 +1,15 @@
 [
  {
+  "id": "rnFMQ_p8oRw",
+  "title": "I Built a Model to Find the Laziest Player in the NHL",
+  "kind": "Model",
+  "sport": "hockey",
+  "date": "2026-12-01",
+  "publishAt": "2026-12-01T20:45:00Z",
+  "blurb": "The NHL tracks every stride. Five seasons of skating data, built one version at a time, to find the forward who skates least for his role.",
+  "page": "/hockey/laziest.html"
+ },
+ {
   "id": "FvjcdYG71DE",
   "title": "I Built a Model to Find the Luckiest NHL Player Ever",
   "kind": "Model",
