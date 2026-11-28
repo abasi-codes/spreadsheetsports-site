@@ -1,9 +1,9 @@
 {
-"updated":"2026-11-28T18:28:32Z",
-"hash":"5ac1d01e388bc3fc",
+"updated":"2026-11-28T22:06:25Z",
+"hash":"193e2d3377017a39",
 "nhl":{
 "date":"2026-11-28",
-"games":[{"start":"2026-11-28T21:00:00Z","state":"pre","home":"VGK","away":"MTL"},{"start":"2026-11-28T23:00:00Z","state":"pre","home":"FLA","away":"TBL"},{"start":"2026-11-29T00:00:00Z","state":"pre","home":"DET","away":"NSH"},{"start":"2026-11-29T00:00:00Z","state":"pre","home":"NJD","away":"WPG"},{"start":"2026-11-29T00:00:00Z","state":"pre","home":"NYR","away":"CGY"},{"start":"2026-11-29T00:00:00Z","state":"pre","home":"PIT","away":"TOR"},{"start":"2026-11-29T00:00:00Z","state":"pre","home":"CAR","away":"OTT"},{"start":"2026-11-29T00:00:00Z","state":"pre","home":"STL","away":"WSH"},{"start":"2026-11-29T00:30:00Z","state":"pre","home":"PHI","away":"NYI"},{"start":"2026-11-29T01:00:00Z","state":"pre","home":"DAL","away":"UTA"},{"start":"2026-11-29T02:00:00Z","state":"pre","home":"COL","away":"SJS"},{"start":"2026-11-29T02:00:00Z","state":"pre","home":"LAK","away":"ANA"},{"start":"2026-11-29T03:00:00Z","state":"pre","home":"SEA","away":"EDM"}],
+"games":[{"start":"2026-11-28T21:00:00Z","state":"in","home":"VGK","away":"MTL"},{"start":"2026-11-28T23:00:00Z","state":"pre","home":"FLA","away":"TBL"},{"start":"2026-11-29T00:00:00Z","state":"pre","home":"DET","away":"NSH"},{"start":"2026-11-29T00:00:00Z","state":"pre","home":"NJD","away":"WPG"},{"start":"2026-11-29T00:00:00Z","state":"pre","home":"NYR","away":"CGY"},{"start":"2026-11-29T00:00:00Z","state":"pre","home":"PIT","away":"TOR"},{"start":"2026-11-29T00:00:00Z","state":"pre","home":"CAR","away":"OTT"},{"start":"2026-11-29T00:00:00Z","state":"pre","home":"STL","away":"WSH"},{"start":"2026-11-29T00:30:00Z","state":"pre","home":"PHI","away":"NYI"},{"start":"2026-11-29T01:00:00Z","state":"pre","home":"DAL","away":"UTA"},{"start":"2026-11-29T02:00:00Z","state":"pre","home":"COL","away":"SJS"},{"start":"2026-11-29T02:00:00Z","state":"pre","home":"LAK","away":"ANA"},{"start":"2026-11-29T03:00:00Z","state":"pre","home":"SEA","away":"EDM"}],
 "next":null,
 "cards":1061
 },
@@ -11,6 +11,6 @@
 "date":"2026-11-28",
 "games":[{"start":"2026-11-28T22:00Z","state":"pre","home":"WAS","away":"ORL"},{"start":"2026-11-28T23:00Z","state":"pre","home":"CHA","away":"BKN"},{"start":"2026-11-29T01:00Z","state":"pre","home":"CHI","away":"IND"},{"start":"2026-11-29T01:00Z","state":"pre","home":"MIL","away":"OKC"},{"start":"2026-11-29T01:30Z","state":"pre","home":"HOU","away":"PHI"}],
 "next":null,
-"cards":666
+"cards":611
 }
 }
