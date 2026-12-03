@@ -1,13 +1,222 @@
 [
  {
-  "id": "rnFMQ_p8oRw",
-  "title": "I Built a Model to Find the Laziest Player in the NHL",
-  "kind": "Model",
+  "id": "2aGOU-6lTdE",
+  "title": "Gavin McKenna May Already be the Best Player on the Toronto Maple Leafs",
+  "kind": "Deep Dive",
+  "sport": "hockey",
+  "date": "2026-12-03",
+  "publishAt": "2026-12-03T01:23:27Z",
+  "blurb": "The deep stats on Gavin McKenna's rookie season, and the case that he's already Toronto's best player."
+ },
+ {
+  "id": "HPItxafOPOs",
+  "title": "Kevin Durant Barely Moves Now. Somehow, He's More Efficient Than Ever.",
+  "kind": "Deep Dive",
+  "date": "2026-12-02",
+  "publishAt": "2026-12-02T16:03:04Z",
+  "blurb": "Kevin Durant covers less ground than almost anyone in the league, yet his efficiency keeps climbing. How he's pulling it off."
+ },
+ {
+  "id": "31z_8Pgk8oc",
+  "title": "Edvinsson Just Signed a $9.5M Offer Sheet. Will Detroit Match?",
+  "kind": "Deep Dive",
   "sport": "hockey",
   "date": "2026-12-01",
-  "publishAt": "2026-12-01T20:45:00Z",
-  "blurb": "The NHL tracks every stride. Five seasons of skating data, built one version at a time, to find the forward who skates least for his role.",
-  "page": "/hockey/laziest.html"
+  "publishAt": "2026-12-01T22:19:25Z",
+  "blurb": "Simon Edvinsson signed a $9.5M offer sheet. What he's worth, what it would cost Detroit, and whether they should match."
+ },
+ {
+  "id": "6Q-9WtNkCvw",
+  "title": "We've Never Seen Winning Impact Like Wemby",
+  "kind": "Model",
+  "date": "2026-12-01",
+  "publishAt": "2026-12-01T15:47:34Z",
+  "blurb": "What happens to the Spurs when Wemby sits? His on/off winning impact, measured against the biggest seasons in league history."
+ },
+ {
+  "id": "ZslOA4BXjds",
+  "title": "Cutter Gauthier Just Broke a 108-Year-Old Record. In Only 9 Games.",
+  "kind": "Deep Dive",
+  "sport": "hockey",
+  "date": "2026-12-01",
+  "publishAt": "2026-12-01T01:10:30Z",
+  "blurb": "Cutter Gauthier broke a 108-year-old record in only 9 games. How far ahead of history he really is."
+ },
+ {
+  "id": "EYg4LMNwbsM",
+  "title": "Wemby Just Broke a Single-Season Record. In Only 20 Games.",
+  "kind": "Deep Dive",
+  "date": "2026-11-30",
+  "publishAt": "2026-11-30T05:31:28Z",
+  "blurb": "A single-season record, broken just 20 games into the year, and how far ahead of history Wemby already is."
+ },
+ {
+  "id": "79M0Vv01uEc",
+  "title": "I Built a Model to Find the Most Average NHL Player",
+  "kind": "Model",
+  "sport": "hockey",
+  "date": "2026-11-29",
+  "publishAt": "2026-11-29T15:35:34Z",
+  "blurb": "Not the best, not the worst: a model that finds the most statistically average player in the NHL right now."
+ },
+ {
+  "id": "w9OVib5_rxg",
+  "title": "Luka vs Wemby Was Never Close",
+  "kind": "Film Breakdown",
+  "date": "2026-11-29",
+  "publishAt": "2026-11-29T03:00:27Z",
+  "blurb": "Spurs 99, Lakers 96. The film from the battle of the MVP favourites, and who has the edge in the race now."
+ },
+ {
+  "id": "7XH3cLuUV5g",
+  "title": "Why The NBA is Insanely Well Designed",
+  "kind": "Deep Dive",
+  "date": "2026-11-28",
+  "publishAt": "2026-11-28T15:54:15Z",
+  "blurb": "The business of the NBA: how the league is built, and why the design works so well."
+ },
+ {
+  "id": "zjiGNribNhQ",
+  "title": "Why Pettersson and J.T. Miller Hate Each Other",
+  "kind": "Deep Dive",
+  "sport": "hockey",
+  "date": "2026-11-27",
+  "publishAt": "2026-11-27T23:56:48Z",
+  "blurb": "The Elias Pettersson and J.T. Miller feud: what went wrong in Vancouver, on and off the ice."
+ },
+ {
+  "id": "A8VzOX390lk",
+  "title": "LeBron James Can't Stop Breaking Records",
+  "kind": "Deep Dive",
+  "date": "2026-11-26",
+  "publishAt": "2026-11-26T22:33:18Z",
+  "blurb": "The records LeBron James keeps adding this late in his career, and how they stack up against everyone else's."
+ },
+ {
+  "id": "BQ3WZqxRQ8A",
+  "title": "I Built a Model to Find Out How the NHL Survives in Small Markets",
+  "kind": "Model",
+  "sport": "hockey",
+  "date": "2026-11-25",
+  "publishAt": "2026-11-25T14:33:02Z",
+  "blurb": "The business of the NHL: how small-market teams survive, measured in numbers."
+ },
+ {
+  "id": "kAXr2XjGFGA",
+  "title": "I Built a Model to Find The True Impact of LaMelo Ball",
+  "kind": "Model",
+  "date": "2026-11-24",
+  "publishAt": "2026-11-24T22:21:28Z",
+  "blurb": "LaMelo Ball's real impact on winning, separated from the highlights, one model version at a time."
+ },
+ {
+  "id": "JJCsq9Wox9c",
+  "title": "I Built a Model to Find Out Who Won the Dylan Larkin Trade",
+  "kind": "Model",
+  "sport": "hockey",
+  "date": "2026-11-23",
+  "publishAt": "2026-11-23T17:38:38Z",
+  "blurb": "Dylan Larkin to Montreal: a model scores both sides of the trade to find who really won."
+ },
+ {
+  "id": "siNhreblwKg",
+  "title": "Wemby is Doing Things We Have Never Seen Before",
+  "kind": "Deep Dive",
+  "date": "2026-11-23",
+  "publishAt": "2026-11-23T01:42:12Z",
+  "blurb": "A 50-point night in under 32 minutes. How rare Wemby's game really was, against every big night in league history."
+ },
+ {
+  "id": "Bq1zkTjP17U",
+  "title": "I Built a Model to Find Out If the NHL's Goalie Crisis Is Real",
+  "kind": "Model",
+  "sport": "hockey",
+  "date": "2026-11-21",
+  "publishAt": "2026-11-21T16:45:12Z",
+  "blurb": "Is the NHL really running out of good goalies? Decades of goaltending data, tested properly."
+ },
+ {
+  "id": "V8jwN9DxwDQ",
+  "title": "I Built a Model to Find the NBA Player With the Most Gravity",
+  "kind": "Model",
+  "date": "2026-11-21",
+  "publishAt": "2026-11-21T01:11:32Z",
+  "blurb": "Who bends a defence the most just by standing there? A model built to measure gravity across the league."
+ },
+ {
+  "id": "-s2eRbZ_QO8",
+  "title": "Quentin Grimes Did Something the Math Says Should Never Happen",
+  "kind": "Film Breakdown",
+  "date": "2026-11-18",
+  "publishAt": "2026-11-18T22:05:19Z",
+  "blurb": "Quentin Grimes's 47-point night on film, and how unlikely the math says it was."
+ },
+ {
+  "id": "NKo-U5lRHwg",
+  "title": "Toronto Blamed Mitch Marner. Now Look at Them.",
+  "kind": "Deep Dive",
+  "sport": "hockey",
+  "date": "2026-11-18",
+  "publishAt": "2026-11-18T21:30:02Z",
+  "blurb": "Toronto blamed Mitch Marner for the playoff exits. What's happened to the Leafs since he left."
+ },
+ {
+  "id": "Sl8ihUjH86M",
+  "title": "I Built a Model to Find Out How Rare This Was",
+  "kind": "Model",
+  "date": "2026-11-17",
+  "publishAt": "2026-11-17T01:24:15Z",
+  "blurb": "Klay Thompson's perfect quarter, broken down, and a model that asks how rare it really was."
+ },
+ {
+  "id": "IzVG9TdRpIk",
+  "title": "I Built a Model to Find the Best 3&D Player of All Time",
+  "kind": "Model",
+  "date": "2026-11-14",
+  "publishAt": "2026-11-14T18:35:10Z",
+  "blurb": "Every great 3-and-D career, scored on both ends, to find the best of all time."
+ },
+ {
+  "id": "wDFcyArytYU",
+  "title": "Jalen Brunson Was Never Supposed to Be the King of New York",
+  "kind": "Documentary",
+  "date": "2026-11-13",
+  "publishAt": "2026-11-13T22:21:01Z",
+  "blurb": "Undersized, overlooked and passed on. How Jalen Brunson became the King of New York."
+ },
+ {
+  "id": "Q0jgT2PE5us",
+  "title": "Is Connor Mcdavid the best player not to win a Stanley Cup?",
+  "kind": "Model",
+  "sport": "hockey",
+  "date": "2026-11-12",
+  "publishAt": "2026-11-12T21:27:35Z",
+  "blurb": "Every great career without a Stanley Cup, compared, to find where Connor McDavid really ranks."
+ },
+ {
+  "id": "Rm17a1l-8Zs",
+  "title": "Most Improved Player Winners Usually Get Worse. Here's Why.",
+  "kind": "Model",
+  "date": "2026-11-09",
+  "publishAt": "2026-11-09T22:25:31Z",
+  "blurb": "Most Improved Player winners usually take a step back the next year. The numbers behind the curse."
+ },
+ {
+  "id": "l77BirCtwyw",
+  "title": "The Day Mario Lemieux Reached Perfection",
+  "kind": "Documentary",
+  "sport": "hockey",
+  "date": "2026-11-07",
+  "publishAt": "2026-11-07T13:50:03Z",
+  "blurb": "December 31, 1988: five goals, five different ways. The night Mario Lemieux reached perfection."
+ },
+ {
+  "id": "_AvGzqJ3yn0",
+  "title": "I Built a Model to Find the Luckiest NBA Player Ever",
+  "kind": "Model",
+  "date": "2026-11-07",
+  "publishAt": "2026-11-07T01:45:00Z",
+  "blurb": "The career that got the most rings it didn't earn: every finished NBA career, built one version at a time."
  },
  {
   "id": "FvjcdYG71DE",

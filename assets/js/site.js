@@ -1,6 +1,6 @@
 // Spreadsheet Sports — shared site code (no dependencies)
 const SS = (() => {
-  const DATA_V = 11;   // bump after re-exporting data/*.json so browsers refetch
+  const DATA_V = 12;   // bump after re-exporting data/*.json so browsers refetch
   // /hockey/* pages get the hockey channel, logo and nav; everything else is the NBA site
   const HOCKEY = location.pathname.startsWith("/hockey");
   const YT_CHANNEL = HOCKEY ? "https://www.youtube.com/@spreadsheetsportshockey" : "https://www.youtube.com/@spreadsheetsportsanalytics";
@@ -67,7 +67,8 @@ const SS = (() => {
   const NAV = [["Players", `${P}/players/`, HOCKEY ? "Stats, scores and roles for every NHL player" : "Stats and what every player is best at"],
                ["Teams", HOCKEY ? "/hockey/cup.html" : "/teams/", HOCKEY ? "All 32 teams and their Cup odds" : "All 30 teams, rosters and title odds"],
                ["Leaders", `${P}/leaders/`, HOCKEY ? "Points, 5v5 defense, goalies · every player" : "Who's best at scoring, passing, defense"],
-               ["Lines", `${P}/lines/`, "Tonight's player lines and how often they've hit"]];
+               ["Lines", `${P}/lines/`, "Tonight's player lines and how often they've hit"],
+               ["Shop", "https://shop.spreadsheetsports.com/", "Tees, hoodies and hats from the channel"]];
   const NL_HREF = HOCKEY ? "/hockey/#newsletter" : "/#newsletter";
   const path = location.pathname;
   const navOn = (u) => (u === "/teams/" ? path.startsWith("/teams/") : u === "/hockey/cup.html" ? path === u : path.startsWith(u));
