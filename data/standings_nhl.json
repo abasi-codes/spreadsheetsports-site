@@ -1,8 +1,8 @@
 {
-"updated":"2026-12-03T12:51:53Z",
-"hash":"dfa1f3f8ba5b9b70",
+"updated":"2026-12-03T17:12:52Z",
+"hash":"79fe0562caca562d",
 "season":"2026-27",
-"date":"2026-12-02",
+"date":"2026-12-03",
 "teams":[
 {"t":"CAR","name":"Carolina Hurricanes","short":"Hurricanes","conf":"Eastern","div":"Metropolitan","divseq":1,"confseq":1,"wc":0,"gp":27,"w":21,"l":3,"otl":3,"pts":45,"pp":0.833,"gf":111,"ga":58,"diff":53,"l10":"9-0-1","strk":"W5"},
 {"t":"MIN","name":"Minnesota Wild","short":"Wild","conf":"Western","div":"Central","divseq":1,"confseq":1,"wc":0,"gp":30,"w":19,"l":5,"otl":6,"pts":44,"pp":0.733,"gf":108,"ga":73,"diff":35,"l10":"6-2-2","strk":"W1"},
