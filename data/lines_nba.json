@@ -1,13 +1,13 @@
 {
-"updated":"2026-12-03T12:51:53Z",
-"hash":"cc4d2bec87f623d0",
+"updated":"2026-12-04T00:54:03Z",
+"hash":"76673f9f07adffc1",
 "v":1,
 "sport":"nba",
 "slate_date":"2026-12-03",
 "sample":"Last two seasons (2025-26 and 2026-27), regular season, play-in and playoffs.",
 "prices":null,
 "games":[
-{"id":"401910086","start":"2026-12-04T00:30Z","state":"pre","detail":"12/3 - 7:30 PM EST","home":"MIA","away":"WAS","hs":0,"as":0},
+{"id":"401910086","start":"2026-12-04T00:30Z","state":"in","detail":"5:11 - 1st","home":"MIA","away":"WAS","hs":13,"as":18},
 {"id":"401910087","start":"2026-12-04T01:00Z","state":"pre","detail":"12/3 - 8:00 PM EST","home":"CHI","away":"CLE","hs":0,"as":0},
 {"id":"401910089","start":"2026-12-04T03:00Z","state":"pre","detail":"12/3 - 10:00 PM EST","home":"POR","away":"UTA","hs":0,"as":0}
 ],
@@ -44,7 +44,7 @@
 "4683750":{"n":"Jordan Hawkins","t":"CHI","href":"/players/jordan-hawkins/","inj":null},
 "4431687":{"n":"Patrick Williams","t":"CHI","href":"/players/patrick-williams/","inj":null},
 "4066650":{"n":"Zach Collins","t":"CHI","href":"/players/zach-collins/","inj":null},
-"3992":{"n":"James Harden","t":"CLE","href":"/players/james-harden/","inj":"Day-To-Day"},
+"3992":{"n":"James Harden","t":"CLE","href":"/players/james-harden/","inj":null},
 "3908809":{"n":"Donovan Mitchell","t":"CLE","href":"/players/donovan-mitchell/","inj":null},
 "4066328":{"n":"Jarrett Allen","t":"CLE","href":"/players/jarrett-allen/","inj":null},
 "4576087":{"n":"Peyton Watson","t":"CLE","href":"/players/peyton-watson/","inj":null},
