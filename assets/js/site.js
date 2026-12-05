@@ -242,6 +242,7 @@ const SS = (() => {
   function boot() {
     chrome(); requestAnimationFrame(reveal);
     if (/^\/(hockey\/)?players\/[^/]+\/$/.test(path)) lazy("/assets/js/season-live.js?v=3");
+    if (path === "/hockey/leaders/" || path === "/hockey/leaders/index.html") lazy("/assets/js/live-board.js?v=1");
     if (path.startsWith("/teams/") || path.startsWith("/hockey/cup")) lazy("/assets/js/standings.js?v=5");
     $$("[data-nl]").forEach((el) => newsletter(el, { compact: el.dataset.nl === "compact", note: el.dataset.note }));
     // "Popular" chips stay on one line: drop names from the end until the row fits (re-checked on resize)

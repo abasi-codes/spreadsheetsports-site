@@ -87,9 +87,18 @@ def nhl_season(end_year, log=print):
     sid = f"{end_year - 1}{end_year}"
     q = f"?limit=-1&cayenneExp=seasonId={sid}%20and%20gameTypeId=2"
     base = "https://api.nhle.com/stats/rest/en/"
-    summ = get_json(base + "skater/summary" + q)["data"]
-    real = {r["playerId"]: r for r in get_json(base + "skater/realtime" + q)["data"]}
-    goal = get_json(base + "goalie/summary" + q)["data"]
+    # the stats API caps every response at 100 rows (limit=-1 is ignored since Nov 2026): page through with start=
+    def every(path):
+        rows, start = [], 0
+        while True:
+            d = get_json(base + path + q.replace("limit=-1", f"limit=100&start={start}"))
+            rows += d["data"]
+            start += 100
+            if not d["data"] or start >= (d.get("total") or 0):
+                return rows
+    summ = every("skater/summary")
+    real = {r["playerId"]: r for r in every("skater/realtime")}
+    goal = every("goalie/summary")
     by_id = {p["id"]: p["s"] for p in json.load(open(os.path.join(DATA, "hockey_metrics.json")))["players"]}
     site = _site_index("hockey_search.json")
     team = lambda x: (x or "").split(",")[-1].strip()     # traded players list every team; the last is the current one
