@@ -43,7 +43,7 @@ const SS = (() => {
   const thumb = (id, q = "maxresdefault") => `https://i.ytimg.com/vi/${id}/${q}.jpg`;
   const fmtDate = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 
-  // Global nav, same shape for both sports: sport switch · Players · Teams · Leaders · Lines · Predictions ▾ · Subscribe.
+  // Global nav, same shape for both sports: sport switch · Stats · Standings · Lines · Shop · Predictions ▾ · Subscribe.
   // Newsletter + social icons live in the footer (one ask per page; the page itself carries at most one signup).
   const PRED = HOCKEY
     ? [["/hockey/mvp.html", "NHL MVP odds", "2027 Hart odds for every candidate, 10,000 seasons"],
@@ -64,14 +64,14 @@ const SS = (() => {
        ["/models/no3.html", "No 3-point line", "Every playoff game since 1980, re-scored"],
        ["/models/contract.html", "Contract years", "Do players play better when they're due?"]];
   const P = HOCKEY ? "/hockey" : "";
-  const NAV = [["Players", `${P}/players/`, HOCKEY ? "Stats, scores and roles for every NHL player" : "Stats and what every player is best at"],
-               ["Teams", HOCKEY ? "/hockey/cup.html" : "/teams/", HOCKEY ? "All 32 teams and their Cup odds" : "All 30 teams, rosters and title odds"],
-               ["Leaders", `${P}/leaders/`, HOCKEY ? "Points, 5v5 defense, goalies · every player" : "Who's best at scoring, passing, defense"],
+  // "Players" is the leaders page (player search on top); the old /players/ index redirects there, profiles stay at /players/<slug>/
+  const NAV = [["Stats", `${P}/leaders/`, HOCKEY ? "Search any NHL player · points, 5v5 defense and goalie leaders" : "Search any player · who's best at scoring, passing, defense"],
+               ["Standings", HOCKEY ? "/hockey/cup.html" : "/teams/", HOCKEY ? "Standings for all 32 teams and their Cup odds" : "Standings, rosters and title odds for all 30 teams"],
                ["Lines", `${P}/lines/`, "Tonight's player lines and how often they've hit"],
                ["Shop", "https://shop.spreadsheetsports.com/", "Tees, hoodies and hats from the channel"]];
   const NL_HREF = HOCKEY ? "/hockey/#newsletter" : "/#newsletter";
   const path = location.pathname;
-  const navOn = (u) => (u === "/teams/" ? path.startsWith("/teams/") : u === "/hockey/cup.html" ? path === u : path.startsWith(u));
+  const navOn = (u) => (u === "/teams/" ? path.startsWith("/teams/") : u === "/hockey/cup.html" ? path === u : u === `${P}/leaders/` ? path.startsWith(u) || path.startsWith(`${P}/players/`) : path.startsWith(u));
   const predOn = !NAV.some(([, u]) => navOn(u)) && (PRED.some(([u]) => path === u) || path === "/models/");
   // on a Lines page the switch jumps to the other sport's Lines page, everywhere else to that sport's home
   const LINES = /^\/(hockey\/)?lines\//.test(path);
@@ -242,7 +242,7 @@ const SS = (() => {
   function boot() {
     chrome(); requestAnimationFrame(reveal);
     if (/^\/(hockey\/)?players\/[^/]+\/$/.test(path)) lazy("/assets/js/season-live.js?v=3");
-    if (path.startsWith("/teams/") || path.startsWith("/hockey/cup")) lazy("/assets/js/standings.js?v=3");
+    if (path.startsWith("/teams/") || path.startsWith("/hockey/cup")) lazy("/assets/js/standings.js?v=5");
     $$("[data-nl]").forEach((el) => newsletter(el, { compact: el.dataset.nl === "compact", note: el.dataset.note }));
     // "Popular" chips stay on one line: drop names from the end until the row fits (re-checked on resize)
     const fitQuick = () => $$(".quick").forEach((nav) => {

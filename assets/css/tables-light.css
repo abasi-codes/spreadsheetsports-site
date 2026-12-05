@@ -1,0 +1,114 @@
+/* Light "stats sheet" look for the standings and stats TABLES only (NBA + NHL).
+   Loaded only on: /leaders/**, /hockey/leaders/**, /teams/ and /hockey/cup.html (after site.css).
+   The rest of each page keeps the site's normal dark look (user, Dec 5 2026: "leave the tables as updated,
+   the rest of the page as it was before").
+   Colours and font follow NHL.com's own stats/standings tables (its public theme tokens, Dec 2026):
+     font Inter · text #121212 / #555555 / #666666 · borders #E0E0E0 / #E8E8E8 · zebra #FAFAFA
+     sorted column #CCEEFF (header) / #EBF8FF + #DBF3FF (cells) · links #0055E9 (hover #004DD3)
+     green/red goal differential = NHL.com's #349431 / #E51C00, darkened to #287A26 / #C81A00 so they pass 4.5:1. */
+
+/* every table on these pages lives in one of these wrappers: they become white "sheets" */
+.stat-scroll, .table-wrap {
+  --line: #e8e8e8;
+  --line-2: #e0e0e0;
+  --text: #121212;
+  --muted: #555555;
+  --dim: #666666;
+  --link: #0055e9; --link-hover: #004dd3;
+  --hi-head: #cceeff; --hi-cell: #ebf8ff; --hi-cell-z: #dbf3ff; --zebra: #fafafa;
+  --panel: #ffffff; --panel-2: #fafafa; --yellow: #0055e9;   /* site.css sticky cells use these */
+  color-scheme: light;
+  background: #fff;
+  color: #121212;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+}
+.stat-scroll ::selection, .table-wrap ::selection { background: #cceeff; color: #121212; }
+.stat-scroll :focus-visible, .table-wrap :focus-visible { outline-color: var(--link); }
+
+/* ---------- the tables: NHL.com stats sheet ---------- */
+.stat-table, .st-tbl { font: 400 14px/1.35 "Inter", Arial, sans-serif; font-variant-numeric: tabular-nums; color: #121212; }
+.stat-table th, .stat-table td, .st-tbl th, .st-tbl td { border-bottom: 1px solid var(--line); padding-top: 12px; padding-bottom: 12px; background: #fff; }
+.stat-table .num, .st-tbl .num, .stat-table td, .st-tbl td { font-family: "Inter", Arial, sans-serif; }
+/* header: bold dark grey, mixed case, white */
+.stat-table thead th, .st-tbl thead th, .lx-table thead th button.sort, .stat-table th .sort {
+  font: 700 12px/1.25 "Inter", Arial, sans-serif; letter-spacing: 0; text-transform: none; color: #2f2f2f;
+}
+.stat-table thead th, .st-tbl thead th { background: #fff; border-bottom: 1px solid #cfcfcf; vertical-align: bottom; }
+.lx-table thead th button small { font: 500 11px "Inter", Arial, sans-serif; color: #666; }
+/* zebra rows (sticky first column follows the row colour) */
+.stat-table tbody tr:nth-child(even) > *, .st-tbl tbody tr:nth-child(even) > * { background: var(--zebra); }
+.stat-table tbody tr:hover > *, .st-tbl tbody tr:hover > * { background: #f2f2f2; }
+.stat-table tbody th, .st-tbl tbody th { color: #121212; font: 600 14px "Inter", Arial, sans-serif; }
+.stat-table a, .st-tbl a { color: #121212; }
+.stat-table td a:hover, .stat-table th a:hover, .st-tbl .st-team a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+.stat-table tr > :first-child, .lb-table .pl-col, .lb-table tbody th, .lx-table .pl-col, .st-tbl .st-team { box-shadow: 1px 0 0 var(--line-2); }
+.lx-table .rk, .lb-table td:first-child { color: #666; }
+.stat-table .role-td { color: #555; }
+.lx-table tbody th small { color: #666; }
+
+/* the sorted column: light-blue header + cells, small blue caret */
+.lb-table thead th:nth-child(8), .lx-table thead th.on, .st-tbl thead th.on { background: var(--hi-head); box-shadow: none; }
+.lb-table tbody td:nth-child(8), .lx-table tbody td.on, .st-tbl tbody td.on { background: var(--hi-cell); outline: 0; }
+.lb-table tbody tr:nth-child(even) td:nth-child(8), .lx-table tbody tr:nth-child(even) td.on, .st-tbl tbody tr:nth-child(even) td.on { background: var(--hi-cell-z); }
+.lb-table thead th:nth-child(8)::after, .st-tbl thead th.on::after { content: ""; display: inline-block; margin-left: 5px; border: 4px solid transparent; border-top: 5px solid var(--link); border-bottom: 0; vertical-align: 2px; }
+.lx-table thead th[aria-sort] button::after, .stat-table th[aria-sort] .sort::after { content: ""; display: inline-block; margin: 0 0 0 5px; border: 4px solid transparent; border-top: 5px solid var(--link); border-bottom: 0; }
+.lx-table thead th[aria-sort="ascending"] button::after, .stat-table th[aria-sort="ascending"] .sort::after { border-top: 0; border-bottom: 5px solid var(--link); }
+.lx-table thead th.on button, .lx-table thead th button:hover { color: #121212; }
+/* percentile pills on white */
+.stat-table .lb-p { color: #121212; background: color-mix(in srgb, var(--tc) 26%, #fff); }
+
+/* ---------- standings tables ---------- */
+/* every header is a sort button (standings.js) */
+.st-tbl thead th { cursor: pointer; }
+.st-tbl .st-sort { all: unset; cursor: pointer; font: inherit; color: inherit; white-space: nowrap; display: inline-block; padding: 10px 2px; margin: -10px -2px; }   /* ~40px tap target */
+/* bigger tap area for player / team links inside tables on phones */
+@media (max-width: 640px) { .stat-table tbody a, .st-tbl tbody a { padding: 8px 0; margin: -8px 0; } }
+.st-tbl .st-sort:hover { color: var(--link); }
+.st-tbl .st-sort:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+.st-tbl thead th.on.asc::after { border-top: 0; border-bottom: 5px solid var(--link); }
+/* sticky team cell must follow the zebra (site.css gives it its own dark panel background) */
+.st-wrap .st-tbl tbody tr > th.st-team { background: #fff; color: #121212; }
+.st-wrap .st-tbl tbody tr:nth-child(even) > th.st-team { background: var(--zebra); }
+.st-wrap .st-tbl tbody tr:hover > th.st-team { background: #f2f2f2; }
+.st-wrap .st-tbl .st-team a { color: #121212; }
+.st-tbl th, .st-tbl td { font-size: 14px; padding-left: 8px; padding-right: 8px; }
+.st-tbl .st-team { min-width: 0; font: 600 14px "Inter", Arial, sans-serif; }
+.st-tbl .st-sub td { font: 700 15px "Inter", Arial, sans-serif; letter-spacing: 0; text-transform: none; color: #121212; background: #f2f2f2 !important; padding: 10px 12px; border-bottom: 1px solid #d9d9d9; }
+.st-tbl td.pos { color: #287a26; font-weight: 600; }
+.st-tbl td.neg { color: #c81a00; }
+.st-tbl tr.cut-top6 td, .st-tbl tr.cut-top6 th { border-bottom: 2px solid #9e9e9e; }
+.st-tbl tr.cut-playin td, .st-tbl tr.cut-playin th { border-bottom: 2px dashed #9e9e9e; }
+.st-tbl .st-rk { color: #666; font: 500 12px "Inter", Arial, sans-serif; }
+.st-tbl .st-tag { color: var(--link); font: 700 11px "Inter", Arial, sans-serif; }
+
+/* Team name never runs into GP: logo can't shrink (img max-width:100% made it count as 0 in the column width),
+   the name ellipsises only when a phone really is too narrow, full name in the title tooltip. */
+.st-tbl .st-team a { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; min-width: 0; }
+.st-tbl .st-team img { flex: none; max-width: none; }
+.st-tbl .st-nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+@media (max-width: 640px) {
+  .st-tbl .st-team { max-width: 150px; }
+  .st-tbl .st-nm { max-width: 104px; }
+  .st-tbl th, .st-tbl td { padding-left: 7px; padding-right: 7px; }
+}
+
+/* standings: one full-width table per conference/division (NHL.com layout; two side by side made phones-only scroll at 1280) */
+.st-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+@media (min-width: 900px) { .st-tbl .st-team { width: 30%; } }
+
+/* sortable tables drawn by SS.table() (Cup page "every team" table) */
+.table-wrap table { font: 400 14px "Inter", Arial, sans-serif; font-variant-numeric: tabular-nums; color: #121212; }
+.table-wrap th, .table-wrap td { padding-top: 12px; padding-bottom: 12px; border-bottom-color: var(--line); background: #fff; }
+.table-wrap thead th { font: 700 12px "Inter", Arial, sans-serif; letter-spacing: 0; text-transform: none; color: #2f2f2f; background: #fff; border-bottom: 1px solid #cfcfcf; }
+.table-wrap td.num, .table-wrap th.num { font-family: "Inter", Arial, sans-serif; }
+.table-wrap tbody tr:nth-child(even) td { background: var(--zebra); }
+.table-wrap a { color: #121212; }
+.table-wrap a:hover { color: var(--link); }
+.table-wrap thead th[aria-sort] { background: var(--hi-head); color: #121212; }
+.table-wrap thead th[aria-sort]::after { content: ""; display: inline-block; margin-left: 5px; border: 4px solid transparent; border-top: 5px solid var(--link); border-bottom: 0; vertical-align: 2px; }
+.table-wrap thead th[aria-sort="ascending"]::after { border-top: 0; border-bottom: 5px solid var(--link); }
+.st-tbl tbody tr:last-child > *, .table-wrap tbody tr:last-child > * { border-bottom: 0; }
+/* board tables: the "Player" header sticks with its column on phones (it used to scroll away) */
+.lb-table thead th:nth-child(2) { position: sticky; left: 0; z-index: 2; background: #fff; box-shadow: 1px 0 0 var(--line-2); }
+.stat-table thead tr > :first-child { background: #fff; }

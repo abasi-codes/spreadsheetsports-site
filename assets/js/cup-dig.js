@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     PIT: "Pittsburgh Penguins", SJS: "San Jose Sharks", SEA: "Seattle Kraken", STL: "St. Louis Blues", TBL: "Tampa Bay Lightning", TOR: "Toronto Maple Leafs", UTA: "Utah Mammoth",
     VAN: "Vancouver Canucks", VGK: "Vegas Golden Knights", WSH: "Washington Capitals", WPG: "Winnipeg Jets" };
   const nm = (k) => NM[k] || k, nick = (k) => nm(k).replace(/^(New York|Los Angeles|St\. Louis|San Jose|Tampa Bay|New Jersey|Vegas Golden|Columbus Blue|Detroit Red|Toronto Maple|\S+) /, "");
-  const logo = (k, s = 28) => `<img src="https://assets.nhle.com/logos/nhl/svg/${k}_dark.svg" alt="" width="${s * 1.5}" height="${s}" style="object-fit:contain;vertical-align:middle;display:inline-block;margin-right:6px">`;
+  const logo = (k, s = 28) => `<img src="https://assets.nhle.com/logos/nhl/svg/${k}_light.svg" alt="" width="${s * 1.5}" height="${s}" style="object-fit:contain;vertical-align:middle;display:inline-block;margin-right:6px">`;
   const pctS = (p) => (p === 0 ? "0 in 10,000" : p < 0.001 ? `${Math.round(p * 10000)} in 10,000` : pct(p));
   const keys = Object.keys(T).sort((a, b) => T[b].cup - T[a].cup);
   const confN = (k) => (T[k].conf === "E" ? "East" : "West");
