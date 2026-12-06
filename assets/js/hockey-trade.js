@@ -617,7 +617,7 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
     const u = V2.units || 1e4;
     for (const p of D.players) {
       for (const k of ["w", "c", "b", "ov"]) if (p[k]) p[k] = p[k].map((x) => x * u);
-      for (const k of ["tot", "ctl", "pd", "mkt"]) if (p[k] != null) p[k] *= u;
+      for (const k of ["tot", "ctl", "pd", "mkt", "tm"]) if (p[k] != null) p[k] *= u;
     }
   }
   const C = D.cap, TEAMS = D.teams, CODES = Object.keys(TEAMS).sort((a, b) => TEAMS[a].n.localeCompare(TEAMS[b].n));
@@ -1009,7 +1009,9 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
     const v = value(p, 0);
     if (v == null) return `<span class="ts-c-val dim" title="${esc(p.nv || "No value in this build")}">–</span>`;
     const rg = vrange(p, 0), q = p.q ?? 2;
-    const tip = `Value over the rest of his contract: ${SV(v)}${rg ? ` (80% range ${SR(rg[0], rg[1])})` : ""}. Confidence: ${QL[q]}${p.mkt != null ? `: the on-ice model and the contract market disagree about him, so this leans on the market view (${SV(p.mkt)})` : ""}`;
+    // v2.2: the value is what GMs pay for him (box score, role and pedigree, plus a little of the on-ice data); tm is the
+    // on-ice model's own total, shipped only where it falls outside the 80% range
+    const tip = `Value over the rest of his contract: ${SV(v)}${rg ? ` (80% range ${SR(rg[0], rg[1])})` : ""}. Confidence: ${QL[q]}${p.tm != null ? `. On his on-ice numbers alone the model would say ${SV(p.tm)}` : p.mkt != null ? `: the on-ice model and the contract market disagree about him, so this leans on the market view (${SV(p.mkt)})` : ""}`;
     if (crosses(rg)) return `<span class="ts-c-val rng" title="${esc(tip)}">${dot(0)}<span>${(rg[0] / 1e6).toFixed(0).replace("-", "−")}…${rg[1] >= 0 ? "+" : ""}${(rg[1] / 1e6).toFixed(0)}</span></span>`;
     return `<span class="ts-c-val ${v > 0.05e6 ? "up" : v < -0.05e6 ? "down" : ""}" title="${esc(tip)}">${dot(q)}<span>${(v >= 0 ? "+" : "−") + (Math.abs(v) / 1e6).toFixed(1)}</span></span>`;
   }
@@ -1058,10 +1060,14 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
     const plus = (d.gcs || []).filter((c) => c[1] > 0.004 && GC[c[0]]).slice(0, 2).map((c) => GC[c[0]]);
     const minus = (d.gcs || []).filter((c) => c[1] < -0.004 && GC[c[0]]).slice(0, 1).map((c) => GC[c[0]]);
     const gc = d.gcs ? [] : (d.gc || []).map((g) => GC[Array.isArray(g) ? g[0] : g]).filter(Boolean);
-    const mt = d.mt ? (d.mt > 1.3 ? "His box score undersells him: the model rates his play above what GMs pay for similar players." : d.mt < 1 / 1.3 ? "His box score oversells him: GMs pay more for players like him than the model thinks the play is worth." : "") : "";
+    const al = V2 && V2.alpha != null ? Math.round((1 - V2.alpha) * 100) : null;
+    const mv = p.tm != null
+      ? `Model view: on his on-ice impact alone (shot and goal differential with him on the ice, special teams, finishing) he'd be worth ${SV(p.tm)} over the deal. ${p.tm < (value(p, 0) ?? 0) ? "GMs pay more for his production, role and draft pedigree than that impact shows" : "GMs pay less for his box score than that impact suggests"}, and real trades and signings give the on-ice data only about ${al ?? 5}% of the weight, so the value shown follows what GMs pay.`
+      : "";
+    const mt = mv || (d.mt ? (d.mt > 1.3 ? "His box score undersells him: the on-ice model rates his play above what GMs pay for similar players." : d.mt < 1 / 1.3 ? "His box score oversells him: GMs pay more for players like him than the on-ice model thinks the play is worth." : "") : "");
     const tbl = (d.tbl || []).length ? `<table class="ts-dtbl"><thead><tr><th>Season</th><th>Worth</th><th>Cap</th><th>Surplus</th></tr></thead><tbody>${d.tbl.map((r) => `<tr><td>${r[0]}-${String(r[0] + 1).slice(2)}${r[0] === SY ? "*" : ""}</td><td>${M1(r[1] * u)}</td><td>${M1(r[2] * u)}</td><td class="${r[3] > 0 ? "ts-pos" : r[3] < 0 ? "ts-neg" : ""}">${M1(r[3] * u)}</td></tr>`).join("")}</tbody></table><p class="ts-nv">* rest of this season only. Later seasons in today's cap dollars, discounted 5% a year.</p>` : "";
     return `<div class="ts-det" role="region" aria-label="${esc(p.n)}: value details">
-      <p class="ts-nv"><b>${QL[q]}</b>${p.mkt != null ? `: the on-ice model and the contract market disagree a lot about him, so the value shown leans on what GMs pay for players like him (about ${SV(p.mkt)} on that view). The range covers both views` : d.cause ? `: ${esc(d.cause)}` : ""}${rg ? `. 80% range: ${SR(rg[0], rg[1])}` : ""}.</p>
+      <p class="ts-nv"><b>${QL[q]}</b>${p.mkt != null && p.tm == null ? `: the on-ice model and the contract market disagree a lot about him, so the value shown leans on what GMs pay for players like him (about ${SV(p.mkt)} on that view). The range covers both views` : d.cause ? `: ${esc(d.cause)}` : ""}${rg ? `. 80% range: ${SR(rg[0], rg[1])}` : ""}.</p>
       ${lines.length ? `<ul class="ts-dlist">${lines.join("")}</ul>` : ""}
       ${cmp ? `<p class="ts-nv">Similar signings: ${cmp}</p>` : ""}
       ${plus.length || minus.length ? `<p class="ts-nv">${plus.length ? `His value comes mostly from ${plus.join(" and ")}.` : ""}${minus.length ? ` His biggest minus: ${minus[0]}.` : ""}</p>` : gc.length ? `<p class="ts-nv">Value mostly comes from ${gc.join(" and ")}.</p>` : ""}
