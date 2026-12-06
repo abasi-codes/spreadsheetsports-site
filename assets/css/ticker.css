@@ -1,6 +1,6 @@
 /* scores ticker under the header on the home pages (assets/js/ticker.js) */
-.tk { border-bottom: 1px solid var(--line); background: rgba(8, 9, 11, .55); }
-.tk-row { display: flex; gap: 8px; overflow-x: auto; padding: 10px max(16px, calc((100vw - 1240px) / 2)); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.tk { position: relative; display: flex; align-items: stretch; border-bottom: 1px solid var(--line); background: rgba(8, 9, 11, .55); }
+.tk-row { flex: 1 1 auto; min-width: 0; display: flex; gap: 8px; overflow-x: auto; padding: 10px 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .tk-row::-webkit-scrollbar { display: none; }
 .tk-g, .tk-all { flex: 0 0 auto; border: 1px solid var(--line); border-radius: 10px; background: linear-gradient(180deg, var(--panel-2), var(--panel));
   color: var(--text); text-decoration: none; transition: border-color .15s; }
@@ -25,3 +25,8 @@
 .tk-day a { font: 600 10.5px var(--mono); letter-spacing: .04em; text-transform: none; color: var(--red); text-decoration: none; }
 .tk-day.today b { color: var(--text); }
 div.tk-g { cursor: default; }
+.tk-arr { flex: none; width: 40px; border: 0; background: transparent; color: var(--text); font: 400 30px/1 var(--sans, system-ui); cursor: pointer; display: grid; place-items: center; padding: 0 0 4px; }
+.tk-arr:hover:not(:disabled) { background: rgba(255, 255, 255, .06); }
+.tk-arr:disabled { color: var(--dim); opacity: .35; cursor: default; }
+.tk-arr.prev { border-right: 1px solid var(--line); } .tk-arr.next { border-left: 1px solid var(--line); }
+@media (max-width: 640px) { .tk-arr { width: 30px; font-size: 26px; } .tk-row { padding: 8px 6px; } }

@@ -46,8 +46,7 @@ const SS = (() => {
   // Global nav, same shape for both sports: sport switch · Stats · Standings · Lines · Shop · Predictions ▾ · Subscribe.
   // Newsletter + social icons live in the footer (one ask per page; the page itself carries at most one signup).
   const PRED = HOCKEY
-    ? [["/hockey/trade-simulator/", "Trade simulator", "Check any trade against the $104M cap"],
-       ["/hockey/mvp.html", "NHL MVP odds", "2027 Hart odds for every candidate, 10,000 seasons"],
+    ? [["/hockey/mvp.html", "NHL MVP odds", "2027 Hart odds for every candidate, 10,000 seasons"],
        ["/hockey/cup.html", "Stanley Cup odds", "2027 odds for all 32 teams, 10,000 seasons"],
        ["/hockey/underrated.html", "Most underrated", "Impact vs the experts, every team"],
        ["/hockey/overrated.html", "Most overrated", "The experts vs the data, every team"],
@@ -68,7 +67,7 @@ const SS = (() => {
   // "Players" is the leaders page (player search on top); the old /players/ index redirects there, profiles stay at /players/<slug>/
   const NAV = [["Stats", `${P}/leaders/`, HOCKEY ? "Search any NHL player · points, 5v5 defense and goalie leaders" : "Search any player · who's best at scoring, passing, defense"],
                ["Standings", HOCKEY ? "/hockey/cup.html" : "/teams/", HOCKEY ? "Standings for all 32 teams and their Cup odds" : "Standings, rosters and title odds for all 30 teams"],
-               ...(HOCKEY ? [["Salary Cap", "/hockey/salary-cap/", "Cap space, cap hits and every contract for all 32 teams"]] : []),
+               ...(HOCKEY ? [["Salary Cap", "/hockey/salary-cap/", "Cap space, cap hits and every contract for all 32 teams"], ["Trade Sim", "/hockey/trade-simulator/", "Build any NHL trade and check it against the cap"]] : []),
                ["Lines", `${P}/lines/`, "Tonight's player lines and how often they've hit"],
                ["Shop", "https://shop.spreadsheetsports.com/", "Tees, hoodies and hats from the channel"]];
   const NL_HREF = HOCKEY ? "/hockey/#newsletter" : "/#newsletter";
@@ -246,7 +245,7 @@ const SS = (() => {
     if (/^\/(hockey\/)?players\/[^/]+\/$/.test(path)) lazy("/assets/js/season-live.js?v=3");
     if (path === "/hockey/leaders/" || path === "/hockey/leaders/index.html") lazy("/assets/js/live-board.js?v=2");
     if (path.startsWith("/teams/") || path.startsWith("/hockey/cup")) lazy("/assets/js/standings.js?v=5");
-    if (path === "/" || path === "/index.html" || path === "/hockey/" || path === "/hockey/index.html") lazy("/assets/js/ticker.js?v=2");
+    if (path === "/" || path === "/index.html" || path === "/hockey/" || path === "/hockey/index.html") lazy("/assets/js/ticker.js?v=3");
     $$("[data-nl]").forEach((el) => newsletter(el, { compact: el.dataset.nl === "compact", note: el.dataset.note }));
     // "Popular" chips stay on one line: drop names from the end until the row fits (re-checked on resize)
     const fitQuick = () => $$(".quick").forEach((nav) => {

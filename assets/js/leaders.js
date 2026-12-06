@@ -44,7 +44,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   const GROUPS = M.box ? [M.box, ...M.cats] : M.cats;          // "Per game" box score first, then the graded categories
   const VIEWS = [["cats", "Category scores"], ...GROUPS.map((c) => [c.k, c.n])];
   const colsFor = (view, sort) => {
-    let cs = view === "cats" ? catCols : GROUPS.find((c) => c.k === view).m.map(metCol);
+    // the score view also shows the box-score totals people look for first (hockey: G, A, P)
+    let cs = view === "cats" ? [...["tot_g", "tot_a", "tot_p"].filter((k) => MET[k] && KI[k] != null).map(metCol), ...catCols] : GROUPS.find((c) => c.k === view).m.map(metCol);
     if (sort && !cs.some((c) => c.id === sort)) cs = [sort.startsWith("cat_") ? catCols.find((c) => c.id === sort) : metCol(sort), ...cs];
     return cs;
   };

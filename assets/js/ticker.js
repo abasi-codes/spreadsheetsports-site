@@ -5,7 +5,7 @@
   const SPORT = HOCKEY ? "nhl" : "nba", LINES = HOCKEY ? "/hockey/lines/" : "/lines/";
   const LOGO = "https://assets.nhle.com/logos/nhl/svg/";
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "/assets/css/ticker.css?v=2"; document.head.append(css);
+  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "/assets/css/ticker.css?v=3"; document.head.append(css);
   const bar = document.createElement("nav"); bar.className = "tk"; bar.setAttribute("aria-label", (HOCKEY ? "NHL" : "NBA") + " scores");
   const head = document.querySelector(".site-head"); if (!head) return;
   let D, timer;
@@ -35,8 +35,15 @@
       const today = off === "0";
       return `<div class="tk-day${today ? " today" : ""}"><b>${LBL[off] || ""}</b><small>${esc(day(d))}</small>${today ? `<a href="${LINES}">All games</a>` : ""}</div>` + groups[d].map((g) => card(g, today)).join("");
     }).join("");
-    bar.innerHTML = `<div class="tk-row">${html}</div>`;
+    const keep = bar.querySelector(".tk-row")?.scrollLeft;
+    bar.innerHTML = `<button class="tk-arr prev" type="button" aria-label="Earlier games">‹</button><div class="tk-row">${html}</div><button class="tk-arr next" type="button" aria-label="Later games">›</button>`;
     if (!bar.isConnected) head.after(bar);
+    const r = bar.querySelector(".tk-row");
+    if (keep != null) r.scrollLeft = keep;
+    const arrows = () => { bar.querySelector(".prev").disabled = r.scrollLeft < 4; bar.querySelector(".next").disabled = r.scrollLeft + r.clientWidth > r.scrollWidth - 4; };
+    r.addEventListener("scroll", () => requestAnimationFrame(arrows), { passive: true });
+    bar.querySelectorAll(".tk-arr").forEach((btn) => btn.addEventListener("click", () => r.scrollBy({ left: (btn.classList.contains("prev") ? -1 : 1) * r.clientWidth * 0.8, behavior: "smooth" })));
+    requestAnimationFrame(arrows);
     if (!drawn) { drawn = true; const r = bar.querySelector(".tk-row"), t = bar.querySelector(".tk-day.today"); if (r && t) r.scrollLeft = Math.max(0, t.offsetLeft - r.offsetLeft - 8); }
   };
   let drawn = false;
