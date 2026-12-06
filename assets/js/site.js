@@ -47,7 +47,6 @@ const SS = (() => {
   // Newsletter + social icons live in the footer (one ask per page; the page itself carries at most one signup).
   const PRED = HOCKEY
     ? [["/hockey/mvp.html", "NHL MVP odds", "2027 Hart odds for every candidate, 10,000 seasons"],
-       ["/hockey/prospects/", "2027 Draft Rankings", "Consensus big board from 10 public lists"],
        ["/hockey/cup.html", "Stanley Cup odds", "2027 odds for all 32 teams, 10,000 seasons"],
        ["/hockey/underrated.html", "Most underrated", "Impact vs the experts, every team"],
        ["/hockey/overrated.html", "Most overrated", "The experts vs the data, every team"],
@@ -68,13 +67,20 @@ const SS = (() => {
   // "Players" is the leaders page (player search on top); the old /players/ index redirects there, profiles stay at /players/<slug>/
   const NAV = [["Stats", `${P}/leaders/`, HOCKEY ? "Search any NHL player · points, 5v5 defense and goalie leaders" : "Search any player · who's best at scoring, passing, defense"],
                ["Standings", HOCKEY ? "/hockey/cup.html" : "/teams/", HOCKEY ? "Standings for all 32 teams and their Cup odds" : "Standings, rosters and title odds for all 30 teams"],
-               ...(HOCKEY ? [["Salary Cap", "/hockey/salary-cap/", "Cap space, cap hits and every contract for all 32 teams"], ["Trade Sim", "/hockey/trade-simulator/", "Build any NHL trade and check it against the cap"]] : []),
-               ["Lines", `${P}/lines/`, "Tonight's player lines and how often they've hit"],
+               ...(HOCKEY ? [["Trade Sim", "/hockey/trade-simulator/", "Build any NHL trade and check it against the cap"]] : [["Lines", `${P}/lines/`, "Tonight's player lines and how often they've hit"]]),
                ["Shop", "https://shop.spreadsheetsports.com/", "Tees, hoodies and hats from the channel"]];
+  // NHL "Tools" menu: the data tools that aren't predictions
+  const TOOLS = HOCKEY ? [["/hockey/salary-cap/", "Salary Cap", "Cap space, cap hits and every contract for all 32 teams"],
+                          ["/hockey/free-agents/", "Free Agents", "Pending 2027 UFAs and RFAs with projected contracts"],
+                          ["/hockey/prospects/", "2027 Draft Rankings", "Consensus big board from 10 public lists"],
+                          ["/hockey/lines/", "Lines", "Tonight's player lines and how often they've hit"]] : [];
   const NL_HREF = HOCKEY ? "/hockey/#newsletter" : "/#newsletter";
   const path = location.pathname;
   const navOn = (u) => (u === "/teams/" ? path.startsWith("/teams/") : u === "/hockey/cup.html" ? path === u : u === `${P}/leaders/` ? path.startsWith(u) || path.startsWith(`${P}/players/`) : path.startsWith(u));
-  const predOn = !NAV.some(([, u]) => navOn(u)) && (PRED.some(([u]) => path === u) || path === "/models/");
+  const toolsOn = TOOLS.some(([u]) => path.startsWith(u));
+  const predOn = !toolsOn && !NAV.some(([, u]) => navOn(u)) && (PRED.some(([u]) => path === u) || path === "/models/");
+  const drop = (label, list, on, extra = "") => `<div class="nav-more"><button type="button" aria-haspopup="true" aria-expanded="false" class="${on ? "on" : ""}">${label} ${CARET}</button><div class="nav-drop">${list.map(([u, t, d]) => `<a href="${u}"><b>${t}</b><small>${d}</small></a>`).join("")}${extra}</div></div>`;
+  const navLink = ([t, u]) => `<a href="${u}" class="${navOn(u) ? "on" : ""}">${t}</a>`;
   // on a Lines page the switch jumps to the other sport's Lines page, everywhere else to that sport's home
   const LINES = /^\/(hockey\/)?lines\//.test(path);
   const SPORT = (cls = "") => `<div class="sport-sw ${cls}" role="navigation" aria-label="Sport"><a href="${LINES ? "/lines/" : "/"}" class="${HOCKEY ? "" : "on"}" ${HOCKEY ? "" : 'aria-current="true"'}>NBA</a><a href="${LINES ? "/hockey/lines/" : "/hockey/"}" class="${HOCKEY ? "on" : ""}" ${HOCKEY ? 'aria-current="true"' : ""}>NHL</a></div>`;
@@ -82,17 +88,19 @@ const SS = (() => {
   function chrome() {
     document.body.prepend(h(`<header class="site-head"><div class="wrap">
       <a class="brand" href="${HOME}"><img src="${LOGO}" alt="" width="32" height="32">Spreadsheet <b>Sports</b></a>${SPORT()}
-      <nav class="nav-lite" aria-label="Main">${NAV.map(([t, u]) => `<a href="${u}" class="${navOn(u) ? "on" : ""}">${t}</a>`).join("")}<div class="nav-more"><button type="button" aria-haspopup="true" aria-expanded="false" class="${predOn ? "on" : ""}">Predictions ${CARET}</button><div class="nav-drop">${PRED.map(([u, t, d]) => `<a href="${u}"><b>${t}</b><small>${d}</small></a>`).join("")}${HOCKEY ? "" : `<a href="/models/" class="drop-all"><b>All predictions →</b></a>`}</div></div></nav>
+      <nav class="nav-lite" aria-label="Main">${NAV.filter(([t]) => t !== "Shop").map(navLink).join("")}${TOOLS.length ? drop("Tools", TOOLS, toolsOn) : ""}${NAV.filter(([t]) => t === "Shop").map(navLink).join("")}${drop("Predictions", PRED, predOn, HOCKEY ? "" : `<a href="/models/" class="drop-all"><b>All predictions →</b></a>`)}</nav>
       <a class="yt-btn" href="${SUB}" target="_blank" rel="noopener">▶ Subscribe</a>
       <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="m-nav"><span></span><span></span><span></span></button>
     </div>
     <nav class="m-nav" id="m-nav" hidden><div class="m-sport"><span>Sport</span>${SPORT("big")}</div>
       ${NAV.map(([t, u, d]) => `<a href="${u}"><b>${t}</b><small>${d}</small></a>`).join("")}
+      ${TOOLS.length ? `<div class="m-more"><span>Tools</span>${TOOLS.map(([u, t]) => `<a href="${u}">${t}</a>`).join("")}</div>` : ""}
       <div class="m-more"><span>Predictions</span>${PRED.map(([u, t]) => `<a href="${u}">${t}</a>`).join("")}</div>
     </nav></header>`));
-    const more = $(".nav-more"), mb = $(".nav-more button");
-    if (more) mb.onclick = () => { const o = !more.classList.contains("open"); more.classList.toggle("open", o); mb.setAttribute("aria-expanded", o); };
-    if (more) document.addEventListener("click", (e) => { if (!e.target.closest(".nav-more")) { more.classList.remove("open"); mb.setAttribute("aria-expanded", false); } });
+    const mores = [...document.querySelectorAll(".nav-more")];
+    const shut = (keep) => mores.forEach((m) => { if (m !== keep) { m.classList.remove("open"); m.querySelector("button").setAttribute("aria-expanded", false); } });
+    mores.forEach((more) => { const mb = more.querySelector("button"); mb.onclick = () => { const o = !more.classList.contains("open"); shut(more); more.classList.toggle("open", o); mb.setAttribute("aria-expanded", o); }; });
+    if (mores.length) document.addEventListener("click", (e) => { if (!e.target.closest(".nav-more")) shut(null); });
     const btn = $(".menu-btn"), nav = $("#m-nav");
     const set = (open) => { nav.hidden = !open; btn.setAttribute("aria-expanded", open); btn.setAttribute("aria-label", open ? "Close menu" : "Open menu"); document.body.classList.toggle("menu-open", open); };
     btn.onclick = () => set(nav.hidden);
@@ -104,7 +112,7 @@ const SS = (() => {
       <div class="foot-brand"><a class="brand" href="${HOME}"><img src="${LOGO}" alt="" width="28" height="28">Spreadsheet <b>Sports</b></a>
       <p style="margin:10px 0 0;max-width:340px">${HOCKEY ? "Hockey" : "NBA"}, by the numbers. Models, simulations and ${HOCKEY ? "backtests" : "film breakdowns"}.</p>
       <p style="margin:8px 0 0">All enquiries: <a href="mailto:team@spreadsheetsports.com" style="color:var(--text)">team@spreadsheetsports.com</a></p></div>
-      ${col("Explore", [...NAV.map(([t, u]) => [t, u]), ["Predictions", HOCKEY ? "/hockey/cup.html" : "/models/"], ["How it works", HOCKEY ? "/hockey/methods/" : "/methods/rim-protection.html"], [HOCKEY ? "NBA side" : "Hockey side", HOCKEY ? "/" : "/hockey/"]])}
+      ${col("Explore", [...NAV.map(([t, u]) => [t, u]), ...TOOLS.map(([u, t]) => [t, u]), ["Predictions", HOCKEY ? "/hockey/cup.html" : "/models/"], ["How it works", HOCKEY ? "/hockey/methods/" : "/methods/rim-protection.html"], [HOCKEY ? "NBA side" : "Hockey side", HOCKEY ? "/" : "/hockey/"]])}
       ${col("Follow", [["Newsletter", NL_HREF], ["YouTube", YT_CHANNEL, 1], ["X", "https://x.com/SpreadsheetSprt", 1], ["Instagram", "https://www.instagram.com/spreadsheetsportsanalytics/", 1]])}
       <div class="socials big">${icons()}</div>
       <div class="fine">© ${new Date().getFullYear()} Spreadsheet Sports. Not affiliated with the ${HOCKEY ? "NHL" : "NBA"} or its teams.</div>
