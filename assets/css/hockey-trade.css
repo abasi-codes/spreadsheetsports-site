@@ -328,6 +328,10 @@
 .ts-c-val.dim { color: var(--muted); }
 .ts-list-head.v2, .ts-list.v2 .ts-row { grid-template-columns: minmax(0, 1fr) 30px 28px 26px 30px 70px 48px 54px !important; }
 .ts-list-head.v2 .ts-sort.c-val { text-align: right; justify-self: end; margin: 0 -4px 0 0; padding: 4px 2px; min-width: 0; }
+/* the 8-track v2 grid keeps its Age track whenever the column is wide: the older viewport rule (701-1060px) hid Age
+   without changing this template, so on an iPad with 3 teams stacked every column after Pos slid one track left
+   (cap hit in a 30px track, Term and Value overlapping). Narrow columns still drop it in the container queries below. */
+.ts-list-head.v2 .ts-c-age, .ts-list.v2 .ts-c-age { display: block; }
 /* the roster grid follows the width of its own column (2 or 3 teams side by side, or stacked on a phone) */
 .ts-col { container-type: inline-size; }
 @container (max-width: 560px) {

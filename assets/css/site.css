@@ -158,6 +158,8 @@ a.card:hover { border-color: var(--line-2); transform: translateY(-3px); box-sha
   .bar-row .rk, .bar-row .nm, .bar-row .val { grid-row: 1; }
   .bar-row .val { grid-column: 3; }
   .bar-row .bar-track { grid-column: 2 / 4; grid-row: 2; height: 10px; }
+  .bar-row .nm small { white-space: normal; letter-spacing: .02em; }   /* "East · 36.7% to reach the Final" was cut to "…the Fi" */
+  .chip { min-height: 40px; }   /* filter / "try" chips: 25-30px tall tap targets before */
 }
 
 /* ---------- stat tiles ---------- */
@@ -494,7 +496,11 @@ td .pill { display: inline-block; font: 600 11px var(--mono); padding: 3px 7px; 
   .site-head .brand { font-size: 17px; gap: 8px; min-width: 0; }
   .site-head .brand img { width: 28px; height: 28px; }
   .site-head .yt-btn { padding: 7px 11px; font-size: 12px; }
-  .menu-btn { width: 38px; height: 38px; flex-shrink: 0; }
+  .menu-btn { width: 40px; height: 40px; flex-shrink: 0; }
+  /* the open menu scrolls on its own: it hangs off the sticky header, so scrolling the page never moves it and on a
+     667px-tall iPhone SE the NHL menu's last ~230px (most Predictions links) used to be unreachable */
+  .m-nav { max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .m-nav .m-sport .sport-sw.big a { padding-top: 11px; padding-bottom: 11px; }
 }
 @media (max-width: 360px) { .site-head .yt-btn { display: none !important; } .menu-btn { margin-left: auto; } }
 
@@ -556,6 +562,8 @@ td .pill { display: inline-block; font: 600 11px var(--mono); padding: 3px 7px; 
 .nav-more.open svg { transform: rotate(180deg); }
 .nav-drop { display: none; position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); min-width: 260px; background: #0e1014; border: 1px solid var(--line-2); border-radius: 12px; padding: 6px; box-shadow: 0 20px 44px rgba(0,0,0,.55); z-index: 60; }
 .nav-more.open .nav-drop { display: block; }
+/* tablets: the last menu (Predictions) opens right-aligned; centred it ran 60-90px off the right edge at 768px */
+@media (max-width: 1100px) { .nav-lite > .nav-more:last-child .nav-drop { left: auto; right: 0; transform: none; } }
 @media (hover: hover) { .nav-more:hover .nav-drop { display: block; } .nav-more:hover button { color: var(--text); background: rgba(255,255,255,.05); } }
 .nav-more:hover::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 10px; }
 .nav-drop a { display: block; padding: 10px 12px; border-radius: 8px; }
@@ -640,6 +648,18 @@ a.ub-row:hover { background: rgba(255,255,255,.03); }
 /* tables */
 .stat-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); outline: none; }
 .stat-scroll:focus-visible { box-shadow: 0 0 0 2px rgba(255,216,74,.5); }
+/* Phones/tablets: a box that scrolls sideways shows it — its right edge fades while there's more to the right and the
+   fade goes away at the end. Scroll-driven (no JS): the timeline only runs when the box really overflows, so tables
+   that fit are untouched; browsers without scroll timelines just get no fade. Desktop (> 1024px) unchanged. */
+@property --sx-fade { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes sx-fade { from { --sx-fade: 32px; } 96% { --sx-fade: 32px; } to { --sx-fade: 0px; } }
+@media (max-width: 1024px) { @supports (animation-timeline: scroll()) {
+  .stat-scroll, .table-wrap, .lx-view, .lb-tabs, .pr-chips, .tp-nav, .ln-slate, #ladder, .sx-fade {
+    animation: sx-fade linear both; animation-timeline: scroll(self inline);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--sx-fade)), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - var(--sx-fade)), transparent);
+  }
+} }
 .stat-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
 .stat-table th, .stat-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; text-align: left; }
 .stat-table thead th { position: static; cursor: default; background: var(--panel-2); font: 600 11px var(--mono); letter-spacing: .08em; color: var(--dim); }
@@ -973,6 +993,8 @@ body[data-adv] .adv-sec, body[data-player] .adv-sec { padding: 10px 0; }
 .bio-i + .bio-i::before { content: "·"; margin: 0 8px; color: var(--dim); }
 .site-head .brand, .site-head .sport-sw, .site-head .yt-btn { flex-shrink: 0; }
 @media (max-width: 1280px) { .nav-lite a, .nav-more button { padding-left: 9px; padding-right: 9px; } .site-head .wrap { gap: 18px; } }
+/* phones: keep the 8px header gap (the 18px above overrode it, so at 375px brand + Subscribe + menu ran 11px past the right padding and the menu button touched the screen edge) */
+@media (max-width: 760px) { .site-head .wrap { gap: 8px; } }
 .lb-list a .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .lx-filters { margin-top: 12px; }
 .lx-filters summary { cursor: pointer; list-style: none; font: 600 13px var(--sans); color: var(--muted); padding: 6px 0; }
@@ -983,6 +1005,18 @@ body[data-adv] .adv-sec, body[data-player] .adv-sec { padding: 10px 0; }
 .lx-filters .lx-controls { margin-top: 8px; }
 @media (max-width: 640px) { .card.lx { padding: 18px 12px; } }
 @media (max-width: 640px) { .lx-table .opt { display: none; } }
+/* phones: the role line under a player's name stays on one line (it wrapped to two and made explorer rows ~72px tall) */
+@media (max-width: 640px) {
+  .lx-table tbody th small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; }
+  .lx-filters summary { display: flex; align-items: center; min-height: 40px; padding: 0; }
+  /* board tables: the sticky Player column took ~75% of the width once you scrolled; long names wrap instead */
+  .lb-table tbody th { white-space: normal; min-width: 164px; }
+  .lb-table tbody th a { max-width: 150px; line-height: 1.25; }
+  .lb-table tbody th .sw { flex: none; }
+  .lb-list a { padding: 9px 0; margin: -9px 0; }   /* leader-card rows: the name link fills the 36px row */
+  #ladder { overflow-x: auto; }   /* Cup page "every version" table: was clipped by its card, data columns invisible */
+  .mini-table td:first-child, .mini-table th { white-space: normal; }
+}
 /* rim protection (Rim & glass card + /methods/rim-protection.html) */
 .rim-read { margin: 12px 0 2px; padding: 10px 12px; border-radius: 10px; background: rgba(47,140,255,.08); border: 1px solid rgba(47,140,255,.25); font-size: 14px; color: var(--text); line-height: 1.45; }
 .rim-how { margin: 10px 0 0; font-size: 12px; }
@@ -1030,6 +1064,7 @@ body[data-adv] .adv-sec, body[data-player] .adv-sec { padding: 10px 0; }
 .foot-col a { color: var(--muted); }
 .site-foot .socials.big { align-self: flex-start; }
 @media (max-width: 640px) { .foot-brand { flex-basis: 100%; } .site-foot .socials.big { width: 100%; } }
+@media (max-width: 640px) { .foot-col { gap: 0; } .foot-col b { margin-bottom: 4px; } .foot-col a { padding: 9px 0; } }   /* ~40px tap rows (were 22px tall, 8px apart) */
 
 /* home: compact hero with the search front and centre */
 .home-hero { padding: 64px 0 28px; text-align: center; position: relative; }
@@ -1188,6 +1223,12 @@ body[data-adv] .adv-sec, body[data-player] .adv-sec { padding: 10px 0; }
 @media (max-width: 720px) { .hero-film.home-hero { min-height: auto; padding-top: 48px; } .hero-film.home-hero .hero-in { padding-bottom: 170px; } .hero-film.home-hero .scrim { background: linear-gradient(180deg, rgba(8,9,11,.8) 0%, rgba(8,9,11,.15) 22%, rgba(8,9,11,.2) 70%, rgba(8,9,11,.7) 94%, var(--bg) 100%); } }
 /* Lines joined the top nav (Oct 26): keep the header within narrow-tablet widths */
 @media (min-width: 761px) and (max-width: 900px) { .nav-lite a, .nav-more button { padding-left: 7px; padding-right: 7px; } .site-head .wrap { gap: 14px; } .nav-lite { gap: 0; } }
+/* NHL header (it has the extra Trade Sim + Tools items) was ~80px wider than an iPad in portrait (761-822px) and ~40px too
+   wide at 901-1023px, so the whole page panned sideways / the Subscribe button was cut off. In that range the brand shows
+   just its logo (the wordmark stays in the markup for screen readers). NBA header fits and is unchanged. */
+@media (min-width: 761px) and (max-width: 1023px) {
+  .site-head:has(a[href^="/hockey/trade-simulator"]) .brand { font-size: 0; gap: 0; }
+}
 /* Standings (assets/js/standings.js): /teams/, /teams/<slug>/, /hockey/cup.html */
 .st-sec { padding: 24px 0 8px; }
 .st-head { margin-bottom: 18px; }
@@ -1260,6 +1301,13 @@ body[data-adv] .adv-sec, body[data-player] .adv-sec { padding: 10px 0; }
 .fold-note > summary:hover { color: var(--muted); }
 .fold-note > :not(summary) { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
 .fold-note p { margin: 8px 0 0; }
+/* phones: the one-line "How to read this" / "About this data" / FAQ toggles were 16-24px tall tap targets; pad them to
+   ~35-40px (negative margins cancel the padding where that can't collapse into a neighbour's margin) */
+@media (max-width: 640px) {
+  .fold-note > summary, .ts-names > summary { padding-top: 12px; padding-bottom: 12px; margin-top: -12px; margin-bottom: -12px; }
+  .lb-every > summary { padding-top: 10px; padding-bottom: 10px; margin-top: -10px; margin-bottom: -10px; }   /* inside the card's padding */
+  .sc-fold > summary, .ts-rule-more > summary { padding-top: 9px; padding-bottom: 9px; }   /* block-level: no negative margins (they'd collapse) */
+}
 .sh-side { max-width: 460px; }
 .sh-side > p { margin: 0; }
 .sh-side > .fold-note { margin-top: 8px; }

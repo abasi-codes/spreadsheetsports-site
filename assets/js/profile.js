@@ -10,6 +10,7 @@
   const tier = (p) => TIERS.find((t) => p >= t[0]);
   const GRP = { G: "Guards", W: "Wings", B: "Bigs" };
   const panels = $$(".mx-season", root);
+  if (!panels.length) return;   // prospects with no season panels yet (e.g. Gavin McKenna): nothing to switch
   const years = panels.map((p) => p.dataset.y);
   const store = (k, v) => { try { v === undefined ? (v = localStorage.getItem(k)) : localStorage.setItem(k, v); } catch { v = null; } return v; };
 

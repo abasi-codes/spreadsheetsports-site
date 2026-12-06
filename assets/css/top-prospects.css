@@ -36,3 +36,14 @@
 .tp-others a:hover { color: var(--text); }
 /* the "M" tag in explanatory text (outside the light table) */
 .tp-md-x { display: inline-block; font: 700 10px var(--sans); color: #7a4b00; background: #f3dfb8; border-radius: 3px; padding: 1px 4px; vertical-align: 1px; }
+/* Phones (mobile audit, Dec 6): long team names ("Nashville Predators") ran under the score bar and the Best prospects
+   cell wrapped to three lines. Name wraps inside its own cell, smaller logo, bar hidden under 480px, one-line rows. */
+@media (max-width: 640px) {
+  .tp-farm .tp-team { max-width: 110px; gap: 6px; vertical-align: middle; }
+  .tp-farm .tp-team img { width: 24px; height: 16px; }
+  .tp-farm .tp-team .pr-nm { white-space: normal; line-height: 1.2; }
+  .tp-farm tbody th .pr-rk { vertical-align: middle; padding-top: 0; }
+  .tp-farm td.tp-best { white-space: nowrap; min-width: 0; }
+  .tp-farm .tp-bar { margin-right: 6px; }
+}
+@media (max-width: 480px) { .tp-farm .tp-bar { display: none; } }

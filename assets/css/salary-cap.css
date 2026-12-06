@@ -173,3 +173,5 @@ a.src:hover { color: var(--text); }
 .sc-fold { margin-top: 14px; }
 .sc-fold > summary { cursor: pointer; font: 600 12px var(--mono); letter-spacing: .06em; color: var(--dim); }
 .sc-fold > summary:hover { color: var(--muted); }
+/* phones: legend items flow as short sentences (as flex rows the text became a narrow column beside "UFA / RFA" and "Cap %") */
+@media (max-width: 640px) { .sc-legend { gap: 6px; } .sc-legend > span { display: block; } .sc-table tbody th small.sc-sub { font-size: 12px; } }

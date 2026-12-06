@@ -110,7 +110,8 @@ a.src:hover { color: var(--text); }
    rows very tall). Position chips stay on one row and scroll sideways; filters a bit tighter. */
 @media (max-width: 640px) {
   .pr-table tbody th .pr-who { width: 126px; max-width: 126px; }
-  .pr-table tbody th .pr-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pr-table tbody th .pr-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; }
+  .pr-table td small { font-size: 12px; }
   .pr-table tbody th .pr-nm { line-height: 1.25; }
   .pr-filters { gap: 8px; }
   .pr-chips { flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }

@@ -30,3 +30,5 @@ div.tk-g { cursor: default; }
 .tk-arr:disabled { color: var(--dim); opacity: .35; cursor: default; }
 .tk-arr.prev { border-right: 1px solid var(--line); } .tk-arr.next { border-left: 1px solid var(--line); }
 @media (max-width: 640px) { .tk-arr { width: 30px; font-size: 26px; } .tk-row { padding: 8px 6px; } }
+/* "All games" is a 10.5px link: give it a taller tap area without moving anything (mobile audit, Dec 6) */
+.tk-day a { display: inline-block; padding: 10px 0; margin: -10px 0; }

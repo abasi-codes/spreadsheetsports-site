@@ -112,3 +112,7 @@
 /* board tables: the "Player" header sticks with its column on phones (it used to scroll away) */
 .lb-table thead th:nth-child(2) { position: sticky; left: 0; z-index: 2; background: #ecebe6; box-shadow: 1px 0 0 var(--line-2); }
 .stat-table thead tr > :first-child { background: #ecebe6; }
+/* phones: a little less air per row in the light sheets (12px top + bottom made 50-60px rows; links keep their 8px tap padding) */
+@media (max-width: 640px) {
+  .stat-table th, .stat-table td, .st-tbl th, .st-tbl td, .table-wrap th, .table-wrap td { padding-top: 9px; padding-bottom: 9px; }
+}

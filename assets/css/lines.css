@@ -117,3 +117,5 @@
   .lc { padding: 14px 14px 8px; }
 }
 @media (max-width: 680px) { .ln-top .seg { display: inline-flex; width: auto; flex: 0 0 auto; } .ln-top .seg a { min-height: 40px; } }
+/* phones: "Details" toggle on each card was a 26px-tall tap target (mobile audit, Dec 6) */
+@media (max-width: 640px) { .lc summary { padding: 13px 0 7px; } }
