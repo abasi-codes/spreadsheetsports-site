@@ -67,10 +67,11 @@ const SS = (() => {
   // "Players" is the leaders page (player search on top); the old /players/ index redirects there, profiles stay at /players/<slug>/
   const NAV = [["Stats", `${P}/leaders/`, HOCKEY ? "Search any NHL player · points, 5v5 defense and goalie leaders" : "Search any player · who's best at scoring, passing, defense"],
                ["Standings", HOCKEY ? "/hockey/cup.html" : "/teams/", HOCKEY ? "Standings for all 32 teams and their Cup odds" : "Standings, rosters and title odds for all 30 teams"],
-               ...(HOCKEY ? [["Trade Sim", "/hockey/trade-simulator/", "Build any NHL trade and check it against the cap"]] : [["Lines", `${P}/lines/`, "Tonight's player lines and how often they've hit"]]),
+               ...(HOCKEY ? [] : [["Lines", `${P}/lines/`, "Tonight's player lines and how often they've hit"]]),
                ["Shop", "https://shop.spreadsheetsports.com/", "Tees, hoodies and hats from the channel"]];
   // NHL "Tools" menu: the data tools that aren't predictions
-  const TOOLS = HOCKEY ? [["/hockey/salary-cap/", "Salary Cap", "Cap space, cap hits and every contract for all 32 teams"],
+  const TOOLS = HOCKEY ? [["/hockey/trade-simulator/", "Trade Sim", "Build any NHL trade and check it against the cap"],
+                          ["/hockey/salary-cap/", "Salary Cap", "Cap space, cap hits and every contract for all 32 teams"],
                           ["/hockey/free-agents/", "Free Agents", "Pending 2027 UFAs and RFAs with projected contracts"],
                           ["/hockey/prospects/", "2027 Draft Rankings", "Consensus big board from 10 public lists"],
                           ["/hockey/prospects/top-100/", "Prospect Rankings", "Top 100 NHL prospects and all 32 farm systems"],
