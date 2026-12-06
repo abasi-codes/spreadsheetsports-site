@@ -22,7 +22,7 @@
 <link rel="icon" href="/assets/img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=39">
+<link rel="stylesheet" href="/assets/css/site.css?v=42">
 <script src="/assets/js/site.js?v=40" defer></script>
 <style>
 .tt-test .big { font: 400 clamp(38px, 5vw, 52px)/1 var(--display); margin: 14px 0 4px; }
@@ -55,7 +55,7 @@
     <div class="wrap">
       <span class="eyebrow">Trash talk model · 29 seasons of play-by-play</span>
       <h1 class="display">Does trash talk<br>actually <span class="hl">work</span>?</h1>
-      <p class="lead">No. I tested it 3 ways: talk in the media during the playoffs, taunts on the court, and the players who talk all game, every game. On average trash talk changes nothing, and a taunt costs your team about 0.6 points.</p>
+      <p class="lead">No. On average trash talk changes nothing, and a taunt costs your team about 0.6 points.</p>
       <div class="meta-row"><span><b>90</b> documented cases</span><span><b>62</b> playoff series</span><span><b>2,259</b> taunts</span><span><b>401,591</b> free throws</span><span>Answer: <b>No</b></span></div>
     </div>
   </section>
@@ -70,20 +70,18 @@
           <div class="big">105 <small>wins vs 105.8 expected</small></div>
           <p>Teams whose players talked in the media, judged on the 224 playoff games after the talk (62 series since 1993).</p>
           <div class="tt-vs"><div><small>Real talkers</small><b>+0.3 pts</b><small>per game vs expected</small></div><div><small>10,000 fake lists</small><b>28%</b><small>did better</small></div></div>
-          <p>The fake lists are playoff teams in the exact same spot in a series, like down 2 games to 1. Talkers shot −0.7 points of true shooting vs normal, targets −0.5. <b style="color:var(--text)">Verdict: nothing.</b></p></div>
+          <details class="fold-note"><summary>The details</summary><p>The fake lists are playoff teams in the exact same spot in a series, like down 2 games to 1. Talkers shot −0.7 points of true shooting vs normal, targets −0.5. <b style="color:var(--text)">Verdict: nothing.</b></p></details></div>
         <div class="card tt-test reveal"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="card-label">Test 2 · The taunt</span><span class="tag red">Costs you</span></div>
           <div class="big">−0.64 <small>points per taunt</small></div>
           <p>2,259 taunts since 1997: a technical foul within 5 seconds of the player's own team making a big play. Net points over the next 2 minutes.</p>
           <div class="tt-vs"><div><small>Momentum</small><b class="pos-n">+0.21</b><small>pts</small></div><div><small>Technical free throw</small><b class="neg-n">−0.86</b><small>pts</small></div></div>
-          <p>Compared with about 3.5 million matched moments: the same kind of play, at the same score and time, with no taunt. The taunter's next 3 shots: 1,440 made vs 1,454 expected. <b style="color:var(--text)">Verdict: it hurts.</b></p></div>
+          <details class="fold-note"><summary>The details</summary><p>Compared with about 3.5 million matched moments: the same kind of play, at the same score and time, with no taunt. The taunter's next 3 shots: 1,440 made vs 1,454 expected. <b style="color:var(--text)">Verdict: it hurts.</b></p></details></div>
         <div class="card tt-test reveal"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="card-label">Test 3 · Career talkers</span><span class="tag">Free throws</span></div>
           <div class="big">1 <small>extra miss every 52 games</small></div>
           <p>Free throws opponents shot with 35 famous talkers on the floor (401,591 of them), each compared with that shooter's own percentage.</p>
           <div class="tt-vs"><div><small>Vs famous talkers</small><b>−0.29</b><small>FT% points</small></div><div><small>Fake lists (median)</small><b>−0.17</b><small>FT% points</small></div></div>
-          <p>Only 4% of 10,000 fake lists of ordinary players did better, but the gap is tiny. In the last 5 minutes of close games it's zero (59% of fake lists did better). <b style="color:var(--text)">Verdict: tiny.</b></p></div>
+          <details class="fold-note"><summary>The details</summary><p>Only 4% of 10,000 fake lists of ordinary players did better, but the gap is tiny. In the last 5 minutes of close games it's zero (59% of fake lists did better). <b style="color:var(--text)">Verdict: tiny.</b></p></details></div>
       </div>
-      <div class="reveal" style="margin-top:22px"><div id="video"></div>
-        <p class="muted" style="font-size:14px;margin:14px 2px 0">Watch the 3 tests get built, plus what Bosh, Larry Johnson and Nurkić said it felt like.</p></div>
     </div>
   </section>
   <section>
@@ -91,7 +89,7 @@
       <div class="card reveal">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px"><span class="card-label">The 4 greats, same tests</span><span class="tag red">No edge</span></div>
         <div id="stars"></div>
-        <p class="dim" style="font-size:13px;margin:14px 0 0">My play-by-play starts in 1997, so it only covers Jordan's last 2 seasons in Chicago and his 2 in Washington (18 technicals: too few to trust). Garnett came closest, but even that's within luck. Kobe's opponents missed more free throws with him on the floor, and even more when he sat, so that's the Lakers, not Kobe.</p>
+        <details class="fold-note" style="margin-top:14px"><summary>About this data</summary><p>My play-by-play starts in 1997, so it only covers Jordan's last 2 seasons in Chicago and his 2 in Washington (18 technicals: too few to trust). Garnett came closest, but even that's within luck. Kobe's opponents missed more free throws with him on the floor, and even more when he sat, so that's the Lakers, not Kobe.</p></details>
       </div>
       <div class="card reveal">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px"><span class="card-label">Why everyone believes it</span><span class="tag">Memory</span></div>
@@ -105,31 +103,27 @@
   <section>
     <div class="wrap">
       <div class="section-head"><div><span class="eyebrow">Test 1 · every series</span><h2 class="display" style="margin-top:12px">All 62 playoff series</h2></div>
-        <p class="muted" style="max-width:460px;margin:0">One row per series: the first player who talked. Expected wins are for the games after the talk. Tap a column to sort; “Famous” marks the cases from the well-known lists.</p></div>
+        <div class="sh-side"><p class="muted">One row per series: the first player who talked.</p><details class="fold-note"><summary>How to read this</summary><p>Expected wins are for the games after the talk. Tap a column to sort; “Famous” marks the cases from the well-known lists.</p></details></div></div>
       <div id="series"></div>
     </div>
   </section>
   <section>
     <div class="wrap">
       <div class="section-head"><div><span class="eyebrow">Test 3 · every talker</span><h2 class="display" style="margin-top:12px">Opponents' free throws vs 35 talkers</h2></div>
-        <p class="muted" style="max-width:460px;margin:0">Opponents' FT% with him on the floor, minus each shooter's own FT%, regular season 1997–2025. For comparison, ordinary players' fake lists land around −0.17. Clutch = last 5 minutes, within 5 points.</p></div>
+        <div class="sh-side"><p class="muted">Opponents' FT% with him on the floor, minus each shooter's own FT%, regular season 1997–2025.</p><details class="fold-note"><summary>How to read this</summary><p>For comparison, ordinary players' fake lists land around −0.17. Clutch = last 5 minutes, within 5 points.</p></details></div></div>
       <div id="talkers"></div>
     </div>
   </section>
-  <section>
+  <section style="padding-top:8px">
     <div class="wrap">
-      <div class="reveal"><span class="eyebrow">Method</span><h2 class="display" style="margin:12px 0 22px">How the model works</h2>
-        <div class="steps">
-          <div class="step"><div><h3>V1 · The raw record</h3><p>Teams whose players talked won only 24 of 62 series (39%). That makes trash talk look like it backfires, but 41 of those 62 teams were the underdog.</p></div></div>
-          <div class="step"><div><h3>V2 · An expected result for every game</h3><p>Each game gets an expected result from the two teams' regular seasons and home court. I backtested it, meaning I checked its odds against games that already happened: all 3,566 playoff games since 1980. Said vs won: 56% → 58% · 65% → 65% · 74% → 76% · 83% → 83%.</p></div></div>
-          <div class="step"><div><h3>V3 · Expected vs actual</h3><p>After the talk, those teams were expected to win 105.8 games. They won 105. In other words, they won almost exactly as often as they should have.</p></div></div>
-          <div class="step"><div><h3>V4–V5 · 10,000 fake lists</h3><p>The real talkers against 10,000 fake lists of playoff teams in the same spot in a series. 28% of the fake lists did better than the real talkers.</p></div></div>
-          <div class="step"><div><h3>Taunts vs a matched control</h3><p>The play-by-play stopped labelling taunts, so a taunt is a technical within 5 seconds of the player's own team making a big play. The raw numbers mislead, because after you score the other team gets the ball. So each taunt is compared with the same kind of play, at the same score and time, with no taunt.</p></div></div>
-          <div class="step"><div><h3>Free throws vs career talkers</h3><p>Nobody can guard a free throw, so if trash talk gets in your head, it should show up there. Each opponent free throw is compared with the shooter's own percentage, then the talkers are compared with 10,000 fake lists of ordinary players.</p></div></div>
-          <div class="step"><div><h3>The greats, separately</h3><p>Every test again on just Jordan, Garnett, Kobe and Luka. The interviews in the video (Bosh, Larry Johnson, Nurkić, Payton) are testimony, not proof.</p></div></div>
-        </div>
-        <p class="dim" style="font-size:13px;margin:22px 0 0">Data: NBA play-by-play 1996-97 to 2024-25 (more than 21,000 technical fouls), Basketball-Reference team ratings and playoff results, and 90 documented trash-talk cases from news reports. Bill Laimbeer, Isiah Thomas and Larry Bird played before the play-by-play starts.</p>
-      </div>
+      <div class="reveal"><div id="video"></div>
+        <p class="muted" style="font-size:14px;margin:14px 2px 0">Watch the 3 tests get built, plus what Bosh, Larry Johnson and Nurkić said it felt like.</p></div>
+    </div>
+  </section>
+  <section class="fold-sec">
+    <div class="wrap">
+      <div class="fold-head"><span class="eyebrow">How it works</span><h2 class="display">How the model works</h2></div>
+      <div class="fold-list"><details class="fold-i"><summary><span class="fold-l">V1</span><span class="fold-h">The raw record</span><span class="fold-g">Teams whose players talked won only 24 of 62 series (39%).</span></summary><div class="fold-b"><p>Teams whose players talked won only 24 of 62 series (39%). That makes trash talk look like it backfires, but 41 of those 62 teams were the underdog.</p></div></details><details class="fold-i"><summary><span class="fold-l">V2</span><span class="fold-h">An expected result for every game</span><span class="fold-g">Each game gets an expected result from the two teams&#x27; regular seasons and home court.</span></summary><div class="fold-b"><p>Each game gets an expected result from the two teams' regular seasons and home court. I backtested it, meaning I checked its odds against games that already happened: all 3,566 playoff games since 1980. Said vs won: 56% → 58% · 65% → 65% · 74% → 76% · 83% → 83%.</p></div></details><details class="fold-i"><summary><span class="fold-l">V3</span><span class="fold-h">Expected vs actual</span><span class="fold-g">After the talk, those teams were expected to win 105.8 games.</span></summary><div class="fold-b"><p>After the talk, those teams were expected to win 105.8 games. They won 105. In other words, they won almost exactly as often as they should have.</p></div></details><details class="fold-i"><summary><span class="fold-l">V4–V5</span><span class="fold-h">10,000 fake lists</span><span class="fold-g">The real talkers against 10,000 fake lists of playoff teams in the same spot in a series.</span></summary><div class="fold-b"><p>The real talkers against 10,000 fake lists of playoff teams in the same spot in a series. 28% of the fake lists did better than the real talkers.</p></div></details><details class="fold-i"><summary><span class="fold-l">Test</span><span class="fold-h">Taunts vs a matched control</span><span class="fold-g">The play-by-play stopped labelling taunts, so a taunt is a technical within 5 seconds of the player&#x27;s own team making a big play.</span></summary><div class="fold-b"><p>The play-by-play stopped labelling taunts, so a taunt is a technical within 5 seconds of the player's own team making a big play. The raw numbers mislead, because after you score the other team gets the ball. So each taunt is compared with the same kind of play, at the same score and time, with no taunt.</p></div></details><details class="fold-i"><summary><span class="fold-l">Test</span><span class="fold-h">Free throws vs career talkers</span><span class="fold-g">Nobody can guard a free throw, so if trash talk gets in your head, it should show up there.</span></summary><div class="fold-b"><p>Nobody can guard a free throw, so if trash talk gets in your head, it should show up there. Each opponent free throw is compared with the shooter's own percentage, then the talkers are compared with 10,000 fake lists of ordinary players.</p></div></details><details class="fold-i"><summary><span class="fold-l">Test</span><span class="fold-h">The greats, separately</span><span class="fold-g">Every test again on just Jordan, Garnett, Kobe and Luka.</span></summary><div class="fold-b"><p>Every test again on just Jordan, Garnett, Kobe and Luka. The interviews in the video (Bosh, Larry Johnson, Nurkić, Payton) are testimony, not proof.</p></div></details><details class="fold-i"><summary><span class="fold-l">Data</span><span class="fold-h">Sources and gaps</span><span class="fold-g">Data: NBA play-by-play 1996-97 to 2024-25 (more than 21,000 technical fouls), Basketball-Reference team ratings and playoff results, and 90…</span></summary><div class="fold-b"><p>Data: NBA play-by-play 1996-97 to 2024-25 (more than 21,000 technical fouls), Basketball-Reference team ratings and playoff results, and 90 documented trash-talk cases from news reports. Bill Laimbeer, Isiah Thomas and Larry Bird played before the play-by-play starts.</p></div></details></div>
     </div>
   </section>
   <section id="newsletter">

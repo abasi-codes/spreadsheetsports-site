@@ -15,7 +15,7 @@
 <link rel="icon" href="/assets/img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=35">
+<link rel="stylesheet" href="/assets/css/site.css?v=42">
 <script src="/assets/js/site.js?v=35" defer></script>
 </head>
 <body>
@@ -73,19 +73,10 @@
     </div>
   </section>
 
-  <section>
-    <div class="wrap grid g2">
-      <div class="reveal"><span class="eyebrow">Method</span><h2 class="display" style="margin:12px 0 22px">What's inside</h2>
-        <div class="steps">
-          <div class="step"><div><h3>Project the season</h3><p>Last three seasons weighted 3-2-1 with an age curve: impact, points, rebounds + assists, games.</p></div></div>
-          <div class="step"><div><h3>Score it like a voter</h3><p>Voters reward all-around stars, the best player on a top seed and win shares. They also remember last year.</p></div></div>
-          <div class="step"><div><h3>Voter fatigue</h3><p>Nobody wins three in a row anymore, and nobody 31+ has won since Nash. Both are in the model.</p></div></div>
-          <div class="step"><div><h3>Last year's Finals</h3><p>Stars from last season's Finals teams get a ×1.3 bump. It was the one late idea that held up in the backtest.</p></div></div>
-          <div class="step"><div><h3>Simulate 10,000 seasons</h3><p>Team records and stat lines vary in every run, and the model counts how often each player wins.</p></div></div>
-        </div>
-      </div>
-      <div class="reveal"><span class="eyebrow">Tested &amp; rejected</span><h2 class="display" style="margin:12px 0 22px">Ideas that failed</h2>
-        <div class="card"><ul class="muted" style="margin:0;padding-left:18px;line-height:1.9">
+  <section class="fold-sec">
+    <div class="wrap">
+      <div class="fold-head"><span class="eyebrow">How it works</span><h2 class="display">What&#x27;s inside</h2></div>
+      <div class="fold-list"><details class="fold-i"><summary><span class="fold-l">Step 1</span><span class="fold-h">Project the season</span><span class="fold-g">Last three seasons weighted 3-2-1 with an age curve…</span></summary><div class="fold-b"><p>Last three seasons weighted 3-2-1 with an age curve: impact, points, rebounds + assists, games.</p></div></details><details class="fold-i"><summary><span class="fold-l">Step 2</span><span class="fold-h">Score it like a voter</span><span class="fold-g">Voters reward all-around stars, the best player on a top seed and win shares.</span></summary><div class="fold-b"><p>Voters reward all-around stars, the best player on a top seed and win shares. They also remember last year.</p></div></details><details class="fold-i"><summary><span class="fold-l">Step 3</span><span class="fold-h">Voter fatigue</span><span class="fold-g">Nobody wins three in a row anymore, and nobody 31+ has won since Nash.</span></summary><div class="fold-b"><p>Nobody wins three in a row anymore, and nobody 31+ has won since Nash. Both are in the model.</p></div></details><details class="fold-i"><summary><span class="fold-l">Step 4</span><span class="fold-h">Last year's Finals</span><span class="fold-g">Stars from last season&#x27;s Finals teams get a ×1.3 bump.</span></summary><div class="fold-b"><p>Stars from last season's Finals teams get a ×1.3 bump. It was the one late idea that held up in the backtest.</p></div></details><details class="fold-i"><summary><span class="fold-l">Step 5</span><span class="fold-h">Simulate 10,000 seasons</span><span class="fold-g">Team records and stat lines vary in every run, and the model counts how often each player wins.</span></summary><div class="fold-b"><p>Team records and stat lines vary in every run, and the model counts how often each player wins.</p></div></details><details class="fold-i"><summary><span class="fold-l">Tested &amp; rejected</span><span class="fold-h">Ideas that failed</span><span class="fold-g">What was tested and dropped, and the model&#x27;s blind spot: leaps.</span></summary><div class="fold-b"><div class="card"><ul style="margin:0 0 12px;padding-left:18px;line-height:1.9">
           <li>Extra credit for the scoring champ, triple-doubles, advanced-stat leaders or the best record</li>
           <li>Punishing injury history, boosting young "breakout" candidates</li>
           <li>Vegas win totals, Vegas MVP odds, one giant model that learns everything: all worse</li>
@@ -93,8 +84,7 @@
           <li>How well a player played last postseason (scoring, plus-minus): sharper odds, fewer winners</li>
           <li>Blocks, steals and DPOY votes (defensive win shares did help)</li>
         </ul></div>
-        <p class="callout" style="margin-top:18px">The model's blind spot: leaps. Rose in 2011, Curry in 2015, Giannis in 2019 and Jokić in 2021 all came out of nowhere.</p>
-      </div>
+        <p class="callout" style="margin-top:18px">The model's blind spot: leaps. Rose in 2011, Curry in 2015, Giannis in 2019 and Jokić in 2021 all came out of nowhere.</p></div></details></div>
     </div>
   </section>
   <section style="padding-top:8px">

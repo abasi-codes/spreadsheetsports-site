@@ -15,7 +15,7 @@
 <link rel="icon" href="/assets/img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=35">
+<link rel="stylesheet" href="/assets/css/site.css?v=42">
 <script src="/assets/js/site.js?v=35" defer></script>
 </head>
 <body>
@@ -75,23 +75,14 @@
     </div>
   </section>
 
-  <section>
-    <div class="wrap grid g2">
-      <div class="reveal"><span class="eyebrow">Method</span><h2 class="display" style="margin:12px 0 22px">How a season is simulated</h2>
-        <div class="steps">
-          <div class="step"><div><h3>Project every team</h3><p>Last season's net rating, adjusted for roster changes by each player's minutes and impact, plus playoff experience.</p></div></div>
-          <div class="step"><div><h3>Play the real schedule</h3><p>All 1,230 games. Each game's win chance comes from the rating gap plus about 2 points of home court.</p></div></div>
-          <div class="step"><div><h3>Add October uncertainty</h3><p>Every simulated season gives each team a random shake, because nobody knows exactly how good a team is before tip-off.</p></div></div>
-          <div class="step"><div><h3>Play-in &amp; playoffs</h3><p>Real seeding rules, best-of-seven series with 2-2-1-1-1 home court. Then repeat 10,000 times.</p></div></div>
-        </div>
-      </div>
-      <div class="reveal"><span class="eyebrow">Tested &amp; rejected</span><h2 class="display" style="margin:12px 0 22px">Ideas that failed</h2>
-        <div class="card"><ul class="muted" style="margin:0;padding-left:18px;line-height:1.9">
+  <section class="fold-sec">
+    <div class="wrap">
+      <div class="fold-head"><span class="eyebrow">How it works</span><h2 class="display">How a season is simulated</h2></div>
+      <div class="fold-list"><details class="fold-i"><summary><span class="fold-l">Step 1</span><span class="fold-h">Project every team</span><span class="fold-g">Last season&#x27;s net rating, adjusted for roster changes by each player&#x27;s minutes and impact, plus playoff experience.</span></summary><div class="fold-b"><p>Last season's net rating, adjusted for roster changes by each player's minutes and impact, plus playoff experience.</p></div></details><details class="fold-i"><summary><span class="fold-l">Step 2</span><span class="fold-h">Play the real schedule</span><span class="fold-g">All 1,230 games. Each game&#x27;s win chance comes from the rating gap plus about 2 points of home court.</span></summary><div class="fold-b"><p>All 1,230 games. Each game's win chance comes from the rating gap plus about 2 points of home court.</p></div></details><details class="fold-i"><summary><span class="fold-l">Step 3</span><span class="fold-h">Add October uncertainty</span><span class="fold-g">Every simulated season gives each team a random shake, because nobody knows exactly how good a team is before tip-off.</span></summary><div class="fold-b"><p>Every simulated season gives each team a random shake, because nobody knows exactly how good a team is before tip-off.</p></div></details><details class="fold-i"><summary><span class="fold-l">Step 4</span><span class="fold-h">Play-in &amp; playoffs</span><span class="fold-g">Real seeding rules, best-of-seven series with 2-2-1-1-1 home court.</span></summary><div class="fold-b"><p>Real seeding rules, best-of-seven series with 2-2-1-1-1 home court. Then repeat 10,000 times.</p></div></details><details class="fold-i"><summary><span class="fold-l">Tested &amp; rejected</span><span class="fold-h">Ideas that failed</span><span class="fold-g">6 ideas that made the backtest worse or no better.</span></summary><div class="fold-b"><ul style="margin:0 0 12px;padding-left:18px;line-height:1.9">
           <li>Aging and health discounts</li><li>Rings already won</li><li>Roster continuity</li>
           <li>Two-year net rating</li><li>Coaching experience</li><li>Defense-specific ratings</li>
         </ul>
-        <p class="dim" style="font-size:13px;margin:16px 0 0">Each made the backtest worse or no better, so none of them made the final model.</p></div>
-      </div>
+        <p class="dim" style="font-size:13px;margin:16px 0 0">Each made the backtest worse or no better, so none of them made the final model.</p></div></details></div>
     </div>
   </section>
   <section style="padding-top:8px">

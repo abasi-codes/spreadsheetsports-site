@@ -22,7 +22,7 @@
 <link rel="icon" href="/assets/img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=39">
+<link rel="stylesheet" href="/assets/css/site.css?v=42">
 <script src="/assets/js/site.js?v=40" defer></script>
 <style>
 .big-num { font: 400 clamp(34px, 5vw, 46px)/1.05 var(--display); margin: 12px 0 10px; }
@@ -56,7 +56,7 @@
     <div class="wrap">
       <span class="eyebrow">Injury model · 1989-90 to 2025-26</span>
       <h1 class="display">Are NBA injuries<br><span class="hl">really</span> getting worse?</h1>
-      <p class="lead">Yes. Rotation players missed 16.8% of their teams' games from 1990 to 2010 and 27.0% in 2025-26, the most in 37 seasons. But it's not the injuries you'd guess: most of the rise is absences of 1 to 3 weeks, and stars went from the most available players in the league to the least.</p>
+      <p class="lead">Yes. Rotation players missed 16.8% of their teams' games from 1990 to 2010 and 27.0% in 2025-26, the most in 37 seasons.</p>
       <div class="meta-row"><span><b>955,424</b> box-score lines</span><span><b>37</b> seasons</span><span><b>10,000</b> simulated seasons</span><span>Answer: <b>Yes, 27.0% in 2025-26</b></span></div>
     </div>
   </section>
@@ -72,37 +72,16 @@
         <div class="big-num">+8 <span class="dim" style="font-size:.5em">points</span></div>
         <p class="muted">Of the rise since 1990-2010, about 2 points are single-game absences (where rest days live) and just 1 is absences of 20+ games. The other 5 come from absences of 2 to 19 games: 1 to 3 weeks.</p></div>
     </div>
-    <div class="reveal" style="margin-top:22px"><div id="video"></div>
-      <p class="muted" style="font-size:14px;margin:14px 2px 0">Watch the model get built, version by version.</p></div>
   </div></section>
   <section><div class="wrap">
     <div class="section-head"><div><span class="eyebrow">Every season</span><h2 class="display" style="margin-top:12px">Share of games missed</h2></div>
-      <p class="muted" style="max-width:440px;margin:0">Rotation players, all absences, 1989-90 to 2025-26. The jump starts in 2017-18, before COVID, and each of the last 4 seasons is higher than any season before 2018. Hover or tap a bar.</p></div>
+      <div class="sh-side"><p class="muted">Rotation players, all absences, 1989-90 to 2025-26.</p><details class="fold-note"><summary>What the chart shows</summary><p>The jump starts in 2017-18, before COVID, and each of the last 4 seasons is higher than any season before 2018. Hover or tap a bar.</p></details></div></div>
     <div class="card reveal"><div id="chart"></div></div>
   </div></section>
   <section><div class="wrap">
-    <div class="section-head"><div><span class="eyebrow">Version 3</span><h2 class="display" style="margin-top:12px">The usual explanations don't fit</h2></div>
-      <p class="muted" style="max-width:440px;margin:0">The 4 explanations I hear most, tested against the data.</p></div>
-    <div class="grid g4">
-      <div class="card myth reveal"><span class="card-label">Pace</span><h3><s>Faster games</s></h3><p class="muted">Teams play faster than in the 2000s (91.5 possessions), but the early 1990s (96.9) were nearly as fast as today (99.0), and those were the healthiest seasons in my data.</p></div>
-      <div class="card myth reveal"><span class="card-label">Age</span><h3><s>Older players</s></h3><p class="muted">Rotation players are younger now (26.5) than in 1990-2010 (27.6). Adjusting for age, minutes and star status barely moves the rise (5.9 points raw, 5.6 adjusted).</p></div>
-      <div class="card myth reveal"><span class="card-label">Schedule</span><h3><s>More back-to-backs</s></h3><p class="muted">The schedule got easier: about 21 back-to-backs a team per season in 1990-2010, about 14 now.</p></div>
-      <div class="card myth reveal"><span class="card-label">Minutes</span><h3><s>Heavier minutes</s></h3><p class="muted">Rotation players average 27 minutes a game now, against 28.5 back then. They play less, rest more, and still miss more games.</p></div>
-    </div>
-    <div class="card reveal" style="margin-top:18px"><p class="muted" style="margin:0">What does fit is the shape of the absences: almost twice as many injury-type absences per game played (22.4 → 40.3 per 1,000 games), but each one a little shorter (7.7 → 6.8 games). That points to teams managing bodies differently, although box scores can't prove it. And a 2024 report the NBA commissioned found that resting players did not lower their risk of getting hurt later in the season: rest didn't buy health.</p></div>
-  </div></section>
-  <section><div class="wrap">
-    <div class="section-head"><div><span class="eyebrow">Version 4</span><h2 class="display" style="margin-top:12px">Severe injuries and the Achilles</h2></div>
-      <p class="muted" style="max-width:440px;margin:0">Short absences are up a lot. Severe ones are up a little.</p></div>
-    <div class="grid g2">
-      <div class="card reveal"><span class="card-label">Absences of 20+ games</span>
-        <div class="big-num">14.4 <span class="dim">→</span> 18.4</div>
-        <p class="muted">Per 100 rotation players a season, 1990-2010 vs the last 4 seasons: a rise of about 25%, much smaller than everything else. By games lost to long absences, 2025-26 ranks just 5th, behind seasons like 1996-97.</p></div>
-      <div class="card reveal"><span class="card-label">The 2024-25 Achilles cluster</span>
-        <div class="big-num"><span class="red">7</span> <span class="dim" style="font-size:.5em">tears vs 0.88 a season</span></div>
-        <p class="muted">7 players tore an Achilles during the 2024-25 season or playoffs: <a href="/players/james-wiseman/">James Wiseman</a> <span class="dim">(IND)</span>, <a href="/players/isaiah-jackson/">Isaiah Jackson</a> <span class="dim">(IND)</span>, <a href="/players/dru-smith/">Dru Smith</a> <span class="dim">(MIA)</span>, <a href="/players/dejounte-murray/">Dejounte Murray</a> <span class="dim">(NOP)</span>, <a href="/players/damian-lillard/">Damian Lillard</a> <span class="dim">(MIL, playoffs)</span>, <a href="/players/jayson-tatum/">Jayson Tatum</a> <span class="dim">(BOS, playoffs)</span>, <a href="/players/tyrese-haliburton/">Tyrese Haliburton</a> <span class="dim">(IND, playoffs)</span>. At the 1990-2024 rate that happens about once in 10,000 seasons, so it was a real cluster. But 2025-26 had only 1, and without that one record year the long-term rise isn't statistically significant. ACL tears have stayed flat at about 2 a season.</p>
-        <p class="dim" style="font-size:13px;margin:12px 0 0">Before the 2026-27 opener there were already 3 more full Achilles tears in the preseason: <a href="/players/ariel-hukporti/">Ariel Hukporti</a> <span class="dim">(PHI)</span>, Otega Oweh <span class="dim">(OKC)</span>, <a href="/players/ben-simmons/">Ben Simmons</a> <span class="dim">(SAC)</span>.</p></div>
-    </div>
+    <div class="section-head"><div><span class="eyebrow">The board</span><h2 class="display" style="margin-top:12px">All 37 seasons</h2></div>
+      <div class="sh-side"><p class="muted">Share of their teams' games that rotation players missed, split by how long each absence lasted.</p><details class="fold-note"><summary>How to read this</summary><p>Tap a column to sort. Stars = All-Star or All-NBA the season before. Achilles = full tears during the season or playoffs.</p></details></div></div>
+    <div id="table"></div>
   </div></section>
   <section><div class="wrap">
     <div class="section-head"><div><span class="eyebrow">This season</span><h2 class="display" style="margin-top:12px">2026-27, as of Oct 27, 2026</h2></div>
@@ -116,25 +95,41 @@
         <p class="muted">In past seasons the opening week only loosely predicted the full season. The opening week was normal; the full season is still open.</p></div>
     </div>
   </div></section>
-  <section><div class="wrap">
-    <div class="section-head"><div><span class="eyebrow">The board</span><h2 class="display" style="margin-top:12px">All 37 seasons</h2></div>
-      <p class="muted" style="max-width:440px;margin:0">Share of their teams' games that rotation players missed, split by how long each absence lasted. Tap a column to sort. Stars = All-Star or All-NBA the season before. Achilles = full tears during the season or playoffs.</p></div>
-    <div id="table"></div>
+  <section style="padding-top:8px"><div class="wrap">
+    <div class="reveal"><div id="video"></div>
+      <p class="muted" style="font-size:14px;margin:14px 2px 0">Watch the model get built, version by version.</p></div>
   </div></section>
-  <section><div class="wrap grid g2">
-    <div class="reveal"><span class="eyebrow">Method</span><h2 class="display" style="margin:12px 0 22px">How the model works</h2>
-      <div class="steps">
+  <section class="fold-sec">
+    <div class="wrap">
+      <div class="fold-head"><span class="eyebrow">How it works</span><h2 class="display">How the model works</h2></div>
+      <div class="fold-list"><details class="fold-i"><summary><span class="fold-l">Version 3</span><span class="fold-h">The usual explanations don't fit</span><span class="fold-g">The 4 explanations I hear most, tested against the data.</span></summary><div class="fold-b"><p>The 4 explanations I hear most, tested against the data.</p>
+<div class="grid g4">
+      <div class="card myth"><span class="card-label">Pace</span><h3><s>Faster games</s></h3><p class="muted">Teams play faster than in the 2000s (91.5 possessions), but the early 1990s (96.9) were nearly as fast as today (99.0), and those were the healthiest seasons in my data.</p></div>
+      <div class="card myth"><span class="card-label">Age</span><h3><s>Older players</s></h3><p class="muted">Rotation players are younger now (26.5) than in 1990-2010 (27.6). Adjusting for age, minutes and star status barely moves the rise (5.9 points raw, 5.6 adjusted).</p></div>
+      <div class="card myth"><span class="card-label">Schedule</span><h3><s>More back-to-backs</s></h3><p class="muted">The schedule got easier: about 21 back-to-backs a team per season in 1990-2010, about 14 now.</p></div>
+      <div class="card myth"><span class="card-label">Minutes</span><h3><s>Heavier minutes</s></h3><p class="muted">Rotation players average 27 minutes a game now, against 28.5 back then. They play less, rest more, and still miss more games.</p></div>
+    </div>
+    <div class="card" style="margin-top:18px"><p class="muted" style="margin:0">What does fit is the shape of the absences: almost twice as many injury-type absences per game played (22.4 → 40.3 per 1,000 games), but each one a little shorter (7.7 → 6.8 games). That points to teams managing bodies differently, although box scores can't prove it. And a 2024 report the NBA commissioned found that resting players did not lower their risk of getting hurt later in the season: rest didn't buy health.</p></div></div></details><details class="fold-i"><summary><span class="fold-l">Version 4</span><span class="fold-h">Severe injuries and the Achilles</span><span class="fold-g">Short absences are up a lot. Severe ones are up a little.</span></summary><div class="fold-b"><p>Short absences are up a lot. Severe ones are up a little.</p>
+<div class="grid g2">
+      <div class="card"><span class="card-label">Absences of 20+ games</span>
+        <div class="big-num">14.4 <span class="dim">→</span> 18.4</div>
+        <p class="muted">Per 100 rotation players a season, 1990-2010 vs the last 4 seasons: a rise of about 25%, much smaller than everything else. By games lost to long absences, 2025-26 ranks just 5th, behind seasons like 1996-97.</p></div>
+      <div class="card"><span class="card-label">The 2024-25 Achilles cluster</span>
+        <div class="big-num"><span class="red">7</span> <span class="dim" style="font-size:.5em">tears vs 0.88 a season</span></div>
+        <p class="muted">7 players tore an Achilles during the 2024-25 season or playoffs: <a href="/players/james-wiseman/">James Wiseman</a> <span class="dim">(IND)</span>, <a href="/players/isaiah-jackson/">Isaiah Jackson</a> <span class="dim">(IND)</span>, <a href="/players/dru-smith/">Dru Smith</a> <span class="dim">(MIA)</span>, <a href="/players/dejounte-murray/">Dejounte Murray</a> <span class="dim">(NOP)</span>, <a href="/players/damian-lillard/">Damian Lillard</a> <span class="dim">(MIL, playoffs)</span>, <a href="/players/jayson-tatum/">Jayson Tatum</a> <span class="dim">(BOS, playoffs)</span>, <a href="/players/tyrese-haliburton/">Tyrese Haliburton</a> <span class="dim">(IND, playoffs)</span>. At the 1990-2024 rate that happens about once in 10,000 seasons, so it was a real cluster. But 2025-26 had only 1, and without that one record year the long-term rise isn't statistically significant. ACL tears have stayed flat at about 2 a season.</p>
+        <p class="dim" style="font-size:13px;margin:12px 0 0">Before the 2026-27 opener there were already 3 more full Achilles tears in the preseason: <a href="/players/ariel-hukporti/">Ariel Hukporti</a> <span class="dim">(PHI)</span>, Otega Oweh <span class="dim">(OKC)</span>, <a href="/players/ben-simmons/">Ben Simmons</a> <span class="dim">(SAC)</span>.</p></div>
+    </div></div></details><details class="fold-i"><summary><span class="fold-l">Method</span><span class="fold-h">Five versions</span><span class="fold-g">From a raw count of games missed to 10,000 simulated seasons and a backtest.</span></summary><div class="fold-b"><div class="steps">
         <div class="step"><div><h3>V1 · The raw count</h3><p>Total games rotation players missed each season: about 3,363 a season in 1990-2010, 6,704 in 2025-26. Unfair on its own: the league added 3 teams and coaches spread minutes across more players.</p></div></div>
         <div class="step"><div><h3>V2 · A fair rate</h3><p>Each player's games missed divided by the games his team played while he was on the roster, then split by absence length: 1 game, 2 to 19, and 20+.</p></div></div>
         <div class="step"><div><h3>V3 · Who, and why</h3><p>Stars vs everyone else, then the usual explanations: pace, age, back-to-backs and minutes, with an age-adjusted check.</p></div></div>
         <div class="step"><div><h3>V4 · Severe injuries</h3><p>Absences of 20+ games, plus a hand-checked list of full Achilles and ACL tears during the season or playoffs.</p></div></div>
         <div class="step"><div><h3>V5 · Noise and a backtest</h3><p>10,000 simulated seasons where nothing changed after 2010, each built from random real 1990-2010 player seasons. They landed between 14.55% and 19.53%, and none reached even the lowest of the last 4 real seasons (22.8%, 2023-24). A backtest predicts each past season using only the seasons before it: the "nothing changes" forecast was too low in 26 of 27 seasons since 1999-2000, off by about 5 points a year since 2018.</p></div></div>
-      </div></div>
-    <div class="reveal"><span class="eyebrow">The rules</span><h2 class="display" style="margin:12px 0 22px">What counts as a game missed</h2>
-      <div class="card"><p class="muted" style="margin:0 0 10px">Injury reports keep changing (injured lists, official reports, resting rules, the 65-game minimum), so I used the one thing that hasn't changed since the 1980s: the box score. Either you played or you didn't.</p>
+      </div></div></details><details class="fold-i"><summary><span class="fold-l">The rules</span><span class="fold-h">What counts as a game missed</span><span class="fold-g">Injury reports keep changing (injured lists, official reports, resting rules, the 65-game minimum), so I used the one thing that hasn&#x27;t changed since the 1980s…</span></summary><div class="fold-b"><p class="muted" style="margin:0 0 10px">Injury reports keep changing (injured lists, official reports, resting rules, the 65-game minimum), so I used the one thing that hasn't changed since the 1980s: the box score. Either you played or you didn't.</p>
         <p class="muted" style="margin:0 0 10px">955,424 regular-season box-score lines, 1986-87 to Oct 27, 2026. A rotation player is anyone who plays about 20 minutes a night. If he isn't in his team's box score, that's a game missed.</p>
-        <p class="dim" style="font-size:13px;margin:16px 0 0">A box score can't say why a player sat: injury, illness, rest or suspension all count. That's why later versions split absences by length. 2019-20 and 2020-21 were shortened seasons, and 2021-22 includes COVID protocol absences.</p></div></div>
-  </div></section>
+        <p class="dim" style="font-size:13px;margin:16px 0 0">A box score can't say why a player sat: injury, illness, rest or suspension all count. That's why later versions split absences by length. 2019-20 and 2020-21 were shortened seasons, and 2021-22 includes COVID protocol absences.</p></div></details></div>
+    </div>
+  </section>
+
   <section id="newsletter">
     <div class="wrap">
       <div class="card news reveal">

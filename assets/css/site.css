@@ -1220,3 +1220,46 @@ body[data-adv] .adv-sec, body[data-player] .adv-sec { padding: 10px 0; }
 .hero-cta-card.compact .btn.big { width: 100%; justify-content: center; }
 .hero-cta-card.compact .or { margin: 12px 0 10px; }
 @media (max-width: 600px) { .hero-film .hero-cta-card.compact { padding: 14px; } }
+/* ===================== declutter (v42): data first, explanation on demand =====================
+   Same look as /hockey/salary-cap/ (.sc-acc / .sc-fold): long explainer sections become ONE collapsed list
+   (.fold-list > details.fold-i: small label, bold title, one-line gist, +/–), notes/caveats fold into a small
+   "details.fold-note" link. Content stays in the HTML, just closed by default. */
+.fold-sec .fold-head { margin-bottom: 18px; }
+.fold-sec .fold-head h2 { margin-top: 12px; }
+.fold-list { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel); }
+.fold-i + .fold-i { border-top: 1px solid var(--line); }
+.fold-i > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 130px minmax(0, 1fr) 20px; gap: 2px 18px; align-items: baseline; padding: 16px 20px; }
+.fold-i > summary::-webkit-details-marker { display: none; }
+.fold-i > summary::after { content: "+"; grid-column: 3; grid-row: 1 / span 2; align-self: center; font: 500 20px var(--mono); color: var(--dim); }
+.fold-i[open] > summary::after { content: "–"; }
+.fold-i > summary:hover { background: var(--panel-2); }
+.fold-i > summary:focus-visible { outline: 2px solid var(--yellow); outline-offset: -2px; }
+.fold-l { grid-row: 1 / span 2; font: 600 10.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.fold-h { font-weight: 700; font-size: 16px; color: var(--text); }
+.fold-g { grid-column: 2; font-size: 14px; color: var(--muted); }
+.fold-i[open] .fold-g { display: none; }
+.fold-b { padding: 0 20px 22px calc(20px + 130px + 18px); max-width: 980px; color: var(--muted); font-size: 15px; }
+.fold-b > :first-child { margin-top: 0; }
+.fold-b > :last-child { margin-bottom: 0; }
+.fold-b p { margin: 0 0 12px; }
+.fold-b .card { background: var(--panel-2); }
+.fold-b .grid { gap: 12px; }
+@media (max-width: 640px) {
+  .fold-i > summary { grid-template-columns: minmax(0, 1fr) 20px; padding: 14px 16px; }
+  .fold-l { grid-row: auto; }
+  .fold-h, .fold-g { grid-column: 1; }
+  .fold-i > summary::after { grid-column: 2; grid-row: 1 / span 3; }
+  .fold-b { padding: 0 16px 18px; }
+}
+.fold-note { margin-top: 12px; max-width: 760px; }
+.section-head > .fold-note { margin-top: 0; align-self: end; }
+.fold-note > summary { cursor: pointer; list-style: none; display: inline-block; font: 600 12px var(--mono); letter-spacing: .06em; color: var(--dim); }
+.fold-note > summary::-webkit-details-marker { display: none; }
+.fold-note > summary::before { content: "+ "; }
+.fold-note[open] > summary::before { content: "– "; }
+.fold-note > summary:hover { color: var(--muted); }
+.fold-note > :not(summary) { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+.fold-note p { margin: 8px 0 0; }
+.sh-side { max-width: 460px; }
+.sh-side > p { margin: 0; }
+.sh-side > .fold-note { margin-top: 8px; }

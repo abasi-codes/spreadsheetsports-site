@@ -1,4 +1,4 @@
-"""Lines job: refresh data/lines_nba.json, data/lines_nhl.json and data/lines_slate.json.
+"""Lines job: refresh data/lines_nba.json, data/lines_nhl.json, data/lines_slate.json and data/lines_scores.json.
 
     python3 jobs/lines/run.py            # both sports
     python3 jobs/lines/run.py --sport nhl
@@ -280,6 +280,36 @@ def extras(now, sports):
     return ok
 
 
+def scores(now, sports):
+    """data/lines_scores.json: yesterday's, today's and tomorrow's games for the home-page ticker (assets/js/ticker.js).
+    "Today" is the slate day (ET, rolls over at 5 AM like the Lines page)."""
+    sd = (now.astimezone(ET) - timedelta(hours=5)).date()
+    try:
+        old = json.load(open(os.path.join(DATA, "lines_scores.json")))
+    except (OSError, ValueError):
+        old = {}
+    out = {"v": 1, "today": sd.isoformat()}
+    for sport in ("nba", "nhl"):
+        if sport not in sports:
+            out[sport] = old.get(sport, [])
+            continue
+        rows = []
+        try:
+            for i in (-1, 0, 1):
+                day = (sd + timedelta(days=i)).isoformat()
+                for g in slate_for(sport, day):
+                    r = {"d": day, **{k: g[k] for k in ("id", "start", "state", "detail", "home", "away", "hs", "as")}}
+                    if sport == "nba":
+                        r["hc"], r["ac"] = [("#" + x) if x and not x.startswith("#") else x for x in (g["colors"].get(g["home"]), g["colors"].get(g["away"]))]
+                    rows.append(r)
+        except Exception:
+            log(f"[{sport}] scores FAILED, keeping last good:\n" + traceback.format_exc())
+            rows = old.get(sport, [])
+        out[sport] = rows
+    write_if_changed("lines_scores.json", out, now)
+    return True
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sport", choices=["nba", "nhl", "all"], default="all")
@@ -308,6 +338,7 @@ def main():
         merged = {k: v for k, v in old.items() if k in ("nba", "nhl")}
         merged.update(slate)
         write_if_changed("lines_slate.json", merged, now)
+    scores(now, ["nba", "nhl"] if a.sport == "all" else [a.sport])
     ok = extras(now, ["nba", "nhl"] if a.sport == "all" else [a.sport]) and ok
     log(f"requests: {stats['requests']}, errors: {stats['errors']}")
     sys.exit(0 if ok else 1)

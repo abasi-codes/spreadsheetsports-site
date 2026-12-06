@@ -3,3 +3,6 @@ tools/
 redesign_shots/
 research/
 jobs/lines/__pycache__/
+
+# preview-only (derived from unpublished contract data)
+data/hockey_pick_values.json

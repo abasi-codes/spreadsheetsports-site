@@ -22,8 +22,8 @@
 <link rel="icon" href="/assets/img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=39">
-<script src="/assets/js/site.js?v=40" defer></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=42">
+<script src="/assets/js/site.js?v=41" defer></script>
 </head>
 <body>
 <main>
@@ -51,28 +51,9 @@
   <section>
     <div class="wrap">
       <div class="section-head"><div><span class="eyebrow">10,000 simulated seasons</span><h2 class="display" style="margin-top:12px">Every player's chance</h2></div>
-        <p class="muted" style="max-width:460px;margin:0">Share of 10,000 simulated seasons each player won. The two Spurs in the top 3 add up to about a 35% chance the award goes to San Antonio. Vegas odds as of Oct 17, 2026 (via SI); "Implied" is the chance those odds suggest. Search a name or tap a column to sort.</p></div>
+        <div class="sh-side"><p class="muted">Share of 10,000 simulated seasons each player won.</p><details class="fold-note"><summary>How to read this</summary><p>The two Spurs in the top 3 add up to about a 35% chance the award goes to San Antonio. Vegas odds as of Oct 17, 2026 (via SI); "Implied" is the chance those odds suggest. Search a name or tap a column to sort.</p></details></div></div>
       <div id="smoy-search" class="search" style="max-width:420px;margin-bottom:16px"><input type="search" placeholder="Search a player or team" autocomplete="off" aria-label="Search a player"></div>
       <div id="rows"></div>
-    </div>
-  </section>
-  <section>
-    <div class="wrap">
-      <div class="section-head"><div><span class="eyebrow">Why it's so hard</span><h2 class="display" style="margin-top:12px">Nobody predicts this award</h2></div>
-        <p class="muted" style="max-width:460px;margin:0">You have to guess who plays well <i>and</i> who comes off the bench, and coaches change rotations all the time. The last three winners were long shots in October: Naz Reid (+5000), Payton Pritchard (+5000), Keldon Johnson (+6000).</p></div>
-      <div class="grid g3 reveal"><div class="card stat"><span class="card-label">ESPN preseason expert panels</span><div class="big">0<small> / 8</small></div></div><div class="card stat"><span class="card-label">NBA GMs (best bench player)</span><div class="big">1<small> / 5</small></div></div><div class="card stat"><span class="card-label">Vegas preseason favourite</span><div class="big">2<small> / 9</small></div></div></div>
-    </div>
-  </section>
-  <section>
-    <div class="wrap">
-      <span class="eyebrow">How it was built</span><h2 class="display" style="margin:12px 0 10px">Five versions</h2>
-      <p class="muted" style="max-width:640px;margin:0 0 18px">Each version is <b>backtested</b>: it goes back to every season from 1985 to 2026, sees only what was known on opening night, and we check how often its favourite actually won. Like old exams with the answers covered up.</p>
-      <div id="vers" class="grid g3 reveal"></div>
-      <div class="grid g3 reveal" style="margin-top:18px">
-        <div class="card"><span class="card-label">The rule</span><h3>More games off the bench than started</h3><p class="muted">That's the only eligibility rule. There's no 65-game rule for this award, so the model's job is to guess the role as much as the stats.</p></div>
-        <div class="card"><span class="card-label">The cheat test</span><h3>11 / 42 even with the answers</h3><p class="muted">Given every team's real final record, something nobody knows in October, a preseason model still only picked 11 winners. The award is decided during the season.</p></div>
-        <div class="card"><span class="card-label">Coming Dec 1</span><h3>The 20-game version</h3><p class="muted">A version that waits for the first 20 games picked 12 winners over 37 seasons, against 6 for the preseason model. It runs around December 1.</p></div>
-      </div>
     </div>
   </section>
   <section>
@@ -85,15 +66,23 @@
   <section>
     <div class="wrap">
       <div class="section-head"><div><span class="eyebrow">Report card</span><h2 class="display" style="margin-top:12px">Every Sixth Man since 1985</h2></div>
-        <p class="muted" style="max-width:460px;margin:0">Where the final model ranked each winner before the season. Green: the favourite won (7). Yellow: 2nd or 3rd (2). "Not ranked" means the model gave him almost no chance.</p></div>
+        <div class="sh-side"><p class="muted">Where the final model ranked each winner before the season.</p><details class="fold-note"><summary>How to read this</summary><p>Green: the favourite won (7). Yellow: 2nd or 3rd (2). "Not ranked" means the model gave him almost no chance.</p></details></div></div>
       <div id="report"></div>
     </div>
   </section>
   <section>
     <div class="wrap">
       <div class="section-head"><div><span class="eyebrow">Model vs Vegas</span><h2 class="display" style="margin-top:12px">Did the favourite win?</h2></div>
-        <p class="muted" style="max-width:460px;margin:0">Preseason odds only go back to 2017-18, so this is 9 seasons. The model's favourite won 3, the Vegas favourite 2, and the model gave the real winner 8.3% on average vs Vegas's 5.5%. To be fair: Vegas had the winner in its top three 5 times, the model only 3. Neither favourite has won since 2020-21, and the last three winners were 50-to-1 or longer.</p></div>
+        <div class="sh-side"><p class="muted">The model's favourite won 3 of 9 seasons, the Vegas favourite 2.</p><details class="fold-note"><summary>The full comparison</summary><p>Preseason odds only go back to 2017-18, so this is 9 seasons. The model's favourite won 3, the Vegas favourite 2, and the model gave the real winner 8.3% on average vs Vegas's 5.5%. To be fair: Vegas had the winner in its top three 5 times, the model only 3. Neither favourite has won since 2020-21, and the last three winners were 50-to-1 or longer.</p></details></div></div>
       <div id="vegas"></div>
+    </div>
+  </section>
+  <section class="fold-sec">
+    <div class="wrap">
+      <div class="fold-head"><span class="eyebrow">How it works</span><h2 class="display">How the model works</h2></div>
+      <div class="fold-list"><details class="fold-i"><summary><span class="fold-l">Why it&#x27;s so hard</span><span class="fold-h">Nobody predicts this award</span><span class="fold-g">You have to guess who plays well and who comes off the bench, and coaches change rotations all the time.</span></summary><div class="fold-b"><p>You have to guess who plays well <i>and</i> who comes off the bench, and coaches change rotations all the time. The last three winners were long shots in October: Naz Reid (+5000), Payton Pritchard (+5000), Keldon Johnson (+6000).</p>
+      <div class="grid g3"><div class="card stat"><span class="card-label">ESPN preseason expert panels</span><div class="big">0<small> / 8</small></div></div><div class="card stat"><span class="card-label">NBA GMs (best bench player)</span><div class="big">1<small> / 5</small></div></div><div class="card stat"><span class="card-label">Vegas preseason favourite</span><div class="big">2<small> / 9</small></div></div></div></div></details><details class="fold-i"><summary><span class="fold-l">How it was built</span><span class="fold-h">Five versions</span><span class="fold-g">Each version is backtested on every season from 1985 to 2026, using only what was known on opening night.</span></summary><div class="fold-b"><p>Each version is <b>backtested</b>: it goes back to every season from 1985 to 2026, sees only what was known on opening night, and we check how often its favourite actually won. Like old exams with the answers covered up.</p>
+      <div id="vers" class="grid g3"></div></div></details><details class="fold-i"><summary><span class="fold-l">The rule</span><span class="fold-h">More games off the bench than started</span><span class="fold-g">That&#x27;s the only eligibility rule.</span></summary><div class="fold-b"><p>That's the only eligibility rule. There's no 65-game rule for this award, so the model's job is to guess the role as much as the stats.</p></div></details><details class="fold-i"><summary><span class="fold-l">The cheat test</span><span class="fold-h">11 / 42 even with the answers</span><span class="fold-g">Given every team&#x27;s real final record, something nobody knows in October, a preseason model still only picked 11 winners.</span></summary><div class="fold-b"><p>Given every team's real final record, something nobody knows in October, a preseason model still only picked 11 winners. The award is decided during the season.</p></div></details><details class="fold-i"><summary><span class="fold-l">Coming Dec 1</span><span class="fold-h">The 20-game version</span><span class="fold-g">A version that waits for the first 20 games picked 12 winners over 37 seasons, against 6 for the preseason model.</span></summary><div class="fold-b"><p>A version that waits for the first 20 games picked 12 winners over 37 seasons, against 6 for the preseason model. It runs around December 1.</p></div></details></div>
     </div>
   </section>
   <section id="newsletter">
@@ -114,7 +103,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const d = await data("smoy");
   embed($("#video"), d.video);
   function ordn(n) { const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
-  const nm = (r) => r.page ? `<a href="${"/players/" + r.s + "/"}">${esc(r.name)}</a>` : esc(r.name);
+  const nm = (r) => r.page ? `<a href="/players/${r.s}/">${esc(r.name)}</a>` : esc(r.name);
   const pc = (p) => p >= 0.1 ? `${p.toFixed(1)}%` : "<0.1%";
   const cols = [
     { key: "rank", label: "#", num: true, fmt: (r) => r.rank == null ? "—" : r.rank },

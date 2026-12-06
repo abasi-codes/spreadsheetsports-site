@@ -46,7 +46,8 @@ const SS = (() => {
   // Global nav, same shape for both sports: sport switch · Stats · Standings · Lines · Shop · Predictions ▾ · Subscribe.
   // Newsletter + social icons live in the footer (one ask per page; the page itself carries at most one signup).
   const PRED = HOCKEY
-    ? [["/hockey/mvp.html", "NHL MVP odds", "2027 Hart odds for every candidate, 10,000 seasons"],
+    ? [["/hockey/trade-simulator/", "Trade simulator", "Check any trade against the $104M cap"],
+       ["/hockey/mvp.html", "NHL MVP odds", "2027 Hart odds for every candidate, 10,000 seasons"],
        ["/hockey/cup.html", "Stanley Cup odds", "2027 odds for all 32 teams, 10,000 seasons"],
        ["/hockey/underrated.html", "Most underrated", "Impact vs the experts, every team"],
        ["/hockey/overrated.html", "Most overrated", "The experts vs the data, every team"],
@@ -245,7 +246,7 @@ const SS = (() => {
     if (/^\/(hockey\/)?players\/[^/]+\/$/.test(path)) lazy("/assets/js/season-live.js?v=3");
     if (path === "/hockey/leaders/" || path === "/hockey/leaders/index.html") lazy("/assets/js/live-board.js?v=2");
     if (path.startsWith("/teams/") || path.startsWith("/hockey/cup")) lazy("/assets/js/standings.js?v=5");
-    if (path === "/" || path === "/index.html" || path === "/hockey/" || path === "/hockey/index.html") lazy("/assets/js/ticker.js?v=1");
+    if (path === "/" || path === "/index.html" || path === "/hockey/" || path === "/hockey/index.html") lazy("/assets/js/ticker.js?v=2");
     $$("[data-nl]").forEach((el) => newsletter(el, { compact: el.dataset.nl === "compact", note: el.dataset.note }));
     // "Popular" chips stay on one line: drop names from the end until the row fits (re-checked on resize)
     const fitQuick = () => $$(".quick").forEach((nav) => {

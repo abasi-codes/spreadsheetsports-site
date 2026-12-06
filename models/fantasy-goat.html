@@ -22,7 +22,7 @@
 <link rel="icon" href="/assets/img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=39">
+<link rel="stylesheet" href="/assets/css/site.css?v=42">
 <script src="/assets/js/site.js?v=40" defer></script>
 <style>
   .fg-row { display: grid; grid-template-columns: 26px minmax(0, 1fr) 62px; gap: 6px 12px; align-items: center; padding: 12px 2px; border-bottom: 1px solid var(--line); }
@@ -62,7 +62,7 @@
     <div class="wrap">
       <span class="eyebrow">Fantasy GOAT model · all-time</span>
       <h1 class="display">Who is the greatest<br><span class="hl">fantasy basketball</span><br>player ever?</h1>
-      <p class="lead">I scored every NBA season back to 1950-51 in a Yahoo default points league and ran four rounds: best season, best career, most fantasy titles and how dominant you were. The fantasy GOAT is Wilt Chamberlain, with 96.7 out of 100.</p>
+      <p class="lead">The fantasy GOAT is Wilt Chamberlain, with 96.7 out of 100. I scored every NBA season back to 1950-51 in a Yahoo default points league.</p>
       <div class="meta-row"><span><b>76</b> seasons</span><span><b>4,813</b> players</span><span><b>4</b> rounds · 100 points</span><span>Answer: <b>Wilt Chamberlain</b></span></div>
     </div>
   </section>
@@ -81,8 +81,16 @@
 
   <section>
     <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">The full board</span><h2 class="display" style="margin-top:12px">Top 100 fantasy players ever</h2></div>
+        <div class="sh-side"><p class="muted">Tap a column to sort. Best season is pace-adjusted fantasy points per 100 possessions.</p><details class="fold-note"><summary>How to read this</summary><p>Current players link to their stats page.</p></details></div></div>
+      <div id="board-tbl"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
       <div class="section-head"><div><span class="eyebrow">Round by round</span><h2 class="display" style="margin-top:12px">How Wilt won it</h2></div>
-        <p class="muted" style="max-width:440px;margin:0">Each round is worth 25 points. The round winner gets all 25, and everyone else gets points based on how close they came.</p></div>
+        <div class="sh-side"><p class="muted">Each round is worth 25 points.</p><details class="fold-note"><summary>How to read this</summary><p>The round winner gets all 25, and everyone else gets points based on how close they came.</p></details></div></div>
       <div class="grid g2">
         <div class="card reveal fg-round"><span class="card-label">Round 1 · 25 pts</span><h3>The best single season</h3>
           <p>Fantasy points per game, adjusted to the same pace (per 100 possessions), because teams in the sixties played much faster.</p>
@@ -100,13 +108,6 @@
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <div class="section-head"><div><span class="eyebrow">The full board</span><h2 class="display" style="margin-top:12px">Top 100 fantasy players ever</h2></div>
-        <p class="muted" style="max-width:440px;margin:0">Tap a column to sort. Best season is pace-adjusted fantasy points per 100 possessions. Current players link to their stats page.</p></div>
-      <div id="board-tbl"></div>
-    </div>
-  </section>
 
   <section>
     <div class="wrap grid g2" style="align-items:start">
@@ -136,26 +137,19 @@
   <section>
     <div class="wrap">
       <div class="section-head"><div><span class="eyebrow">Every season</span><h2 class="display" style="margin-top:12px">Each year's fantasy No. 1</h2></div>
-        <p class="muted" style="max-width:440px;margin:0">The player with the most total fantasy points each season, and how far ahead of second place he finished. In 1995-96, the year the Bulls went 72-10, it was David Robinson.</p></div>
+        <div class="sh-side"><p class="muted">The player with the most total fantasy points each season, and how far ahead of second place he finished.</p><details class="fold-note"><summary>How to read this</summary><p>In 1995-96, the year the Bulls went 72-10, it was David Robinson.</p></details></div></div>
       <div id="winners"></div>
     </div>
   </section>
 
-  <section>
-    <div class="wrap grid g2">
-      <div class="reveal"><span class="eyebrow">Method</span><h2 class="display" style="margin:12px 0 22px">How the model works</h2>
-        <div class="steps">
-          <div class="step"><div><h3>Score every season</h3><p>Every NBA player-season from 1950-51 to 2025-26, in Yahoo's default points league: a point is worth 1, a rebound 1.2, an assist 1.5, a steal or block 3, and a turnover costs 1.</p></div></div>
-          <div class="step"><div><h3>Fill in the stats nobody counted</h3><p>The NBA didn't track steals or blocks until 1973-74, or turnovers until 1977-78. I learned the patterns from modern players (rebound-heavy big men block more shots, players with the ball a lot turn it over more) and used them to estimate the old seasons.</p></div></div>
-          <div class="step"><div><h3>Check the estimates</h3><p>I tested them on seasons where the real numbers are known. On average they were off by about a quarter of a steal, block or turnover a game.</p></div></div>
-          <div class="step"><div><h3>Adjust for pace</h3><p>Teams in the sixties had far more possessions, so more shots and rebounds to go around. Rounds 1 and 2 put every season on the same pace (per 100 possessions).</p></div></div>
-          <div class="step"><div><h3>Run four rounds</h3><p>Best season, best career, most fantasy titles and dominance. Each round is worth 25 points, scored relative to the round winner, for a total out of 100.</p></div></div>
-        </div></div>
-      <div class="reveal"><span class="eyebrow">The fine print</span><h2 class="display" style="margin:12px 0 22px">Is it just the estimates?</h2>
-        <div class="card"><p class="muted" style="margin:0 0 10px" id="fp1"></p>
-          <p class="muted" style="margin:0 0 10px" id="fp2"></p>
-          <p class="muted" style="margin:0 0 10px">The estimates have one weak spot: they probably underrate the best shot-blockers ever, like Bill Russell (about 2.3 blocks a game in my estimate, while historians guess 6 to 8).</p>
-          <p class="dim" style="font-size:13px;margin:16px 0 0">Seasons need at least 70% of games played to count in Round 1. Data: Basketball-Reference and NBA.com; ESPN average draft position for the No. 1 pick history.</p></div></div>
+
+  <section class="fold-sec">
+    <div class="wrap">
+      <div class="fold-head"><span class="eyebrow">How it works</span><h2 class="display">How the model works</h2></div>
+      <div class="fold-list"><details class="fold-i"><summary><span class="fold-l">Step 1</span><span class="fold-h">Score every season</span><span class="fold-g">Every NBA player-season from 1950-51 to 2025-26, in Yahoo&#x27;s default points league…</span></summary><div class="fold-b"><p>Every NBA player-season from 1950-51 to 2025-26, in Yahoo's default points league: a point is worth 1, a rebound 1.2, an assist 1.5, a steal or block 3, and a turnover costs 1.</p></div></details><details class="fold-i"><summary><span class="fold-l">Step 2</span><span class="fold-h">Fill in the stats nobody counted</span><span class="fold-g">The NBA didn&#x27;t track steals or blocks until 1973-74, or turnovers until 1977-78.</span></summary><div class="fold-b"><p>The NBA didn't track steals or blocks until 1973-74, or turnovers until 1977-78. I learned the patterns from modern players (rebound-heavy big men block more shots, players with the ball a lot turn it over more) and used them to estimate the old seasons.</p></div></details><details class="fold-i"><summary><span class="fold-l">Step 3</span><span class="fold-h">Check the estimates</span><span class="fold-g">I tested them on seasons where the real numbers are known.</span></summary><div class="fold-b"><p>I tested them on seasons where the real numbers are known. On average they were off by about a quarter of a steal, block or turnover a game.</p></div></details><details class="fold-i"><summary><span class="fold-l">Step 4</span><span class="fold-h">Adjust for pace</span><span class="fold-g">Teams in the sixties had far more possessions, so more shots and rebounds to go around.</span></summary><div class="fold-b"><p>Teams in the sixties had far more possessions, so more shots and rebounds to go around. Rounds 1 and 2 put every season on the same pace (per 100 possessions).</p></div></details><details class="fold-i"><summary><span class="fold-l">Step 5</span><span class="fold-h">Run four rounds</span><span class="fold-g">Best season, best career, most fantasy titles and dominance.</span></summary><div class="fold-b"><p>Best season, best career, most fantasy titles and dominance. Each round is worth 25 points, scored relative to the round winner, for a total out of 100.</p></div></details><details class="fold-i"><summary><span class="fold-l">The fine print</span><span class="fold-h">Is it just the estimates?</span><span class="fold-g">Wilt&#x27;s win doesn&#x27;t hang on my steal and block estimates.</span></summary><div class="fold-b"><p class="muted" id="fp1"></p>
+          <p class="muted" id="fp2"></p>
+          <p class="muted">The estimates have one weak spot: they probably underrate the best shot-blockers ever, like Bill Russell (about 2.3 blocks a game in my estimate, while historians guess 6 to 8).</p>
+          <p class="dim" style="font-size:13px;margin:16px 0 0">Seasons need at least 70% of games played to count in Round 1. Data: Basketball-Reference and NBA.com; ESPN average draft position for the No. 1 pick history.</p></div></details></div>
     </div>
   </section>
 

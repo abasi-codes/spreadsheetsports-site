@@ -15,10 +15,10 @@
   --muted: #555555;
   --dim: #666666;
   --link: #0055e9; --link-hover: #004dd3;
-  --hi-head: #cceeff; --hi-cell: #ebf8ff; --hi-cell-z: #dbf3ff; --zebra: #fafafa;
-  --panel: #ffffff; --panel-2: #fafafa; --yellow: #0055e9;   /* site.css sticky cells use these */
+  --hi-head: #cceeff; --hi-cell: #ebf8ff; --hi-cell-z: #dbf3ff; --zebra: #e7e6e0;
+  --panel: #ecebe6; --panel-2: #e7e6e0; --yellow: #0055e9;   /* site.css sticky cells use these */
   color-scheme: light;
-  background: #fff;
+  background: #ecebe6;
   color: #121212;
   border: 1px solid var(--line-2);
   border-radius: 8px;
@@ -28,17 +28,17 @@
 
 /* ---------- the tables: NHL.com stats sheet ---------- */
 .stat-table, .st-tbl { font: 400 14px/1.35 "Inter", Arial, sans-serif; font-variant-numeric: tabular-nums; color: #121212; }
-.stat-table th, .stat-table td, .st-tbl th, .st-tbl td { border-bottom: 1px solid var(--line); padding-top: 12px; padding-bottom: 12px; background: #fff; }
+.stat-table th, .stat-table td, .st-tbl th, .st-tbl td { border-bottom: 1px solid var(--line); padding-top: 12px; padding-bottom: 12px; background: #ecebe6; }
 .stat-table .num, .st-tbl .num, .stat-table td, .st-tbl td { font-family: "Inter", Arial, sans-serif; }
 /* header: bold dark grey, mixed case, white */
 .stat-table thead th, .st-tbl thead th, .lx-table thead th button.sort, .stat-table th .sort {
   font: 700 12px/1.25 "Inter", Arial, sans-serif; letter-spacing: 0; text-transform: none; color: #2f2f2f;
 }
-.stat-table thead th, .st-tbl thead th { background: #fff; border-bottom: 1px solid #cfcfcf; vertical-align: bottom; }
+.stat-table thead th, .st-tbl thead th { background: #ecebe6; border-bottom: 1px solid #cfcfcf; vertical-align: bottom; }
 .lx-table thead th button small { font: 500 11px "Inter", Arial, sans-serif; color: #666; }
 /* zebra rows (sticky first column follows the row colour) */
 .stat-table tbody tr:nth-child(even) > *, .st-tbl tbody tr:nth-child(even) > * { background: var(--zebra); }
-.stat-table tbody tr:hover > *, .st-tbl tbody tr:hover > * { background: #f2f2f2; }
+.stat-table tbody tr:hover > *, .st-tbl tbody tr:hover > * { background: #e0dfd9; }
 .stat-table tbody th, .st-tbl tbody th { color: #121212; font: 600 14px "Inter", Arial, sans-serif; }
 .stat-table a, .st-tbl a { color: #121212; }
 .stat-table td a:hover, .stat-table th a:hover, .st-tbl .st-team a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
@@ -56,7 +56,7 @@
 .lx-table thead th[aria-sort="ascending"] button::after, .stat-table th[aria-sort="ascending"] .sort::after { border-top: 0; border-bottom: 5px solid var(--link); }
 .lx-table thead th.on button, .lx-table thead th button:hover { color: #121212; }
 /* percentile pills on white */
-.stat-table .lb-p { color: #121212; background: color-mix(in srgb, var(--tc) 26%, #fff); }
+.stat-table .lb-p { color: #121212; background: color-mix(in srgb, var(--tc) 26%, #ecebe6); }
 
 /* ---------- standings tables ---------- */
 /* every header is a sort button (standings.js) */
@@ -68,13 +68,13 @@
 .st-tbl .st-sort:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
 .st-tbl thead th.on.asc::after { border-top: 0; border-bottom: 5px solid var(--link); }
 /* sticky team cell must follow the zebra (site.css gives it its own dark panel background) */
-.st-wrap .st-tbl tbody tr > th.st-team { background: #fff; color: #121212; }
+.st-wrap .st-tbl tbody tr > th.st-team { background: #ecebe6; color: #121212; }
 .st-wrap .st-tbl tbody tr:nth-child(even) > th.st-team { background: var(--zebra); }
-.st-wrap .st-tbl tbody tr:hover > th.st-team { background: #f2f2f2; }
+.st-wrap .st-tbl tbody tr:hover > th.st-team { background: #e0dfd9; }
 .st-wrap .st-tbl .st-team a { color: #121212; }
 .st-tbl th, .st-tbl td { font-size: 14px; padding-left: 8px; padding-right: 8px; }
 .st-tbl .st-team { min-width: 0; font: 600 14px "Inter", Arial, sans-serif; }
-.st-tbl .st-sub td { font: 700 15px "Inter", Arial, sans-serif; letter-spacing: 0; text-transform: none; color: #121212; background: #f2f2f2 !important; padding: 10px 12px; border-bottom: 1px solid #d9d9d9; }
+.st-tbl .st-sub td { font: 700 15px "Inter", Arial, sans-serif; letter-spacing: 0; text-transform: none; color: #121212; background: #e0dfd9 !important; padding: 10px 12px; border-bottom: 1px solid #d9d9d9; }
 .st-tbl td.pos { color: #287a26; font-weight: 600; }
 .st-tbl td.neg { color: #c81a00; }
 .st-tbl tr.cut-top6 td, .st-tbl tr.cut-top6 th { border-bottom: 2px solid #9e9e9e; }
@@ -99,8 +99,8 @@
 
 /* sortable tables drawn by SS.table() (Cup page "every team" table) */
 .table-wrap table { font: 400 14px "Inter", Arial, sans-serif; font-variant-numeric: tabular-nums; color: #121212; }
-.table-wrap th, .table-wrap td { padding-top: 12px; padding-bottom: 12px; border-bottom-color: var(--line); background: #fff; }
-.table-wrap thead th { font: 700 12px "Inter", Arial, sans-serif; letter-spacing: 0; text-transform: none; color: #2f2f2f; background: #fff; border-bottom: 1px solid #cfcfcf; }
+.table-wrap th, .table-wrap td { padding-top: 12px; padding-bottom: 12px; border-bottom-color: var(--line); background: #ecebe6; }
+.table-wrap thead th { font: 700 12px "Inter", Arial, sans-serif; letter-spacing: 0; text-transform: none; color: #2f2f2f; background: #ecebe6; border-bottom: 1px solid #cfcfcf; }
 .table-wrap td.num, .table-wrap th.num { font-family: "Inter", Arial, sans-serif; }
 .table-wrap tbody tr:nth-child(even) td { background: var(--zebra); }
 .table-wrap a { color: #121212; }
@@ -110,5 +110,5 @@
 .table-wrap thead th[aria-sort="ascending"]::after { border-top: 0; border-bottom: 5px solid var(--link); }
 .st-tbl tbody tr:last-child > *, .table-wrap tbody tr:last-child > * { border-bottom: 0; }
 /* board tables: the "Player" header sticks with its column on phones (it used to scroll away) */
-.lb-table thead th:nth-child(2) { position: sticky; left: 0; z-index: 2; background: #fff; box-shadow: 1px 0 0 var(--line-2); }
-.stat-table thead tr > :first-child { background: #fff; }
+.lb-table thead th:nth-child(2) { position: sticky; left: 0; z-index: 2; background: #ecebe6; box-shadow: 1px 0 0 var(--line-2); }
+.stat-table thead tr > :first-child { background: #ecebe6; }

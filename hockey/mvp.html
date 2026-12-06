@@ -18,7 +18,7 @@
 <link rel="icon" href="/assets/img/logo-hockey.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=35">
+<link rel="stylesheet" href="/assets/css/site.css?v=42">
 <script src="/assets/js/site.js?v=35" defer></script>
 </head>
 <body>
@@ -46,18 +46,12 @@
       <p class="muted" style="max-width:440px;margin:0">Each version was backtested on every season since 1985 before it was allowed to predict 2027. Top three at each step:</p></div>
     <div class="grid g3" id="ladder"></div>
   </div></section>
-  <section><div class="wrap grid g2">
-    <div class="reveal"><span class="eyebrow">Method</span><h2 class="display" style="margin:12px 0 22px">How the model works</h2>
-      <div class="steps">
-        <div class="step"><div><h3>V1 · Last year's ballot</h3><p>Copies last season's Hart voting.</p></div></div>
-        <div class="step"><div><h3>V2 · The best player</h3><p>Projects every player from his last three seasons (weighted 3-2-1, with an age curve) and scores him on what Hart voters reward.</p></div></div>
-        <div class="step"><div><h3>V3 · + Team success</h3><p>Projects every team. MVPs almost always come from playoff teams.</p></div></div>
-        <div class="step"><div><h3>V4 · + Chaos</h3><p>Simulates the season 10,000 times with career years, injuries, team swings and voter noise.</p></div></div>
-        <div class="step"><div><h3>V5 · The lab</h3><p>Keeps only the ideas that survived the backtest: stars stay healthier, age 33+, last year's Cup finalists and Presidents' Trophy team, position, and the vote split between two Hart-level teammates.</p></div></div>
-      </div></div>
-    <div class="reveal"><span class="eyebrow">Backtest</span><h2 class="display" style="margin:12px 0 22px">Report card</h2>
-      <div class="card" id="bt"></div></div>
-  </div></section>
+  <section class="fold-sec">
+    <div class="wrap">
+      <div class="fold-head"><span class="eyebrow">How it works</span><h2 class="display">How the model works</h2></div>
+      <div class="fold-list"><details class="fold-i"><summary><span class="fold-l">V1</span><span class="fold-h">Last year's ballot</span><span class="fold-g">Copies last season&#x27;s Hart voting.</span></summary><div class="fold-b"><p>Copies last season's Hart voting.</p></div></details><details class="fold-i"><summary><span class="fold-l">V2</span><span class="fold-h">The best player</span><span class="fold-g">Projects every player from his last three seasons (weighted 3-2-1, with an age curve) and scores him on what Hart voters reward.</span></summary><div class="fold-b"><p>Projects every player from his last three seasons (weighted 3-2-1, with an age curve) and scores him on what Hart voters reward.</p></div></details><details class="fold-i"><summary><span class="fold-l">V3</span><span class="fold-h">+ Team success</span><span class="fold-g">Projects every team. MVPs almost always come from playoff teams.</span></summary><div class="fold-b"><p>Projects every team. MVPs almost always come from playoff teams.</p></div></details><details class="fold-i"><summary><span class="fold-l">V4</span><span class="fold-h">+ Chaos</span><span class="fold-g">Simulates the season 10,000 times with career years, injuries, team swings and voter noise.</span></summary><div class="fold-b"><p>Simulates the season 10,000 times with career years, injuries, team swings and voter noise.</p></div></details><details class="fold-i"><summary><span class="fold-l">V5</span><span class="fold-h">The lab</span><span class="fold-g">Keeps only the ideas that survived the backtest…</span></summary><div class="fold-b"><p>Keeps only the ideas that survived the backtest: stars stay healthier, age 33+, last year's Cup finalists and Presidents' Trophy team, position, and the vote split between two Hart-level teammates.</p></div></details><details class="fold-i"><summary><span class="fold-l">Backtest</span><span class="fold-h">Report card</span><span class="fold-g">Tested on every season since 1984-85, predicting each one with only opening-night information.</span></summary><div class="fold-b"><div id="bt"></div></div></details></div>
+    </div>
+  </section>
   <section id="newsletter"><div class="wrap"><div class="card news reveal">
     <div><span class="eyebrow">Check back in June</span><h2 class="display" style="margin:12px 0 10px">Graded when the Hart is announced</h2>
       <p class="muted" style="margin:0 0 16px">These odds are locked. Subscribe to see how the model did.</p>

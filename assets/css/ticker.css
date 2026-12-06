@@ -19,3 +19,9 @@
 .tk-all small { font: 500 10.5px var(--mono); letter-spacing: .02em; text-transform: none; color: var(--dim); }
 .tk-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c, #888); display: inline-block; box-shadow: 0 0 0 1px rgba(255, 255, 255, .25); }
 @media (max-width: 640px) { .tk-row { padding: 8px 16px; gap: 6px; } .tk-g { min-width: 96px; padding: 6px 9px; } }
+.tk-day { flex: 0 0 auto; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 0 6px 0 10px; margin-left: 6px; border-left: 1px solid var(--line); font: 600 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.tk-row > .tk-day:first-child { margin-left: 0; border-left: 0; padding-left: 0; }
+.tk-day small { font: 500 10.5px var(--mono); letter-spacing: .02em; text-transform: none; color: var(--dim); }
+.tk-day a { font: 600 10.5px var(--mono); letter-spacing: .04em; text-transform: none; color: var(--red); text-decoration: none; }
+.tk-day.today b { color: var(--text); }
+div.tk-g { cursor: default; }

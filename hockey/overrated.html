@@ -18,7 +18,7 @@
 <link rel="icon" href="/assets/img/logo-hockey.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=35">
+<link rel="stylesheet" href="/assets/css/site.css?v=42">
 <script src="/assets/js/site.js?v=35" defer></script>
 </head>
 <body>
@@ -37,6 +37,11 @@
     <div class="reveal" style="margin-top:22px"><div id="video"></div></div>
   </div></section>
   <section><div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">The board</span><h2 class="display" style="margin-top:12px">Expert rank vs data rank</h2></div>
+      <p class="muted" style="max-width:440px;margin:0">The experts' top 30. Expert rank = average across the four lists. Only the top 20 are eligible for most overrated.</p></div>
+    <div id="table"></div>
+  </div></section>
+  <section><div class="wrap">
     <div class="section-head"><div><span class="eyebrow">Version by version</span><h2 class="display" style="margin-top:12px">How Crosby fell</h2></div>
       <p class="muted" style="max-width:440px;margin:0">Crosby's data rank at each version of the model. The experts have him 16.8 on average.</p></div>
     <div class="grid" id="ladder" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px"></div>
@@ -46,25 +51,14 @@
       <p class="muted" style="max-width:440px;margin:0">The player on each roster the experts rank furthest above the data. Only players on at least one expert list count.</p></div>
     <div class="ur-grid" id="grid"></div>
   </div></section>
-  <section><div class="wrap">
-    <div class="section-head"><div><span class="eyebrow">The board</span><h2 class="display" style="margin-top:12px">Expert rank vs data rank</h2></div>
-      <p class="muted" style="max-width:440px;margin:0">The experts' top 30. Expert rank = average across the four lists. Only the top 20 are eligible for most overrated.</p></div>
-    <div id="table"></div>
-  </div></section>
-  <section><div class="wrap grid g2">
-    <div class="reveal"><span class="eyebrow">Method</span><h2 class="display" style="margin:12px 0 22px">How the model works</h2>
-      <div class="steps">
-        <div class="step"><div><h3>V1 · Points</h3><p>Points per game, compared within position (forwards vs forwards, defencemen vs defencemen).</p></div></div>
-        <div class="step"><div><h3>V2 · Chances</h3><p>Adds the chances a player creates for himself: individual expected goals and game score.</p></div></div>
-        <div class="step"><div><h3>V3 · On the ice</h3><p>Adds 5-on-5 expected-goal differential with the player on the ice vs on the bench.</p></div></div>
-        <div class="step"><div><h3>V4 · Defence</h3><p>Adds chances against with him on vs off the ice. 2025-26 counts double; 35+ games last season to qualify.</p></div></div>
-        <div class="step"><div><h3>V5 · Deployment</h3><p>Adjusts for who a player plays against and where his shifts start, from the shift charts of 2,624 NHL games.</p></div></div>
-      </div></div>
-    <div class="reveal"><span class="eyebrow">The rule</span><h2 class="display" style="margin:12px 0 22px">Who can be overrated</h2>
-      <div class="card"><p class="muted" style="margin:0 0 10px">A player has to be in the experts' top 20 in the whole league, using the average of ESPN, The Hockey News, TSN and NHL Network's preseason lists.</p>
-      <p class="muted" style="margin:0 0 10px">Gap = data rank minus expert rank. A big gap means the experts like him much more than the data does.</p>
-      <p class="dim" style="font-size:13px;margin:16px 0 0">Players marked “young” are 21 or younger or had under 40 games in 2024-25, so their expert rank partly projects growth. Leaving them out doesn't change the top 3. Goalies are not included.</p></div></div>
-  </div></section>
+  <section class="fold-sec">
+    <div class="wrap">
+      <div class="fold-head"><span class="eyebrow">How it works</span><h2 class="display">How the model works</h2></div>
+      <div class="fold-list"><details class="fold-i"><summary><span class="fold-l">V1</span><span class="fold-h">Points</span><span class="fold-g">Points per game, compared within position (forwards vs forwards, defencemen vs defencemen).</span></summary><div class="fold-b"><p>Points per game, compared within position (forwards vs forwards, defencemen vs defencemen).</p></div></details><details class="fold-i"><summary><span class="fold-l">V2</span><span class="fold-h">Chances</span><span class="fold-g">Adds the chances a player creates for himself…</span></summary><div class="fold-b"><p>Adds the chances a player creates for himself: individual expected goals and game score.</p></div></details><details class="fold-i"><summary><span class="fold-l">V3</span><span class="fold-h">On the ice</span><span class="fold-g">Adds 5-on-5 expected-goal differential with the player on the ice vs on the bench.</span></summary><div class="fold-b"><p>Adds 5-on-5 expected-goal differential with the player on the ice vs on the bench.</p></div></details><details class="fold-i"><summary><span class="fold-l">V4</span><span class="fold-h">Defence</span><span class="fold-g">Adds chances against with him on vs off the ice.</span></summary><div class="fold-b"><p>Adds chances against with him on vs off the ice. 2025-26 counts double; 35+ games last season to qualify.</p></div></details><details class="fold-i"><summary><span class="fold-l">V5</span><span class="fold-h">Deployment</span><span class="fold-g">Adjusts for who a player plays against and where his shifts start, from the shift charts of 2,624 NHL games.</span></summary><div class="fold-b"><p>Adjusts for who a player plays against and where his shifts start, from the shift charts of 2,624 NHL games.</p></div></details><details class="fold-i"><summary><span class="fold-l">The rule</span><span class="fold-h">Who can be overrated</span><span class="fold-g">A player has to be in the experts&#x27; top 20 in the whole league, using the average of ESPN, The Hockey News, TSN and NHL Network&#x27;s preseason lists.</span></summary><div class="fold-b"><p class="muted">A player has to be in the experts' top 20 in the whole league, using the average of ESPN, The Hockey News, TSN and NHL Network's preseason lists.</p>
+      <p class="muted">Gap = data rank minus expert rank. A big gap means the experts like him much more than the data does.</p>
+      <p class="dim" style="font-size:13px;margin:16px 0 0">Players marked “young” are 21 or younger or had under 40 games in 2024-25, so their expert rank partly projects growth. Leaving them out doesn't change the top 3. Goalies are not included.</p></div></details></div>
+    </div>
+  </section>
   <section id="newsletter"><div class="wrap"><div class="card news reveal">
     <div><span class="eyebrow">The flip side</span><h2 class="display" style="margin:12px 0 10px">The most underrated players</h2>
       <p class="muted" style="margin:0 0 16px">The same model, pointed the other way: who the data loves and the experts missed.</p>

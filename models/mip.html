@@ -22,7 +22,7 @@
 <link rel="icon" href="/assets/img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=39">
+<link rel="stylesheet" href="/assets/css/site.css?v=42">
 <script src="/assets/js/site.js?v=40" defer></script>
 </head>
 <body>
@@ -40,7 +40,7 @@
     <div class="wrap">
       <span class="eyebrow">Most Improved model · 2026-27</span>
       <h1 class="display">Who wins <span class="hl">Most Improved Player</span> in 2027?</h1>
-      <p class="lead">My model's pick is <b style="color:var(--text)">Brandon Miller</b> at 16.7%, more than three times anyone else. Charlotte traded LaMelo Ball this summer, and the player who used 31% of the Hornets' plays left a lot of shots behind.</p>
+      <p class="lead">My model's pick is <b style="color:var(--text)">Brandon Miller</b> at 16.7%, more than three times anyone else.</p>
       <div class="meta-row"><span><b>180</b> players in the field</span><span>Backtest: <b>4 of 19</b> winners since 2008</span><span>vs Vegas: <b>3 to 0</b></span><span>Pick: <b>Brandon Miller</b></span></div>
     </div>
   </section>
@@ -49,7 +49,7 @@
       <div class="card reveal">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><span class="card-label">2026-27 top five</span><span class="tag red">Final model</span></div>
         <div id="board"></div>
-        <p class="dim" style="font-size:13px;margin:18px 0 0">Ppg is 2025-26. Market = betting-market odds on Oct 18, before the season (— means he wasn't among the 26 names listed). Miller and Coby White together give the Hornets a 23% chance of winning the award.</p>
+        <details class="fold-note" style="margin-top:16px"><summary>About this data</summary><p>Ppg is 2025-26. Market = betting-market odds on Oct 18, before the season (— means he wasn't among the 26 names listed). Miller and Coby White together give the Hornets a 23% chance of winning the award.</p></details>
       </div>
       <div class="reveal"><div id="video"></div>
         <p class="muted" style="font-size:14px;margin:14px 2px 0">Watch every version get built, the lab and the countdown. <a href="https://youtu.be/1w_l2SZ_JGM" target="_blank" rel="noopener">Open on YouTube →</a></p></div>
@@ -68,59 +68,47 @@
   <section>
     <div class="wrap">
       <div class="section-head"><div><span class="eyebrow">The full 2026-27 board</span><h2 class="display" style="margin-top:12px">Every player's chance</h2></div>
-        <p class="muted" style="max-width:460px;margin:0">All 180 players the final model considers. Market odds are from Oct 18, 2026 (26 names listed); "Implied" is the chance those odds suggest with the bookmaker's margin taken out. Search a name or tap a column to sort.</p></div>
+        <div class="sh-side"><p class="muted">All 180 players the final model considers.</p><details class="fold-note"><summary>How to read this</summary><p>Market odds are from Oct 18, 2026 (26 names listed); "Implied" is the chance those odds suggest with the bookmaker's margin taken out. Search a name or tap a column to sort.</p></details></div></div>
       <div id="mip-search" class="search" style="max-width:420px;margin-bottom:16px"><input type="search" placeholder="Search a player or team" autocomplete="off" aria-label="Search a player"></div>
       <div id="rows"></div>
     </div>
   </section>
   <section>
     <div class="wrap">
-      <div class="section-head"><div><span class="eyebrow">Where the market is wrong</span><h2 class="display" style="margin-top:12px">Model vs the betting markets</h2></div>
-        <p class="muted" style="max-width:460px;margin:0">The three shortest prices on Oct 18, and what my model says about each.</p></div>
-      <div class="grid g3 reveal">
-        <div class="card"><span class="card-label">+900 · about 10%</span><h3>Dylan Harper</h3><p class="muted">The market's favourite is in his second season. Voters haven't given this award to a second-year player since Monta Ellis in 2007, so the model leaves him out.</p></div>
-        <div class="card"><span class="card-label">+1100 · about 8%</span><h3>Payton Pritchard</h3><p class="muted">He's 29 and already won Sixth Man, so voters likely see him as a player who's already arrived. My model gives him 0.5%, 48th on the board.</p></div>
-        <div class="card"><span class="card-label">+1100 · about 8%</span><h3>Brandon Miller</h3><p class="muted">The market has him around 8%. My model gives him 16.7%, about double, and makes him the clear favourite.</p></div>
-      </div>
-      <div class="card reveal" style="margin-top:18px"><span class="card-label">On the market's board, not in the model's field</span>
-        <p class="muted" style="margin:10px 0 0;font-size:14px">The field leaves out second-year players, past All-Stars (none has ever won this award), anyone under 15% usage last season and anyone who played less than 45% of last season's games.</p>
-        <div id="outside" class="mip-out"></div></div>
-    </div>
-  </section>
-  <section>
-    <div class="wrap">
-      <div class="section-head"><div><span class="eyebrow">Why the model starts in 2008</span><h2 class="display" style="margin-top:12px">The voters changed</h2></div>
-        <p class="muted" style="max-width:460px;margin:0">There's no definition of "improved" anywhere, so the voters decide what it means. Since 2008 they've rewarded a player who was already pretty good and then became a star, so the model only learns from those 19 seasons.</p></div>
-      <div class="grid g3 reveal">
-        <div class="card stat"><span class="card-label">Second-year winners</span><div class="big">7 → 0</div><p>7 in 22 seasons from 1986 to 2007, the last one Monta Ellis. None in the 19 since.</p></div>
-        <div class="card stat"><span class="card-label">Second-year share of votes</span><div class="big">31% → 14%</div><p>Almost a third of all the votes before 2008. About one in seven since.</p></div>
-        <div class="card stat"><span class="card-label">Winners' ppg, before → after</span><div class="big">15.2 → 23.4</div><p>Winners since 2008, in today's scoring. The old-era winners went from 10.6 to 20.2.</p></div>
-      </div>
-    </div>
-  </section>
-  <section>
-    <div class="wrap">
-      <span class="eyebrow">How it was built</span><h2 class="display" style="margin:12px 0 10px">Five versions</h2>
-      <p class="muted" style="max-width:660px;margin:0 0 22px">Each version is <b>backtested</b>: it goes back to each of the 19 seasons from 2008 to 2026, sees only what was known on opening night, and I check how often its favourite actually won. It's like giving the model old exams with the answers covered up.</p>
-      <div id="steps" class="steps reveal" style="max-width:820px"></div>
-      <div class="grid g2 reveal" style="margin-top:22px">
-        <div class="card"><span class="card-label">The cheat check</span><h3>7 became 4</h3><p class="muted">I picked version five's ideas while looking at all 19 seasons, so I don't fully trust the 7. I ran the whole lab again 19 times, each time hiding the season it was about to predict. Done that way, it picks 4 winners. That's the honest number, and it's the one the report card and the Vegas comparison below use.</p></div>
-        <div class="card"><span class="card-label">An idea that died</span><h3>Teammates don't split the vote</h3><p class="muted">Two players on one team taking votes from each other matters for Sixth Man. Here it does nothing: 16 of the last 41 winners had a teammate who also got votes. A winning team didn't matter either.</p></div>
-      </div>
-    </div>
-  </section>
-  <section>
-    <div class="wrap">
       <div class="section-head"><div><span class="eyebrow">Report card</span><h2 class="display" style="margin-top:12px">Every winner since 2008</h2></div>
-        <p class="muted" style="max-width:460px;margin:0">Where the honest version of the model ranked each winner before the season. Green: the favourite won (4). The last two winners broke out on defence and in new roles, which no model built on scoring was going to see coming.</p></div>
+        <div class="sh-side"><p class="muted">Where the honest version of the model ranked each winner before the season.</p><details class="fold-note"><summary>How to read this</summary><p>Green: the favourite won (4). The last two winners broke out on defence and in new roles, which no model built on scoring was going to see coming.</p></details></div></div>
       <div id="report"></div>
     </div>
   </section>
   <section>
     <div class="wrap">
       <div class="section-head"><div><span class="eyebrow">Model vs Vegas</span><h2 class="display" style="margin-top:12px">Did the favourite win?</h2></div>
-        <p class="muted" style="max-width:460px;margin:0">Preseason odds for this award only go back to 2017-18, and 2018-19 has none. On the 8 seasons where both exist, the Vegas favourite won 0 and my model's favourite won 3. Several winners weren't even on the preseason board.</p></div>
+        <div class="sh-side"><p class="muted">Preseason odds for this award only go back to 2017-18, and 2018-19 has none.</p><details class="fold-note"><summary>How to read this</summary><p>On the 8 seasons where both exist, the Vegas favourite won 0 and my model's favourite won 3. Several winners weren't even on the preseason board.</p></details></div></div>
       <div id="vegas"></div>
+    </div>
+  </section>
+  <section class="fold-sec">
+    <div class="wrap">
+      <div class="fold-head"><span class="eyebrow">How it works</span><h2 class="display">How the model works</h2></div>
+      <div class="fold-list"><details class="fold-i"><summary><span class="fold-l">The pick</span><span class="fold-h">Why Brandon Miller</span><span class="fold-g">Charlotte traded LaMelo Ball this summer, and the player who used 31% of the Hornets&#x27; plays left a lot of shots behind.</span></summary><div class="fold-b"><p>Charlotte traded LaMelo Ball this summer, and the player who used 31% of the Hornets' plays left a lot of shots behind.</p></div></details><details class="fold-i"><summary><span class="fold-l">Where the market is wrong</span><span class="fold-h">Model vs the betting markets</span><span class="fold-g">The three shortest prices on Oct 18, and what my model says about each.</span></summary><div class="fold-b"><p>The three shortest prices on Oct 18, and what my model says about each.</p>
+<div class="grid g3">
+        <div class="card"><span class="card-label">+900 · about 10%</span><h3>Dylan Harper</h3><p class="muted">The market's favourite is in his second season. Voters haven't given this award to a second-year player since Monta Ellis in 2007, so the model leaves him out.</p></div>
+        <div class="card"><span class="card-label">+1100 · about 8%</span><h3>Payton Pritchard</h3><p class="muted">He's 29 and already won Sixth Man, so voters likely see him as a player who's already arrived. My model gives him 0.5%, 48th on the board.</p></div>
+        <div class="card"><span class="card-label">+1100 · about 8%</span><h3>Brandon Miller</h3><p class="muted">The market has him around 8%. My model gives him 16.7%, about double, and makes him the clear favourite.</p></div>
+      </div>
+      <div class="card" style="margin-top:18px"><span class="card-label">On the market's board, not in the model's field</span>
+        <p class="muted" style="margin:10px 0 0;font-size:14px">The field leaves out second-year players, past All-Stars (none has ever won this award), anyone under 15% usage last season and anyone who played less than 45% of last season's games.</p>
+        <div id="outside" class="mip-out"></div></div></div></details><details class="fold-i"><summary><span class="fold-l">Why the model starts in 2008</span><span class="fold-h">The voters changed</span><span class="fold-g">There&#x27;s no definition of &quot;improved&quot; anywhere, so the voters decide what it means.</span></summary><div class="fold-b"><p>There's no definition of "improved" anywhere, so the voters decide what it means. Since 2008 they've rewarded a player who was already pretty good and then became a star, so the model only learns from those 19 seasons.</p>
+<div class="grid g3">
+        <div class="card stat"><span class="card-label">Second-year winners</span><div class="big">7 → 0</div><p>7 in 22 seasons from 1986 to 2007, the last one Monta Ellis. None in the 19 since.</p></div>
+        <div class="card stat"><span class="card-label">Second-year share of votes</span><div class="big">31% → 14%</div><p>Almost a third of all the votes before 2008. About one in seven since.</p></div>
+        <div class="card stat"><span class="card-label">Winners' ppg, before → after</span><div class="big">15.2 → 23.4</div><p>Winners since 2008, in today's scoring. The old-era winners went from 10.6 to 20.2.</p></div>
+      </div></div></details><details class="fold-i"><summary><span class="fold-l">How it was built</span><span class="fold-h">Five versions</span><span class="fold-g">Each version is backtested on each of the 19 seasons from 2008 to 2026, seeing only what was known on opening night.</span></summary><div class="fold-b"><p>Each version is <b>backtested</b>: it goes back to each of the 19 seasons from 2008 to 2026, sees only what was known on opening night, and I check how often its favourite actually won. It's like giving the model old exams with the answers covered up.</p>
+<div id="steps" class="steps" style="max-width:820px"></div>
+      <div class="grid g2" style="margin-top:22px">
+        <div class="card"><span class="card-label">The cheat check</span><h3>7 became 4</h3><p class="muted">I picked version five's ideas while looking at all 19 seasons, so I don't fully trust the 7. I ran the whole lab again 19 times, each time hiding the season it was about to predict. Done that way, it picks 4 winners. That's the honest number, and it's the one the report card and the Vegas comparison below use.</p></div>
+        <div class="card"><span class="card-label">An idea that died</span><h3>Teammates don't split the vote</h3><p class="muted">Two players on one team taking votes from each other matters for Sixth Man. Here it does nothing: 16 of the last 41 winners had a teammate who also got votes. A winning team didn't matter either.</p></div>
+      </div></div></details></div>
     </div>
   </section>
   <section id="newsletter">

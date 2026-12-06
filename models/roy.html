@@ -22,7 +22,7 @@
 <link rel="icon" href="/assets/img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=35">
+<link rel="stylesheet" href="/assets/css/site.css?v=42">
 <script src="/assets/js/site.js?v=35" defer></script>
 </head>
 <body>
@@ -50,20 +50,9 @@
   <section>
     <div class="wrap">
       <div class="section-head"><div><span class="eyebrow">10,000 simulated seasons</span><h2 class="display" style="margin-top:12px">Every rookie's chance</h2></div>
-        <p class="muted" style="max-width:460px;margin:0">Win share of 10,000 simulated seasons, with each rookie's projected season. Preseason minutes and being healthy on opening night are the two things the model leans on most. Search a name or tap a column to sort.</p></div>
+        <div class="sh-side"><p class="muted">Win share of 10,000 simulated seasons, with each rookie's projected season.</p><details class="fold-note"><summary>How to read this</summary><p>Preseason minutes and being healthy on opening night are the two things the model leans on most. Search a name or tap a column to sort.</p></details></div></div>
       <div id="roy-search" class="search" style="max-width:420px;margin-bottom:16px"><input type="search" placeholder="Search a rookie, team or college" autocomplete="off" aria-label="Search a rookie"></div>
       <div id="rows"></div>
-    </div>
-  </section>
-  <section>
-    <div class="wrap">
-      <span class="eyebrow">How it was built</span><h2 class="display" style="margin:12px 0 18px">Five versions</h2>
-      <div id="vers" class="grid g3 reveal"></div>
-      <div class="grid g3 reveal" style="margin-top:18px">
-        <div class="card"><span class="card-label">The rule</span><h3>Opening-night info only</h3><p class="muted">Every version is backtested on every rookie class since 1990 using only what was known before the season: draft slot, college numbers, teammates, last season's record, preseason minutes, health.</p></div>
-        <div class="card"><span class="card-label">The honest test</span><h3>21 fell back to 19</h3><p class="muted">Searching for extra factors got the backtest to 21. Hiding one season at a time and predicting it blind brought it back to 19, so the extras were luck and were thrown out.</p></div>
-        <div class="card"><span class="card-label">The voters</span><h3>31 / 37 with hindsight</h3><p class="muted">Shown a rookie's real full season, the voter model names the actual winner 31 times out of 37. Before the season, the stats have to be projected, which is where the 10,000 simulations come in.</p></div>
-      </div>
     </div>
   </section>
   <section>
@@ -78,6 +67,12 @@
       <div class="section-head"><div><span class="eyebrow">Model vs Vegas</span><h2 class="display" style="margin-top:12px">Did the favourite win?</h2></div>
         <p class="muted" style="max-width:460px;margin:0">Preseason betting favourite vs the model's favourite, every season with preseason odds (2008-2026). Vegas 7, model 10.</p></div>
       <div id="vegas"></div>
+    </div>
+  </section>
+  <section class="fold-sec">
+    <div class="wrap">
+      <div class="fold-head"><span class="eyebrow">How it works</span><h2 class="display">How the model works</h2></div>
+      <div class="fold-list"><details class="fold-i"><summary><span class="fold-l">How it was built</span><span class="fold-h">Five versions</span><span class="fold-g">Each version&#x27;s backtest score (winners picked, of 37) and its 2027 top 3.</span></summary><div class="fold-b"><div id="vers" class="grid g3"></div></div></details><details class="fold-i"><summary><span class="fold-l">The rule</span><span class="fold-h">Opening-night info only</span><span class="fold-g">Every version is backtested on every rookie class since 1990 using only what was known before the season…</span></summary><div class="fold-b"><p>Every version is backtested on every rookie class since 1990 using only what was known before the season: draft slot, college numbers, teammates, last season's record, preseason minutes, health.</p></div></details><details class="fold-i"><summary><span class="fold-l">The honest test</span><span class="fold-h">21 fell back to 19</span><span class="fold-g">Searching for extra factors got the backtest to 21.</span></summary><div class="fold-b"><p>Searching for extra factors got the backtest to 21. Hiding one season at a time and predicting it blind brought it back to 19, so the extras were luck and were thrown out.</p></div></details><details class="fold-i"><summary><span class="fold-l">The voters</span><span class="fold-h">31 / 37 with hindsight</span><span class="fold-g">Shown a rookie&#x27;s real full season, the voter model names the actual winner 31 times out of 37.</span></summary><div class="fold-b"><p>Shown a rookie's real full season, the voter model names the actual winner 31 times out of 37. Before the season, the stats have to be projected, which is where the 10,000 simulations come in.</p></div></details></div>
     </div>
   </section>
   <section id="newsletter">

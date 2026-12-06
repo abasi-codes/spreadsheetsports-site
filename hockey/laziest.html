@@ -21,7 +21,7 @@
 <link rel="icon" href="/assets/img/logo-hockey.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=39">
+<link rel="stylesheet" href="/assets/css/site.css?v=42">
 <script src="/assets/js/site.js?v=40" defer></script>
 <style>
 .lz-def { max-width: 720px; font-size: 15px; margin: 14px 0 0; }
@@ -53,7 +53,7 @@
     <div class="wrap">
       <span class="eyebrow">Laziest model · NHL forwards</span>
       <h1 class="display">Who's the laziest<br><span class="hl">player</span> in the NHL?</h1>
-      <p class="lead">Kaapo Kakko. The NHL tracks every stride of every player, and by that tracking data he skates less than his role asks for more than any of the 351 forwards in my model. He has been at or near the very bottom in every season since tracking began, on two different teams.</p>
+      <p class="lead">Kaapo Kakko. The NHL tracks every stride of every player, and by that tracking data he skates less than his role asks for more than any of the 351 forwards in my model.</p>
       <p class="muted lz-def">"Lazy" here means skating less than your role asks for, by the NHL's tracking data. It isn't a claim about anyone's attitude: tracking can't tell "won't" from "can't".</p>
       <div class="meta-row"><span><b>351</b> forwards ranked</span><span><b>5</b> seasons of tracking</span><span><b>4,000+</b> player seasons</span><span>Answer: <b>Kaapo Kakko</b></span></div>
     </div>
@@ -63,7 +63,7 @@
       <div class="card reveal">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap"><span class="card-label">The bottom five</span><span class="tag red">Effort gap · last 3 seasons</span></div>
         <div class="ub-row"><span class="ub-n">1</span><span class="ub-name"><a href="/hockey/players/kaapo-kakko/">Kaapo Kakko</a><small>R · SEA · age 25</small></span><span class="ub-r lz-hide"><b>−2.47</b><small>2025-26</small></span><span class="ub-r"><b>−2.60</b><small>this season</small></span><span class="ub-gap">−2.50</span></div><div class="ub-row"><span class="ub-n">2</span><span class="ub-name"><a href="/hockey/players/brock-boeser/">Brock Boeser</a><small>R · VAN · age 29</small></span><span class="ub-r lz-hide"><b>−2.49</b><small>2025-26</small></span><span class="ub-r"><b>−2.27</b><small>this season</small></span><span class="ub-gap">−2.24</span></div><div class="ub-row"><span class="ub-n">3</span><span class="ub-name"><a href="/hockey/players/brady-tkachuk/">Brady Tkachuk</a><small>L · FLA · age 27</small></span><span class="ub-r lz-hide"><b>−2.24</b><small>2025-26</small></span><span class="ub-r"><b>−1.22</b><small>this season</small></span><span class="ub-gap">−2.22</span></div><div class="ub-row"><span class="ub-n">4</span><span class="ub-name"><a href="/hockey/players/matthew-tkachuk/">Matthew Tkachuk</a><small>L · FLA · age 28</small></span><span class="ub-r lz-hide"><b>31 GP</b><small>2025-26</small></span><span class="ub-r"><b>−1.60</b><small>this season</small></span><span class="ub-gap">−2.16</span></div><div class="ub-row"><span class="ub-n">5</span><span class="ub-name"><a href="/hockey/players/tyler-bertuzzi/">Tyler Bertuzzi</a><small>L · CHI · age 31</small></span><span class="ub-r lz-hide"><b>−2.08</b><small>2025-26</small></span><span class="ub-r"><b>−1.64</b><small>this season</small></span><span class="ub-gap">−1.97</span></div>
-        <p class="dim" style="font-size:13px;margin:18px 0 0">Big number = his effort gap: how much he skates compared with what his age and role predict, in standard deviations, over the last three seasons. 0 is normal; negative is less. Two of the bottom four are Tkachuks.</p>
+        <details class="fold-note" style="margin-top:16px"><summary>How to read this</summary><p>Big number = his effort gap: how much he skates compared with what his age and role predict, in standard deviations, over the last three seasons. 0 is normal; negative is less. Two of the bottom four are Tkachuks.</p></details>
       </div>
       <div class="reveal"><div id="video"></div>
         <p class="muted" style="font-size:14px;margin:14px 2px 0">Watch the model get built, version by version.</p></div>
@@ -82,7 +82,7 @@
         <p class="muted" style="max-width:460px;margin:0">The final model (version 5). #1 skates the least for his role. Search any forward or tap a column to sort.</p></div>
       <div class="lz-find"><div id="find"></div><button class="btn sm ghost" id="find-clear" hidden>Show the full board</button></div>
       <div id="rows"></div>
-      <p class="dim" style="font-size:13px;margin:14px 2px 0">Effort gap = how much he skates compared with what his age, ice time, shift length, power-play and penalty-kill time, offensive-zone time and team predict, in standard deviations (0 = normal, negative = less). The final number weights 2023-24, 2024-25 and 2025-26 at 20/30/50 by games played. * = injury-shortened season, counted at half weight; "GP" alone = too few games to count (under 40, or under 10 minutes a game). This season = 2026-27 so far, forwards with 8+ games, not part of the ranking. ES miles/60, top speed and 22+ mph bursts are from 2025-26.</p>
+      <details class="fold-note" style="margin-top:14px"><summary>How to read this table</summary><p>Effort gap = how much he skates compared with what his age, ice time, shift length, power-play and penalty-kill time, offensive-zone time and team predict, in standard deviations (0 = normal, negative = less). The final number weights 2023-24, 2024-25 and 2025-26 at 20/30/50 by games played. * = injury-shortened season, counted at half weight; "GP" alone = too few games to count (under 40, or under 10 minutes a game). This season = 2026-27 so far, forwards with 8+ games, not part of the ranking. ES miles/60, top speed and 22+ mph bursts are from 2025-26.</p></details>
     </div>
   </section>
   <section style="padding-top:0">
