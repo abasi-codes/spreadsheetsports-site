@@ -1,14 +1,14 @@
 {
-"updated":"2026-12-06T18:51:20Z",
-"hash":"db45aa1d0b71ceda",
+"updated":"2026-12-06T22:20:20Z",
+"hash":"57d48c7583713687",
 "v":1,
 "sport":"nhl",
 "slate_date":"2026-12-06",
 "sample":"Last two seasons (2025-26 and 2026-27), regular season and playoffs. Shootout goals don't count.",
 "prices":null,
 "games":[
-{"id":"2026020476","start":"2026-12-06T20:00:00Z","state":"pre","detail":"FUT","home":"PIT","away":"SJS","hs":0,"as":0},
-{"id":"2026020477","start":"2026-12-06T22:00:00Z","state":"pre","detail":"FUT","home":"STL","away":"NSH","hs":0,"as":0},
+{"id":"2026020476","start":"2026-12-06T20:00:00Z","state":"in","detail":"LIVE","home":"PIT","away":"SJS","hs":2,"as":2},
+{"id":"2026020477","start":"2026-12-06T22:00:00Z","state":"in","detail":"LIVE","home":"STL","away":"NSH","hs":0,"as":0},
 {"id":"2026020478","start":"2026-12-07T00:00:00Z","state":"pre","detail":"FUT","home":"MTL","away":"OTT","hs":0,"as":0},
 {"id":"2026020479","start":"2026-12-07T00:00:00Z","state":"pre","detail":"FUT","home":"CHI","away":"EDM","hs":0,"as":0},
 {"id":"2026020480","start":"2026-12-07T01:00:00Z","state":"pre","detail":"FUT","home":"ANA","away":"WPG","hs":0,"as":0},
