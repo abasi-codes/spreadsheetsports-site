@@ -142,3 +142,34 @@ a.src:hover { color: var(--text); }
   .sc-hub .sc-team { align-items: center; }
 }
 .sc-table tbody th, .sc-table tfoot th, .sc-table tr.sc-gh > th { text-transform: none; letter-spacing: 0; cursor: default; user-select: text; }
+
+/* hub: table first */
+.sc-hubsub { margin: 10px 0 0; font-size: 16px; }
+.sc-first { padding-top: 8px; }
+#glance .facts { margin: 22px 0; }
+#glance .toc { margin-top: 18px; }
+
+/* explainer as a collapsed list: one line each, open what you need */
+.sc-acc { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel); }
+.sc-acc-i + .sc-acc-i { border-top: 1px solid var(--line); }
+.sc-acc-i > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 110px minmax(0, 1fr) 20px; gap: 2px 18px; align-items: baseline; padding: 16px 20px; }
+.sc-acc-i > summary::-webkit-details-marker { display: none; }
+.sc-acc-i > summary::after { content: "+"; grid-column: 3; grid-row: 1 / span 2; align-self: center; font: 500 20px var(--mono); color: var(--dim); }
+.sc-acc-i[open] > summary::after { content: "–"; }
+.sc-acc-i > summary:hover { background: var(--panel-2); }
+.sc-acc-l { grid-row: 1 / span 2; font: 600 10.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.sc-acc-h { font-weight: 700; font-size: 16px; color: var(--text); }
+.sc-acc-g { grid-column: 2; font-size: 14px; color: var(--muted); }
+.sc-acc-i[open] .sc-acc-g { display: none; }
+.sc-acc-b { padding: 0 20px 20px calc(20px + 110px + 18px); max-width: 900px; }
+.sc-acc-b > :first-child { margin-top: 0; }
+@media (max-width: 640px) {
+  .sc-acc-i > summary { grid-template-columns: minmax(0, 1fr) 20px; padding: 14px 16px; }
+  .sc-acc-l { grid-row: auto; }
+  .sc-acc-h, .sc-acc-g { grid-column: 1; }
+  .sc-acc-i > summary::after { grid-column: 2; grid-row: 1 / span 3; }
+  .sc-acc-b { padding: 0 16px 18px; }
+}
+.sc-fold { margin-top: 14px; }
+.sc-fold > summary { cursor: pointer; font: 600 12px var(--mono); letter-spacing: .06em; color: var(--dim); }
+.sc-fold > summary:hover { color: var(--muted); }
