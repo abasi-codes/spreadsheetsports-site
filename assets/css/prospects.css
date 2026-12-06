@@ -88,3 +88,17 @@ a.src:hover { color: var(--text); }
 .faq-list { display: flex; flex-direction: column; gap: 12px; }
 .faq-list details > summary { font-size: clamp(18px, 2.2vw, 22px); }
 .faq-list details p { margin: 14px 0 0; color: var(--muted); max-width: 78ch; }
+
+/* nav strip across the prospect pages: 2027 draft board / Top 100 / farm systems (also used by top-prospects.css pages) */
+.tp-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; }
+.tp-nav a { font: 600 13px var(--sans); color: var(--muted); border: 1px solid var(--line-2); border-radius: 999px; padding: 7px 13px; min-height: 36px; display: inline-flex; align-items: center; text-decoration: none; }
+.tp-nav a:hover { color: var(--text); border-color: var(--text); }
+.tp-nav a[aria-current="page"] { background: var(--text); border-color: var(--text); color: #08090b; }
+.tp-nav a:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+/* draft board: drafted prospects by team (links to the team prospect pages) */
+.tp-teams { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 16px; margin-top: 8px; }
+.tp-teams a { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; padding: 4px 0; }
+.tp-teams a:hover { color: var(--text); }
+.tp-teams small { font: 500 11px var(--mono); color: var(--dim); }
+@media (max-width: 960px) { .tp-teams { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tp-intro { max-width: 880px; margin: 0 0 6px; }

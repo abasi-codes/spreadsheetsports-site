@@ -73,6 +73,7 @@ const SS = (() => {
   const TOOLS = HOCKEY ? [["/hockey/salary-cap/", "Salary Cap", "Cap space, cap hits and every contract for all 32 teams"],
                           ["/hockey/free-agents/", "Free Agents", "Pending 2027 UFAs and RFAs with projected contracts"],
                           ["/hockey/prospects/", "2027 Draft Rankings", "Consensus big board from 10 public lists"],
+                          ["/hockey/prospects/top-100/", "Prospect Rankings", "Top 100 NHL prospects and all 32 farm systems"],
                           ["/hockey/lines/", "Lines", "Tonight's player lines and how often they've hit"]] : [];
   const NL_HREF = HOCKEY ? "/hockey/#newsletter" : "/#newsletter";
   const path = location.pathname;

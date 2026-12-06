@@ -1,0 +1,38 @@
+/* Top 100 NHL prospects, farm system rankings, team prospect pages. Loaded after site.css + tables-light.css + prospects.css
+   (which has the sheet table, filters and explainer styles shared with the 2027 draft board). Page-specific bits only. */
+.tp-hero .sc-hubsub { margin-top: 22px; }
+.tp-hero h1 .hl { white-space: nowrap; }
+.tp-title { display: flex; align-items: center; gap: 14px; }
+.tp-title .tp-hlogo { flex: none; width: 66px; height: 44px; }
+.tp-title h1 { margin: 0; }
+
+/* org cell + model-driven tag + trend */
+.tp-org { display: inline-flex; align-items: center; gap: 6px; color: #121212; text-decoration: none; }
+.tp-org img { flex: none; max-width: none; }
+.tp-org span { font: 600 12.5px "Inter", Arial, sans-serif; }
+.tp-table .tp-md { display: inline-block; font: 700 9.5px "Inter", Arial, sans-serif; color: #7a4b00; background: #f3dfb8; border-radius: 3px; padding: 1px 4px; margin-left: 5px; vertical-align: 2px; cursor: help; }
+.tp-table .tp-up { color: #287a26; font-weight: 600; }
+.tp-table .tp-dn { color: #c81a00; font-weight: 600; }
+.tp-table .tp-new { color: #0055e9; font-weight: 600; }
+.tp-table .tp-c, .tp-table .tp-m { color: #444; }
+.tp-table .pr-nm a { color: #121212; }
+.pr-table.tp-table tbody th { min-width: 220px; }
+@media (max-width: 640px) {
+  .pr-table.tp-table tbody th { min-width: 150px; max-width: 170px; }
+  .tp-org span { display: none; }
+  .tp-title .tp-hlogo { width: 48px; height: 32px; }
+}
+
+/* farm system table */
+.tp-farm .tp-team { display: inline-flex; align-items: center; gap: 8px; color: #121212; }
+.tp-farm .tp-team img { flex: none; max-width: none; }
+.tp-farm td.tp-best { white-space: normal; min-width: 180px; font-size: 13px; color: #333; }
+.tp-farm .tp-bar { display: inline-block; height: 8px; border-radius: 4px; background: #0055e9; vertical-align: middle; margin-right: 8px; opacity: .75; }
+
+/* team pages: links to the other 31 */
+.tp-others { margin-top: 18px; }
+.tp-others div { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 14px; }
+.tp-others a { color: var(--muted); }
+.tp-others a:hover { color: var(--text); }
+/* the "M" tag in explanatory text (outside the light table) */
+.tp-md-x { display: inline-block; font: 700 10px var(--sans); color: #7a4b00; background: #f3dfb8; border-radius: 3px; padding: 1px 4px; vertical-align: 1px; }
