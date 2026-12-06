@@ -1,0 +1,144 @@
+/* NHL Salary Cap pages (/hockey/salary-cap/**), loaded after site.css + tables-light.css.
+   Tables are tables-light "sheets" (white, Inter, tabular nums); the rest of the page keeps the site's dark look. */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.sc-hero { padding-bottom: 12px; }
+.sc-hero .lead b { color: var(--text); }
+.sc-answer { max-width: 880px !important; font-size: clamp(16px, 1.8vw, 19px); }
+.sc-asof { font: 500 12px/1.5 var(--mono); color: var(--dim); margin: 12px 0 0; max-width: 880px; }
+.sc-title { display: flex; align-items: center; gap: 18px; margin-top: 14px; }
+.sc-title h1 { margin: 0; font-size: clamp(36px, 6vw, 72px); }
+.sc-hlogo { flex: none; width: 84px; height: 56px; padding: 6px 8px; background: #fff; border-radius: 12px; box-sizing: content-box; }
+@media (max-width: 640px) { .sc-hlogo { width: 54px; height: 36px; padding: 5px 6px; border-radius: 9px; } .sc-title { gap: 12px; } }
+
+.sc-kpis { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
+@media (max-width: 1100px) { .sc-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .sc-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sc-k { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; min-width: 0; }
+.sc-k span { display: block; font: 600 11px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.sc-k b { display: block; font: 700 clamp(19px, 2.2vw, 24px)/1.2 var(--sans); font-variant-numeric: tabular-nums; margin-top: 6px; color: var(--text); white-space: nowrap; }
+.sc-k small { display: block; font: 500 11px var(--mono); color: var(--dim); margin-top: 2px; }
+.sc-k b.sc-neg { color: #ff8a8f; }
+.sc-k b.sc-pos { color: var(--green); }
+
+.sc-notes { margin: 16px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; max-width: 880px; display: flex; flex-direction: column; gap: 4px; }
+.sc-notes-light { font-size: 13px; margin-top: 12px; }
+.sc-sec { padding-top: 28px; }
+.sc-intro { max-width: 760px; margin: 10px 0 0; font-size: 15px; }
+.sc-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+.sc-legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.sc-legend .sc-elc { color: #7ee2a8; }
+.sc-legend .sc-est { color: var(--dim); }
+.sc-credit { font: 500 12px/1.5 var(--mono); color: var(--dim); margin: 14px 0 0; }
+
+/* ---------- the sheets ---------- */
+.sc-wrap { margin-top: 14px; }
+.sc-table { width: 100%; }
+.sc-table th, .sc-table td { padding: 9px 10px; }
+.sc-table thead th[data-k] { padding: 0; white-space: nowrap; }
+.sc-table thead th .sort { padding: 8px 10px; min-height: 40px; text-decoration: none; }
+.sc-table thead th[aria-sort] { background: var(--hi-head); }
+.sc-table tbody td.on, .sc-table tbody tr:nth-child(even) td.on { background: var(--hi-cell); }
+.sc-table .sc-nm { display: inline-block; max-width: 220px; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+.sc-table tbody th small.sc-sub { display: block; font: 500 11px "Inter", Arial, sans-serif; color: #666; white-space: normal; max-width: 260px; }
+.sc-table td.sc-x { color: #9e9e9e; }
+.sc-table td.sc-elc { color: #287a26; font-weight: 600; }
+.sc-table .sc-est { font: 500 10px "Inter", Arial, sans-serif; color: #777; margin-left: 3px; vertical-align: 1px; }
+.sc-table td.sc-neg { color: #c81a00; font-weight: 600; }
+.sc-table td.sc-pos { color: #287a26; font-weight: 600; }
+.sc-table [title] { cursor: help; }
+.sc-table a[title], .sc-table th[title] { cursor: pointer; }
+.sc-pill { display: inline-block; font: 700 10px/1 "Inter", Arial, sans-serif; letter-spacing: .03em; padding: 3px 5px; border-radius: 4px; vertical-align: 1px; }
+.sc-pill.ufa { background: #fbe3e3; color: #a3191f; }
+.sc-pill.rfa { background: #e1ecfb; color: #1d4f91; }
+.sc-legend .sc-pill.ufa { background: rgba(227,20,30,.22); color: #ffb3b6; }
+.sc-legend .sc-pill.rfa { background: rgba(74,163,255,.2); color: #b5d8ff; }
+.sc-st { font-weight: 500; }
+.sc-st-ir, .sc-st-ltir, .sc-st-seir, .sc-st-soir { color: #c81a00; font-weight: 600; }
+.sc-st-minors, .sc-st-junior, .sc-st-loan { color: #666; }
+.sc-acq { border-bottom: 1px dotted #9e9e9e; }
+
+/* group header + subtotal rows */
+.sc-table tr.sc-gh > th { background: #eef1f4 !important; font: 700 13px "Inter", Arial, sans-serif; color: #121212; padding-top: 10px; padding-bottom: 10px; border-bottom: 1px solid #d9d9d9; text-align: left; }
+.sc-table tr.sc-gh > th span { font-weight: 500; color: #666; margin-left: 6px; }
+.sc-table tr.sc-st-row > * { background: #f6f7f8 !important; font-weight: 700; color: #121212; border-bottom: 2px solid #d9d9d9; }
+.sc-table tr.sc-st-row th { font: 700 13px "Inter", Arial, sans-serif; }
+.sc-table tfoot tr > * { background: #fff; font-weight: 700; color: #121212; border-bottom: 1px solid var(--line); }
+.sc-table tfoot tr.sc-tot > * { border-top: 2px solid #9e9e9e; background: #eef1f4; }
+.sc-table tfoot tr.sc-tot2 > * { font-weight: 600; }
+.sc-table tfoot th { font: 700 13px "Inter", Arial, sans-serif; text-align: left; }
+.sc-table tfoot tr:last-child > * { border-bottom: 0; }
+/* the sticky first column keeps the row colour in the group / total rows */
+.sc-table tbody tr.sc-r:nth-child(even) > th { background: var(--zebra); }
+.sc-table tbody tr.sc-r:hover > th { background: #f2f2f2; }
+.sc-table thead th:first-child { left: 0; position: sticky; z-index: 3; }
+/* desktop: the sheet scrolls inside its own box so the header can stick */
+@media (min-width: 761px) {
+  .sc-sheet .sc-wrap { max-height: min(82vh, 1600px); overflow: auto; }
+  .sc-sheet .sc-table thead th { position: sticky; top: 0; z-index: 2; }
+  .sc-sheet .sc-table thead th:first-child { z-index: 4; }
+}
+@media (max-width: 640px) {
+  .sc-table th, .sc-table td { padding: 9px 7px; }
+  .sc-table .sc-nm { max-width: 128px; }
+  .sc-table tbody th small.sc-sub { max-width: 150px; }
+  .sc-table tr.sc-gh > th { position: static; }
+}
+
+/* hub table */
+.sc-hub .sc-team { display: inline-flex; align-items: center; gap: 8px; color: #121212; }
+.sc-hub .sc-team img { flex: none; max-width: none; }
+.sc-hub .sc-nm { max-width: 230px; }
+.sc-flag { display: inline-block; margin-left: 6px; font: 700 10px "Inter", Arial, sans-serif; color: #a3191f; background: #fbe3e3; padding: 2px 5px; border-radius: 4px; vertical-align: 1px; }
+.sc-q { color: #a3191f; font-weight: 700; margin-left: 1px; }
+@media (max-width: 640px) { .sc-hub .sc-nm { max-width: 112px; } }
+
+/* link lists */
+.sc-others { margin-top: 22px; }
+.sc-others > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.sc-others a { display: inline-block; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 13px; font-weight: 600; color: var(--muted); }
+.sc-others a:hover { color: var(--text); border-color: var(--text); }
+.next-links { margin-top: 4px; }
+.next-links .card { display: block; }
+.next-links h3 { margin: 10px 0 6px; }
+.next-links p { margin: 0; }
+
+/* explainer + FAQ (same look as the old explainer page) */
+.seo-hero .lead { max-width: 880px; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.toc a { display: inline-block; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 13px; font-weight: 600; color: var(--muted); }
+.toc a:hover { color: var(--text); border-color: var(--text); }
+.facts { margin-top: 26px; }
+.fact { display: flex; flex-direction: column; gap: 8px; min-height: 120px; }
+.fact .n { font: 400 clamp(32px, 4vw, 44px)/1 var(--display); color: var(--yellow); }
+.fact p { margin: 0; font-size: 14px; color: var(--muted); }
+.seo-body .meth-card { scroll-margin-top: 80px; margin-top: 18px; }
+.seo-body .meth-card h3 { font: 700 16px var(--sans); margin: 20px 0 4px; color: var(--text); }
+.seo-body .meth-card p, .seo-body .meth-ul { font-size: 15px; }
+.seo-body .stat-table td.note { white-space: normal; min-width: 230px; }
+.seo-body .stat-table tr > :first-child { position: static; box-shadow: none; }
+.cite-line { font-size: 13px; color: var(--dim); margin: 14px 0 0; }
+a.src { color: var(--muted); text-decoration: underline; text-decoration-color: rgba(255,255,255,.3); text-underline-offset: 3px; }
+a.src:hover { color: var(--text); }
+.seo-body p a:not(.btn):not(.src), .seo-body li a:not(.src), .faq-list p a:not(.src) { color: var(--text); text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; }
+.faq-list { display: flex; flex-direction: column; gap: 12px; }
+.faq-list details > summary { font-size: clamp(18px, 2.2vw, 22px); }
+.faq-list details p { margin: 14px 0 0; color: var(--muted); max-width: 78ch; }
+.src-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--muted); }
+.src-list a { color: var(--muted); overflow-wrap: anywhere; }
+
+/* subtotal / total labels wrap so they don't widen the sticky Player column */
+.sc-table tr.sc-st-row th, .sc-table tfoot th { white-space: normal; max-width: 210px; line-height: 1.3; }
+.sc-table tbody th { max-width: 240px; }
+@media (max-width: 640px) {
+  .sc-table tr.sc-st-row th, .sc-table tfoot th { max-width: 140px; font-size: 12px; }
+  .sc-table tbody th { max-width: 150px; }
+}
+/* group headers span the whole row; only their label sticks to the left edge while the sheet scrolls sideways */
+.sc-table tr.sc-gh > th { position: static; }
+.sc-table .sc-ghl { position: sticky; left: 10px; font-weight: 700; }
+.sc-table .sc-ghl span { font-weight: 500; color: #666; margin-left: 6px; }
+@media (max-width: 640px) {
+  .sc-hub .sc-nm { white-space: normal; max-width: 118px; line-height: 1.25; }
+  .sc-hub .sc-team { align-items: center; }
+}
+.sc-table tbody th, .sc-table tfoot th, .sc-table tr.sc-gh > th { text-transform: none; letter-spacing: 0; cursor: default; user-select: text; }

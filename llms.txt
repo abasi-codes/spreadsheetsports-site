@@ -1,0 +1,17 @@
+# Spreadsheet Sports
+
+> Spreadsheet Sports (spreadsheetsports.com) is the website for the Spreadsheet Sports YouTube channels: NBA and NHL models, simulations and backtests, plus stats pages for every player and team. Not affiliated with the NBA or NHL.
+
+## Main pages
+
+- [NBA home](https://spreadsheetsports.com/): NBA player and team stats, leaders and model predictions (MVP, title odds and more).
+- [Hockey home](https://spreadsheetsports.com/hockey/): NHL player stats, leaders, Stanley Cup odds and the hockey channel's models.
+- [NHL players and leaders](https://spreadsheetsports.com/hockey/leaders/): search any NHL player, with stats and model scores for every player.
+- [Stanley Cup odds](https://spreadsheetsports.com/hockey/cup.html): 2026-27 odds for all 32 teams from 10,000 simulated seasons.
+
+## NHL salary cap
+
+- [NHL salary cap 2026-27](https://spreadsheetsports.com/hockey/salary-cap/): cap space, cap hit, long-term injured reserve (LTIR), contracts (of 50), active roster and 2027-28 commitments for all 32 NHL teams, plus a plain-English explainer of the cap rules (cap hits, ELCs, RFA/UFA, LTIR, buried contracts, retained salary, bonuses) with citations to the CBA and NHL.com.
+- Team cap pages, e.g. [Toronto Maple Leafs salary cap](https://spreadsheetsports.com/hockey/salary-cap/toronto-maple-leafs/): one page per team at https://spreadsheetsports.com/hockey/salary-cap/<team-slug>/ with every contract's cap hit by season from 2026-27 to 2031-32, age, position, roster status (NHL / IR / LTIR / minors), how the player was acquired, term, UFA/RFA status at expiry, trade clauses, share of the cap, buried / retained / dead money and team totals with cap space.
+- Quick answers: the 2026-27 NHL salary cap (upper limit) is $104.0M; the salary floor (lower limit) is $76.9M; the midpoint is $90.4M; the 2027-28 cap is projected at $113.5M (NHL.com). As of Dec 5, 2026, the Vancouver Canucks have the most 2026-27 cap space (about $15.37M).
+- Data: compiled by Spreadsheet Sports from public team, NHL.com and news reports (each contract cites its source); cap hits no public report states are estimated from similar contracts under CBA rules and marked est. Roster and injury status from NHL.com and ESPN. Rebuilt as new contracts, trades and injury placements are added to the file (data as of 2026-12-05). Not affiliated with the NHL or NHLPA.

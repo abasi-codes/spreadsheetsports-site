@@ -67,6 +67,7 @@ const SS = (() => {
   // "Players" is the leaders page (player search on top); the old /players/ index redirects there, profiles stay at /players/<slug>/
   const NAV = [["Stats", `${P}/leaders/`, HOCKEY ? "Search any NHL player · points, 5v5 defense and goalie leaders" : "Search any player · who's best at scoring, passing, defense"],
                ["Standings", HOCKEY ? "/hockey/cup.html" : "/teams/", HOCKEY ? "Standings for all 32 teams and their Cup odds" : "Standings, rosters and title odds for all 30 teams"],
+               ...(HOCKEY ? [["Salary Cap", "/hockey/salary-cap/", "Cap space, cap hits and every contract for all 32 teams"]] : []),
                ["Lines", `${P}/lines/`, "Tonight's player lines and how often they've hit"],
                ["Shop", "https://shop.spreadsheetsports.com/", "Tees, hoodies and hats from the channel"]];
   const NL_HREF = HOCKEY ? "/hockey/#newsletter" : "/#newsletter";
