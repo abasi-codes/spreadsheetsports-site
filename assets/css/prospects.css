@@ -102,3 +102,22 @@ a.src:hover { color: var(--text); }
 .tp-teams small { font: 500 11px var(--mono); color: var(--dim); }
 @media (max-width: 960px) { .tp-teams { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .tp-intro { max-width: 880px; margin: 0 0 6px; }
+/* Size column (height, sorted; weight beside it, second line on phones): draft board + Top 100 + team prospect pages */
+.pr-table td.pr-size small { margin-left: 5px; }
+@media (max-width: 640px) { .pr-table td.pr-size small { display: block; margin: 1px 0 0; } }
+/* Phones (mobile audit, Dec 6): the Player column is a fixed 150-168px sticky cell. Keep each row to two lines: the
+   name may wrap, the club · league subline stays on one line and ellipsises (it used to wrap to 2-3 lines and make
+   rows very tall). Position chips stay on one row and scroll sideways; filters a bit tighter. */
+@media (max-width: 640px) {
+  .pr-table tbody th .pr-who { width: 126px; max-width: 126px; }
+  .pr-table tbody th .pr-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pr-table tbody th .pr-nm { line-height: 1.25; }
+  .pr-filters { gap: 8px; }
+  .pr-chips { flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
+  .pr-chips::-webkit-scrollbar { display: none; }
+  .pr-chip { flex: none; min-height: 40px; padding: 7px 11px; }
+  .pr-sel select, .pr-q input { min-height: 40px; padding: 7px 10px; }
+  .tp-nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-left: -16px; margin-right: -16px; padding: 0 16px; }
+  .tp-nav::-webkit-scrollbar { display: none; }
+  .tp-nav a { flex: none; min-height: 40px; }
+}
