@@ -1,4 +1,21 @@
 User-agent: *
 Allow: /
 Disallow: /tools/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /tools/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /tools/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /tools/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /tools/
+
 Sitemap: https://spreadsheetsports.com/sitemap.xml

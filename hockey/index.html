@@ -5,22 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PSBYLFEM9T"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSBYLFEM9T');</script>
-<title>Spreadsheet Sports Hockey — hockey, by the numbers</title>
-<meta name="description" content="Hockey models and 10,000-season simulations, backtested on every season since 2009. Subscribe to Spreadsheet Sports Hockey on YouTube.">
-<meta property="og:title" content="Spreadsheet Sports Hockey — hockey, by the numbers">
-<meta property="og:description" content="Hockey models and 10,000-season simulations, backtested on every season since 2009.">
+<title>NHL Analytics &amp; Hockey Models | Spreadsheet Sports</title>
+<meta name="description" content="NHL analytics and hockey models, backtested on past seasons: Stanley Cup and MVP odds, xG and GSAx leaders, a trade simulator and the salary cap explained.">
+<meta property="og:title" content="NHL Analytics &amp; Hockey Models | Spreadsheet Sports">
+<meta property="og:description" content="NHL analytics and hockey models, backtested on past seasons: Stanley Cup and MVP odds, xG and GSAx leaders, a trade simulator and the salary cap explained.">
 <meta property="og:image" content="https://spreadsheetsports.com/assets/img/og-hockey.png">
 <meta property="og:url" content="https://spreadsheetsports.com/hockey/">
 <link rel="canonical" href="https://spreadsheetsports.com/hockey/">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:site_name" content="Spreadsheet Sports">
 <meta name="theme-color" content="#08090b">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"NHL Analytics & Hockey Models","url":"https://spreadsheetsports.com/hockey/","description":"NHL analytics and hockey models from Spreadsheet Sports: Stanley Cup and MVP odds, player models, stats leaders, a trade simulator and a salary cap guide.","isPartOf":{"@type":"WebSite","name":"Spreadsheet Sports","url":"https://spreadsheetsports.com/"},"hasPart":[{"@type":"WebPage","name":"NHL MVP odds","url":"https://spreadsheetsports.com/hockey/mvp.html"},{"@type":"WebPage","name":"NHL standings and Stanley Cup odds","url":"https://spreadsheetsports.com/hockey/cup.html"},{"@type":"WebPage","name":"NHL players and leaders","url":"https://spreadsheetsports.com/hockey/leaders/"},{"@type":"WebPage","name":"NHL Trade Simulator","url":"https://spreadsheetsports.com/hockey/trade-simulator/"},{"@type":"WebPage","name":"NHL salary cap explained","url":"https://spreadsheetsports.com/hockey/salary-cap/"}]}</script>
 <link rel="icon" href="/assets/img/logo-hockey.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=39">
-<script src="/assets/js/site.js?v=40" defer></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=42">
+<script src="/assets/js/site.js?v=41" defer></script>
 <script src="/assets/js/hero.js?v=27" defer></script>
+<style>
+/* "Every hockey model and tool" list (static links, so every hockey page is one crawlable click from the hub) */
+.tools-sec { padding-top: 8px; }
+.tools-fold { max-width: none; }
+.tools-fold > .grid { margin-top: 18px; }
+.tools-intro { max-width: 720px; margin: 10px 0 0; }
+.tool-col h3 { font: 400 24px/1 var(--display); text-transform: uppercase; letter-spacing: .02em; margin: 10px 0 4px; }
+.tool-list { list-style: none; margin: 0; padding: 0; }
+.tool-list li { border-top: 1px solid var(--line); }
+.tool-list li:first-child { border-top: 0; }
+.tool-list a { display: block; padding: 12px 0; }
+.tool-list a b { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15px; color: var(--text); }
+.tool-list a span { display: block; margin-top: 3px; font-size: 14px; color: var(--muted); }
+.tool-list a:hover b { color: var(--yellow); }
+.tool-list .tag { font-size: 9px; }
+</style>
 </head>
 <body>
 <main>
@@ -30,9 +47,9 @@
     </video>
     <div class="scrim"></div><div class="scrim-flat"></div>
     <div class="wrap hero-in">
-      <span class="eyebrow">Stats · scores · predictions</span>
-      <h1 class="display">Hockey, by the <span class="stroke">numbers</span><span class="red">.</span></h1>
-      <p class="lead">Look up any NHL player or team: normal stats, what he's best at in plain English, and what our models predict.</p>
+      <span class="eyebrow">Stats · models · predictions</span>
+      <h1 class="display">NHL analytics &amp; hockey <span class="stroke">models</span><span class="red">.</span></h1>
+      <p class="lead">Hockey, by the numbers. Look up any NHL player or team: normal stats, what he's best at in plain English, and what our models predict.</p>
       <div class="home-find" id="find-home"></div>
       <nav class="quick" aria-label="Popular pages"><span>Popular</span>
         <a href="/hockey/players/connor-mcdavid/">McDavid</a><a href="/hockey/players/macklin-celebrini/">Celebrini</a><a href="/hockey/players/nathan-mackinnon/">MacKinnon</a><a href="/hockey/players/cale-makar/">Makar</a><a href="/hockey/players/auston-matthews/">Matthews</a><a href="/hockey/cup.html#EDM">Oilers</a><a href="/hockey/cup.html#TOR">Maple Leafs</a>
@@ -61,11 +78,11 @@
   <section class="doors-sec">
     <div class="wrap">
       <div class="doors">
-        <a class="card door" href="/hockey/players/">
+        <a class="card door" href="/hockey/leaders/">
           <span class="card-label">Player pages</span><h2>Every player</h2>
           <p>One page per skater and goalie, built to answer one question fast: how good is he, and at what?</p>
           <div class="door-odds door-sample" id="door-sample"></div>
-          <span class="link-arrow">Browse all players</span>
+          <span class="link-arrow">Search all players</span>
         </a>
         <a class="card door" href="/hockey/leaders/">
           <span class="card-label">Leaders</span><h2>Who's best at…</h2>
@@ -81,6 +98,44 @@
         </div>
       </div>
       <p class="how-line"><b>No vibes, just backtests:</b> every model is built on shot data and tested on seasons it never saw. <a class="link-arrow" href="/hockey/methods/">How it works</a></p>
+    </div>
+  </section>
+
+  <section class="home-sec tools-sec" id="models">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">NHL analytics</span><h2 class="display" style="margin-top:12px">Every hockey model and tool</h2>
+        </div></div>
+      <details class="fold-note tools-fold"><summary>Show all 12 models and tools</summary>
+      <div class="grid g3">
+        <div class="card tool-col">
+          <span class="card-label">Predictions</span><h3>Who wins what</h3>
+          <ul class="tool-list">
+            <li><a href="/hockey/cup.html"><b>NHL standings &amp; Stanley Cup odds</b><span>Live standings for all 32 teams, plus each team's 2027 Cup odds from 10,000 simulated seasons.</span></a></li>
+            <li><a href="/hockey/mvp.html"><b>NHL MVP odds</b><span>A preseason Hart Trophy model, backtested on 41 seasons, with odds for every candidate and where it disagrees with the betting markets.</span></a></li>
+            <li><a href="/hockey/lines/"><b>Player lines</b><span>Tonight's lines for points, goals, assists and shots, with how often each player has hit them. Updated hourly.</span></a></li>
+          </ul>
+        </div>
+        <div class="card tool-col">
+          <span class="card-label">Player models</span><h3>The arguments, settled</h3>
+          <ul class="tool-list">
+            <li><a href="/hockey/underrated.html"><b>Most underrated players</b><span>618 players' on-ice impact against four expert top-player lists, for the league and every team.</span></a></li>
+            <li><a href="/hockey/overrated.html"><b>Most overrated players</b><span>The same impact model, flipped: who the experts rank far above what he does on the ice.</span></a></li>
+            <li><a href="/hockey/luckiest.html"><b>Luckiest player ever</b><span>2,163 careers scored on Stanley Cups won against the Cups their own play earned.</span></a></li>
+            <li><a href="/hockey/unluckiest.html"><b>Unluckiest player ever</b><span>305 great careers scored on Cups expected vs won, dynasties, injuries and bounces.</span></a></li>
+            <li><a href="/hockey/laziest.html"><b>Laziest player</b><span>NHL tracking data on how much each of 351 forwards skates compared with what his role asks.</span></a></li>
+          </ul>
+        </div>
+        <div class="card tool-col">
+          <span class="card-label">Stats &amp; tools</span><h3>Look it up, try it out</h3>
+          <ul class="tool-list">
+            <li><a href="/hockey/leaders/"><b>NHL players &amp; leaders</b><span>Search any player, then rank everyone by points, 5v5 defense, expected goals (xG) or goals saved above expected (GSAx).</span></a></li>
+            <li><a href="/hockey/trade-simulator/"><b>NHL Trade Simulator <span class="tag">New</span></b><span>Build a trade and check it against the $104M cap, the 50-contract limit and retained-salary rules, then see a model grade.</span></a></li>
+            <li><a href="/hockey/salary-cap/"><b>NHL salary cap, explained</b><span>The 2026-27 cap and floor, cap hits, LTIR, buried contracts and retained salary in plain English, with CBA sources.</span></a></li>
+            <li><a href="/hockey/methods/"><b>How the numbers work</b><span>How our expected goals and lineup-adjusted impact (RAPM) models are built and backtested.</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
     </div>
   </section>
 
