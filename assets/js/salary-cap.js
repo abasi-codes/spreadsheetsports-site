@@ -2,7 +2,9 @@
 // Team sheets sort inside each group (Forwards, Defense, ...); group headers and subtotal rows stay put.
 (() => {
   const val = (td) => {
-    const v = td ? td.getAttribute("data-v") : "";
+    // data-v when the text isn't the sort value; otherwise the cell's text (the free-agents table keeps its markup lean)
+    let v = td ? (td.hasAttribute("data-v") ? td.getAttribute("data-v") : td.textContent.trim()) : "";
+    if (v === "–") v = "-1";                                   // an empty cell sinks like data-v="-1"
     const n = parseFloat(v);
     return v !== null && v !== "" && !isNaN(n) && /^-?[\d.]+$/.test(v) ? n : (v || "").toLowerCase();
   };
