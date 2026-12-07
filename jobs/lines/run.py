@@ -7,7 +7,8 @@ What it does each run (GitHub Actions calls it hourly, see .github/workflows/lin
   1. store.sync(): fetch any finished date that isn't stored yet (normally just yesterday) into jobs/lines/state/.
   2. Load the slate (today's games, US Eastern; before 5 AM ET it's still last night's slate) and the injury report.
   3. Hit rates for every rotation player on the slate (engine.py), plus results for games that are already final.
-  4. Validate and write the JSON only if the content changed. On any API failure the old file is left untouched,
+  4. Game previews (preview.py): our win probability (winprob.py), form, key numbers, injuries, rest, head-to-head.
+  5. Validate and write the JSON only if the content changed. On any API failure the old file is left untouched,
      so the page keeps the last good data and shows its age ("updated 3h ago").
 
 The output keeps an unused "prices": null slot (off; nothing on the page shows prices).
@@ -26,6 +27,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import engine  # noqa: E402
 import nba  # noqa: E402
 import nhl  # noqa: E402
+import preview  # noqa: E402
 import season as seasonmod  # noqa: E402
 import store  # noqa: E402
 from net import Blocked, stats  # noqa: E402
@@ -136,6 +138,15 @@ def build(sport, now):
     games = [g for g in games if g["d"] < slate_day]
     idx = engine.Index(sport, games, names)
     season = store.season_end_year(datetime.fromisoformat(slate_day).date())
+    nhl_games = {}
+    if sport == "nhl":
+        try:
+            nhl_games, n = preview.sync_nhl_games(games, season, log=log)
+            if n:
+                log(f"[nhl] xG cache: {n} games added")
+        except Exception as e:      # previews are extras: never sink the lines over them
+            log(f"[nhl] xG cache skipped ({e!r})")
+            nhl_games = preview.load_nhl_games()
     links = site_links(sport)
 
     slate = slate_for(sport, slate_day)
@@ -143,12 +154,12 @@ def build(sport, now):
            "games": [], "teams": {}, "players": {}, "cards": [], "team_cards": [], "next_slate": None}
     if not slate:
         out["next_slate"] = next_slate(sport, slate_day)
-    unlinked = []
+    unlinked, summaries = [], {}
     for g in slate:
         inj, res = {}, None
         try:      # injury report / final box: nice to have, so a hiccup here doesn't sink the slate
             if sport == "nba":
-                summ = nba.summary(g["id"])
+                summ = summaries[g["id"]] = nba.summary(g["id"])
                 inj = nba.injuries(summ)
                 if g["state"] == "post":
                     rec, _ = nba.box(g["id"], dict(g, date=slate_day), summ)
@@ -164,7 +175,7 @@ def build(sport, now):
         for team, opp, home in ((g["home"], g["away"], True), (g["away"], g["home"], False)):
             names_map = nba.NAMES if sport == "nba" else nhl.NAMES
             out["teams"][team] = {"name": names_map.get(team, team), "short": engine.nickname(names_map.get(team, team)), "href": team_href(sport, team),
-                                  "color": ("#" + g["colors"][team]) if sport == "nba" and g.get("colors", {}).get(team) else None}
+                                  "color": ("#" + g["colors"][team]) if sport == "nba" and g.get("colors", {}).get(team) else nhl.COLORS.get(team)}
             # team cards: win, team points/goals milestone
             tapps = idx.team.get(team, [])
             if len(tapps) >= 3:
@@ -200,6 +211,19 @@ def build(sport, now):
                         if i:
                             r["alt"] = 1       # the safer rung below the main line: hidden unless "Alt lines" is on
                         out["cards"].append({"g": g["id"], "pid": pid, "opp": opp, "home": home, "stat": stat, **r})
+    # game previews: built fresh before each game starts, then frozen for the rest of the day
+    try:
+        old = json.load(open(os.path.join(DATA, f"lines_{sport}.json")))
+        old_prev = (old.get("previews") or {}) if old.get("slate_date") == slate_day else {}
+    except (OSError, ValueError):
+        old_prev = {}
+    try:
+        out["previews"] = preview.build(sport, slate, games, season, slate_day, summaries=summaries, links=links, old=old_prev,
+                                        nhl_games=nhl_games, log=log)
+    except Exception:
+        log(f"[{sport}] previews FAILED, keeping the last ones:\n" + traceback.format_exc())
+        out["previews"] = {k: v for k, v in old_prev.items() if k in {g["id"] for g in slate}}
+    out["model"] = preview.method_note(sport)
     out["cards"].sort(key=lambda c: -c["score"])
     out["team_cards"].sort(key=lambda c: -c["score"])
     out["unlinked"] = len(set(unlinked))
@@ -218,6 +242,8 @@ def validate(d):
         assert 0 <= c["l10"][0] <= c["l10"][1] <= 10 and 0 <= c["score"] <= 1
     for c in d["team_cards"]:
         assert c["team"] in d["teams"] and c["stat"] in ("win", "pts")
+    for gid, p in (d.get("previews") or {}).items():
+        assert gid in {g["id"] for g in d["games"]} and 0 < p["p"] < 1 and len(p["teams"]) == 2
     json.loads(json.dumps(d))
 
 

@@ -1225,9 +1225,10 @@ body[data-adv] .adv-sec, body[data-player] .adv-sec { padding: 10px 0; }
 @media (min-width: 761px) and (max-width: 900px) { .nav-lite a, .nav-more button { padding-left: 7px; padding-right: 7px; } .site-head .wrap { gap: 14px; } .nav-lite { gap: 0; } }
 /* NHL header (it has the extra Trade Sim + Tools items) was ~80px wider than an iPad in portrait (761-822px) and ~40px too
    wide at 901-1023px, so the whole page panned sideways / the Subscribe button was cut off. In that range the brand shows
-   just its logo (the wordmark stays in the markup for screen readers). NBA header fits and is unchanged. */
+   just its logo (the wordmark stays in the markup for screen readers). Dec 7 2026: the NBA header has the same Tools menu
+   now (Stats · Standings · Tools · Shop · Predictions), so the rule covers both sports. */
 @media (min-width: 761px) and (max-width: 1023px) {
-  .site-head:has(a[href^="/hockey/trade-simulator"]) .brand { font-size: 0; gap: 0; }
+  .site-head .brand { font-size: 0; gap: 0; }
 }
 /* Standings (assets/js/standings.js): /teams/, /teams/<slug>/, /hockey/cup.html */
 .st-sec { padding: 24px 0 8px; }
@@ -1311,3 +1312,64 @@ body[data-adv] .adv-sec, body[data-player] .adv-sec { padding: 10px 0; }
 .sh-side { max-width: 460px; }
 .sh-side > p { margin: 0; }
 .sh-side > .fold-note { margin-top: 8px; }
+/* ===================== two sports, one site (v43): the NHL side is visible from every NBA page, and back ===================== */
+/* phones: NBA | NHL tab row on top of the header. The header sticks at top:-40px, so the row scrolls away and the logo
+   row (64px, same as before) stays; .jump bars at top:64px are unaffected. Desktop/tablet keep the switch in the header row. */
+.sport-bar { display: none; }
+@media (max-width: 760px) {
+  .site-head { top: -40px; }
+  .sport-bar { display: grid; grid-template-columns: 1fr 1fr; height: 40px; border-bottom: 1px solid var(--line); background: rgba(4,5,7,.6); }
+  .sport-bar a { display: flex; align-items: center; justify-content: center; gap: 8px; font: 700 12.5px/1 var(--mono); letter-spacing: .14em; color: var(--muted); }
+  .sport-bar a svg { opacity: .8; }
+  .sport-bar a.on { color: var(--text); box-shadow: inset 0 -2px 0 var(--red); background: rgba(255,255,255,.04); }
+  .sport-bar a:not(.on):active, .sport-bar a:not(.on):hover { color: var(--text); }
+  .sport-bar a:focus-visible { outline: 2px solid var(--yellow); outline-offset: -2px; }
+  .m-nav { max-height: calc(100dvh - 104px); }   /* JS sets the exact height on open; this is the no-JS-measure fallback */
+}
+/* footer: Sports column */
+.foot-sport a { display: inline-flex; align-items: center; gap: 8px; }
+.foot-sport a.on { color: var(--text); }
+.foot-sport svg { opacity: .75; }
+/* search: other-sport results carry a tag */
+.suggest .sg-sport { margin-left: 8px; padding: 2px 6px; border-radius: 5px; border: 1px solid var(--line-2); font: 700 10px/1.2 var(--mono); font-style: normal; letter-spacing: .1em; color: var(--text); vertical-align: 2px; }
+/* home: the other sport's strip under the hero (data first: its top-3 odds, then four links) */
+.xsport { padding: 28px 0 0; }
+.xs-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px 32px; padding: 16px 20px; border: 1px solid var(--line-2); border-radius: 14px; background: linear-gradient(180deg, var(--panel-2), var(--panel)); }
+.xs-head { grid-row: span 2; display: flex; align-items: center; gap: 14px; padding-right: 32px; border-right: 1px solid var(--line); color: var(--text); }
+.xs-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 64px; height: 44px; padding: 0 12px; border-radius: 10px; background: var(--text); color: #08090b; font: 400 26px/1 var(--display); letter-spacing: .04em; }
+.xs-t { display: flex; flex-direction: column; gap: 3px; }
+.xs-t small { font: 600 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.xs-t b { font: 400 22px/1 var(--display); text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; }
+.xs-go { font: 600 20px var(--mono); color: var(--red); transition: transform .15s; }
+.xs-head:hover .xs-go { transform: translateX(3px); }
+.xs-head:hover .xs-t b { color: var(--yellow); }
+.xs-data { min-width: 0; }
+.xs-data .k { display: block; font: 600 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-bottom: 6px; }
+.xs-odds { display: grid; grid-template-columns: repeat(3, minmax(0, 180px)); gap: 6px 28px; min-height: 22px; }
+.xs-odds a { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; font-size: 14px; }
+.xs-odds i { font: 600 11px var(--mono); font-style: normal; color: var(--dim); }
+.xs-odds span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.xs-odds b { font: 700 14px var(--mono); }
+.xs-odds a:hover span { color: var(--yellow); }
+.xs-odds em { font-style: normal; }
+.xs-odds .xs-full { display: none; }
+.xs-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.xs-links a { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.xs-links a:hover { color: var(--text); border-color: var(--text); }
+@media (max-width: 1023px) {   /* tablets: three full-name rows next to the badge */
+  .xs-odds { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .xs-odds .xs-full { display: inline; } .xs-odds .xs-nick { display: none; }
+}
+@media (max-width: 760px) {
+  .xsport { padding-top: 20px; }
+  .xs-card { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; gap: 12px; }
+  .xs-head { grid-row: auto; justify-content: space-between; padding-right: 0; border-right: 0; }
+  .xs-t { flex: 1; min-width: 0; }
+  .xs-t b { font-size: 20px; }
+  .xs-badge { min-width: 56px; height: 40px; font-size: 22px; }
+  .xs-odds { grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 99px; }
+  .xs-odds a { padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .xs-odds .xs-full { display: inline; } .xs-odds .xs-nick { display: none; }
+  .xs-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .xs-links a { padding: 10px 12px; text-align: center; }
+}

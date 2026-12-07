@@ -1,0 +1,367 @@
+{
+ "method": "(same shape for both sports):\n  1. Team rating = this season's average scoring margin per game, adjusted for opponent strength and home ice\n     (a simple rating system: margin + average opponent rating, iterated), and pulled toward average (0) as if every\n     team had also played K extra games at a 0 margin. Early in the season that keeps a 3-0 start from looking elite.\n       NBA margin: points, each game capped at +/-CAP (garbage time adds little).\n       NHL margin: W_GOALS x goal differential + (1 - W_GOALS) x expected-goal differential (our xG, jobs/lines/xg.py);\n                   a shootout counts as a 0 margin (the extra \"goal\" is not real play).\n  2. P(home win) = logistic(HOME + SLOPE x (home rating - away rating) + B2B x (away on a back-to-back - home on one)).\n     NHL probabilities include overtime and shootouts (who wins the game).\n  3. K, CAP / W_GOALS were chosen by grid search, and HOME, SLOPE, B2B by maximum likelihood, on the 2025-26 regular\n     season, walk-forward: every game is predicted with ratings built only from games before its date.\n     The 2026-27 season so far is a true out-of-sample check with the parameters frozen.",
+ "sports": {
+  "nba": {
+   "params": {
+    "K": 6,
+    "CAP": 0,
+    "SRS": 1,
+    "HOME": 0.2659,
+    "SLOPE": 0.1478,
+    "B2B": 0.1375
+   },
+   "fit_2025_26": {
+    "games": 1231,
+    "log_loss": 0.5952,
+    "brier": 0.2039,
+    "picked_winner": 0.687,
+    "coin_flip_log_loss": 0.6931,
+    "home_rate_log_loss": 0.6871,
+    "home_win_rate": 0.555,
+    "calibration": [
+     {
+      "bin": "0-10%",
+      "n": 3,
+      "pred": 0.08,
+      "actual": 0.0
+     },
+     {
+      "bin": "10-20%",
+      "n": 57,
+      "pred": 0.162,
+      "actual": 0.175
+     },
+     {
+      "bin": "20-30%",
+      "n": 107,
+      "pred": 0.249,
+      "actual": 0.262
+     },
+     {
+      "bin": "30-40%",
+      "n": 139,
+      "pred": 0.354,
+      "actual": 0.302
+     },
+     {
+      "bin": "40-50%",
+      "n": 179,
+      "pred": 0.454,
+      "actual": 0.453
+     },
+     {
+      "bin": "50-60%",
+      "n": 216,
+      "pred": 0.552,
+      "actual": 0.583
+     },
+     {
+      "bin": "60-70%",
+      "n": 182,
+      "pred": 0.648,
+      "actual": 0.648
+     },
+     {
+      "bin": "70-80%",
+      "n": 178,
+      "pred": 0.748,
+      "actual": 0.742
+     },
+     {
+      "bin": "80-90%",
+      "n": 138,
+      "pred": 0.846,
+      "actual": 0.87
+     },
+     {
+      "bin": "90-100%",
+      "n": 32,
+      "pred": 0.92,
+      "actual": 0.812
+     }
+    ],
+    "record_only_log_loss": 0.6114
+   },
+   "out_of_sample_2026_27": {
+    "games": 329,
+    "log_loss": 0.6418,
+    "brier": 0.2244,
+    "picked_winner": 0.647,
+    "coin_flip_log_loss": 0.6931,
+    "home_rate_log_loss": 0.6928,
+    "home_win_rate": 0.514,
+    "calibration": [
+     {
+      "bin": "0-10%",
+      "n": 1,
+      "pred": 0.093,
+      "actual": 0.0
+     },
+     {
+      "bin": "10-20%",
+      "n": 14,
+      "pred": 0.152,
+      "actual": 0.286
+     },
+     {
+      "bin": "20-30%",
+      "n": 25,
+      "pred": 0.25,
+      "actual": 0.2
+     },
+     {
+      "bin": "30-40%",
+      "n": 35,
+      "pred": 0.348,
+      "actual": 0.371
+     },
+     {
+      "bin": "40-50%",
+      "n": 53,
+      "pred": 0.448,
+      "actual": 0.377
+     },
+     {
+      "bin": "50-60%",
+      "n": 56,
+      "pred": 0.551,
+      "actual": 0.554
+     },
+     {
+      "bin": "60-70%",
+      "n": 51,
+      "pred": 0.646,
+      "actual": 0.451
+     },
+     {
+      "bin": "70-80%",
+      "n": 56,
+      "pred": 0.744,
+      "actual": 0.804
+     },
+     {
+      "bin": "80-90%",
+      "n": 32,
+      "pred": 0.843,
+      "actual": 0.719
+     },
+     {
+      "bin": "90-100%",
+      "n": 6,
+      "pred": 0.914,
+      "actual": 0.833
+     }
+    ],
+    "record_only_log_loss": 0.6417
+   },
+   "grid": [
+    {
+     "K": 6,
+     "CAP": 0,
+     "SRS": 1,
+     "log_loss": 0.5952
+    },
+    {
+     "K": 8,
+     "CAP": 0,
+     "SRS": 1,
+     "log_loss": 0.5952
+    },
+    {
+     "K": 10,
+     "CAP": 0,
+     "SRS": 1,
+     "log_loss": 0.5952
+    },
+    {
+     "K": 4,
+     "CAP": 0,
+     "SRS": 1,
+     "log_loss": 0.5954
+    },
+    {
+     "K": 14,
+     "CAP": 0,
+     "SRS": 1,
+     "log_loss": 0.5954
+    },
+    {
+     "K": 20,
+     "CAP": 0,
+     "SRS": 1,
+     "log_loss": 0.5955
+    },
+    {
+     "K": 8,
+     "CAP": 0,
+     "SRS": 0,
+     "log_loss": 0.5959
+    },
+    {
+     "K": 10,
+     "CAP": 0,
+     "SRS": 0,
+     "log_loss": 0.5959
+    }
+   ],
+   "test_through": "2026-12-05"
+  },
+  "nhl": {
+   "params": {
+    "K": 4,
+    "W_GOALS": 0.25,
+    "SRS": 1,
+    "HOME": 0.0725,
+    "SLOPE": 0.6911,
+    "B2B": 0.2436
+   },
+   "fit_2025_26": {
+    "games": 1312,
+    "log_loss": 0.6788,
+    "brier": 0.243,
+    "picked_winner": 0.56,
+    "coin_flip_log_loss": 0.6931,
+    "home_rate_log_loss": 0.6922,
+    "home_win_rate": 0.522,
+    "calibration": [
+     {
+      "bin": "20-30%",
+      "n": 5,
+      "pred": 0.281,
+      "actual": 0.2
+     },
+     {
+      "bin": "30-40%",
+      "n": 85,
+      "pred": 0.37,
+      "actual": 0.376
+     },
+     {
+      "bin": "40-50%",
+      "n": 426,
+      "pred": 0.459,
+      "actual": 0.469
+     },
+     {
+      "bin": "50-60%",
+      "n": 588,
+      "pred": 0.548,
+      "actual": 0.529
+     },
+     {
+      "bin": "60-70%",
+      "n": 189,
+      "pred": 0.639,
+      "actual": 0.672
+     },
+     {
+      "bin": "70-80%",
+      "n": 19,
+      "pred": 0.718,
+      "actual": 0.737
+     }
+    ],
+    "record_only_log_loss": 0.6965
+   },
+   "out_of_sample_2026_27": {
+    "games": 475,
+    "log_loss": 0.6608,
+    "brier": 0.2342,
+    "picked_winner": 0.594,
+    "coin_flip_log_loss": 0.6931,
+    "home_rate_log_loss": 0.6926,
+    "home_win_rate": 0.516,
+    "calibration": [
+     {
+      "bin": "20-30%",
+      "n": 7,
+      "pred": 0.275,
+      "actual": 0.429
+     },
+     {
+      "bin": "30-40%",
+      "n": 42,
+      "pred": 0.36,
+      "actual": 0.429
+     },
+     {
+      "bin": "40-50%",
+      "n": 140,
+      "pred": 0.453,
+      "actual": 0.393
+     },
+     {
+      "bin": "50-60%",
+      "n": 186,
+      "pred": 0.545,
+      "actual": 0.5
+     },
+     {
+      "bin": "60-70%",
+      "n": 71,
+      "pred": 0.637,
+      "actual": 0.732
+     },
+     {
+      "bin": "70-80%",
+      "n": 29,
+      "pred": 0.727,
+      "actual": 0.828
+     }
+    ],
+    "record_only_log_loss": 0.6925
+   },
+   "grid": [
+    {
+     "K": 4,
+     "W_GOALS": 0.25,
+     "SRS": 1,
+     "log_loss": 0.6788
+    },
+    {
+     "K": 8,
+     "W_GOALS": 0.25,
+     "SRS": 1,
+     "log_loss": 0.6789
+    },
+    {
+     "K": 12,
+     "W_GOALS": 0.25,
+     "SRS": 1,
+     "log_loss": 0.6789
+    },
+    {
+     "K": 16,
+     "W_GOALS": 0.25,
+     "SRS": 1,
+     "log_loss": 0.6789
+    },
+    {
+     "K": 20,
+     "W_GOALS": 0.25,
+     "SRS": 1,
+     "log_loss": 0.6789
+    },
+    {
+     "K": 30,
+     "W_GOALS": 0.25,
+     "SRS": 1,
+     "log_loss": 0.679
+    },
+    {
+     "K": 4,
+     "W_GOALS": 0,
+     "SRS": 1,
+     "log_loss": 0.6792
+    },
+    {
+     "K": 8,
+     "W_GOALS": 0,
+     "SRS": 1,
+     "log_loss": 0.6793
+    }
+   ],
+   "test_through": "2026-12-05"
+  }
+ }
+}

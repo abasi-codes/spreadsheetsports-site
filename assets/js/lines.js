@@ -22,6 +22,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   // ---------- helpers ----------
   const P = D.players, T = D.teams, G = Object.fromEntries(D.games.map((g) => [g.id, g]));
+  const PV = D.previews || {}, MODEL = D.model || null;     // game previews (newer files only)
   const prices = !!D.prices;           // unused slot, always null: nothing user-visible depends on it
   const pc = (r) => (r[1] ? Math.round((100 * r[0]) / r[1]) : null);
   const cls = (p) => (p == null ? "" : p >= 70 ? "g" : p <= 30 ? "r" : "");
@@ -56,11 +57,118 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (D.slate_date < etDay()) $("#ln-stale").innerHTML = `<div class="ln-stale">These lines are from ${dayName(D.slate_date)} and were last updated ${ago(D.updated)}. The hourly refresh is running late; check back soon.</div>`;
 
   // ---------- slate chips ----------
+  const fav = (g) => { const v = PV[g.id]; if (!v) return ""; const h = v.p >= 0.5; return ` · <span class="fav">${esc(h ? g.home : g.away)} ${Math.round(100 * (h ? v.p : 1 - v.p))}%</span>`; };
   const when = (g) => g.state === "post" ? "Final" : g.state === "in" ? "Live" : new Date(g.start).toLocaleTimeString("en-US", tz);
   const chips = () => `<button class="gchip all ${st.g ? "" : "on"}" data-g="">All games</button>` + D.games.map((g) => `<button class="gchip ${st.g === g.id ? "on" : ""}" data-g="${g.id}">
       <span class="tm">${mini(g.away)}${esc(g.away)}</span><span class="sc">${g.state === "pre" ? "" : g.as}</span>
       <span class="tm">${mini(g.home)}${esc(g.home)}</span><span class="sc">${g.state === "pre" ? "" : g.hs}</span>
-      <span class="when ${g.state === "in" ? "live" : ""}">${when(g)}</span></button>`).join("");
+      <span class="when ${g.state === "in" ? "live" : ""}">${when(g)}${fav(g)}</span></button>`).join("");
+
+  // ---------- game preview (shown above the lines when one game is selected) ----------
+  const ord = (n) => { const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
+  const nick = (t) => (T[t] && T[t].short) || t;
+  const rgb = (h) => { const m = /^#?([0-9a-f]{6})$/i.exec(h || ""); if (!m) return null; const n = parseInt(m[1], 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+  const lum = (c) => (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
+  const mix = (c, k) => c.map((v) => Math.round(v + (255 - v) * k));
+  const css = (c) => `rgb(${c.join(",")})`;
+  // team colours readable on the dark panel; if both teams wear nearly the same colour, the away side goes grey
+  const pair = (a, h) => {
+    const fix = (t) => { let c = rgb(T[t] && T[t].color) || [140, 148, 158]; if (lum(c) < 0.3) c = mix(c, 0.42 - lum(c)); return c; };
+    const ca = fix(a), ch = fix(h);
+    const close = Math.hypot(ca[0] - ch[0], ca[1] - ch[1], ca[2] - ch[2]) < 70;
+    return [css(close ? [141, 148, 158] : ca), css(ch)];
+  };
+  const fmtDate = (d, y) => new Date(d + "T12:00:00").toLocaleDateString("en-US", y ? { month: "short", day: "numeric", year: "numeric" } : { month: "short", day: "numeric" });
+  const STATROW = HOCKEY
+    ? { gd: ["Goal differential", 1, (v) => (v > 0 ? "+" : "") + v], xg: ["Expected goals share (5v5)", 1, (v) => v.toFixed(1) + "%"], gf: ["Goals for / game", 1, (v) => v.toFixed(2)],
+        ga: ["Goals against / game", 0, (v) => v.toFixed(2)], pp: ["Power play", 1, (v) => v.toFixed(1) + "%"], pk: ["Penalty kill", 1, (v) => v.toFixed(1) + "%"] }
+    : { net: ["Net rating", 1, (v) => (v > 0 ? "+" : "") + v.toFixed(1)], ortg: ["Offensive rating", 1, (v) => v.toFixed(1)], drtg: ["Defensive rating", 0, (v) => v.toFixed(1)],
+        pace: ["Pace", 2, (v) => v.toFixed(1)] };
+  const INJ = { "out": ["Out", "o"], "injured reserve": ["IR", "o"], "suspension": ["Suspended", "o"], "doubtful": ["Doubtful", "q"], "questionable": ["Questionable", "q"], "day-to-day": ["Day-to-day", "d"] };
+  const RES = { W: ["W", "w"], L: ["L", "l"], OTL: ["OT", "ot"] };
+
+  const preview = (g) => {
+    const v = PV[g.id]; if (!v) return "";
+    const a = g.away, h = g.home, A = v.teams[a], H = v.teams[h];
+    const [ca, ch] = pair(a, h), ph = Math.round(100 * v.p), pa = 100 - ph;
+    const side = (t, X, c, home) => `<div class="gp-t ${home ? "home" : "away"}"><span class="gp-sw" style="--c:${c}"></span>
+        <div class="gp-nm"><b>${esc(nick(t))}</b><small>${esc(t)} · ${home ? "Home" : "Away"}</small></div><div class="gp-rec">${esc(X.rec)}</div></div>`;
+    let mid;
+    if (g.state === "pre") mid = `<b>${new Date(g.start).toLocaleTimeString("en-US", tz)}</b><small>${dayName(D.slate_date)}</small>`;
+    else mid = `<b class="${g.state === "in" ? "live" : ""}">${g.as}<i>–</i>${g.hs}</b><small>${g.state === "in" ? "Live" : "Final"}</small>`;
+    const favH = v.p >= 0.5, favT = favH ? h : a;
+    let verdict = "";
+    if (g.state === "post" && g.hs !== g.as) {
+      const won = (g.hs > g.as) === favH;
+      verdict = `<p class="gp-verdict ${won ? "ok" : "no"}">${won ? "✓" : "✗"} Our model had the ${esc(nick(favT))} at ${favH ? ph : pa}%. They ${won ? "won" : "lost"}.</p>`;
+    }
+    const how = MODEL ? howNote(v, a, h) : "";
+    const board = `<div class="gp-board" style="--ca:${ca};--ch:${ch}">
+      <div class="gp-teams">${side(a, A, ca, false)}<div class="gp-mid">${mid}</div>${side(h, H, ch, true)}</div>
+      <div class="gp-wp" aria-label="Win probability: ${esc(nick(a))} ${pa}%, ${esc(nick(h))} ${ph}%">
+        <div class="gp-pcts"><b class="${favH ? "" : "fav"}">${pa}<small>%</small></b><span class="gp-lbl">Win probability<em>Our model</em></span><b class="${favH ? "fav" : ""}">${ph}<small>%</small></b></div>
+        <div class="gp-bar"><i style="width:${pa}%"></i><i style="width:${ph}%"></i></div>
+      </div>${verdict}${how}</div>`;
+
+    // form
+    const marks = (X) => X.l10.map(([r, o, home, sc, ot, d]) => `<i class="${RES[r][1]}" title="${esc(`${r === "W" ? "Won" : r === "OTL" ? "Lost in " + (ot || "OT") : "Lost"} ${sc}${ot && r === "W" ? " (" + ot + ")" : ""} ${home ? "vs" : "at"} ${o}, ${fmtDate(d)}`)}">${RES[r][0]}</i>`).join("");
+    const strk = (s) => { if (!s) return ""; const k = s.replace(/\d+/, ""), n = +s.replace(/\D+/, ""); const txt = n === 1 ? (k === "W" ? "Won last game" : k === "OT" ? "Lost last in OT" : "Lost last game") : k === "W" ? `Won ${n} straight` : k === "OT" ? `${n} straight OT losses` : `Lost ${n} straight`; return `<span class="gp-strk ${k === "W" ? "w" : "l"}">${txt}</span>`; };
+    const formRow = (t, X, c) => `<div class="gp-fr"><div class="gp-fh"><span class="gp-sw sm" style="--c:${c}"></span><b>${esc(nick(t))}</b>${strk(X.strk)}</div>
+        <div class="gp-marks" aria-label="Last ${X.l10.length} games, oldest first">${marks(X) || '<span class="gp-none">No games yet</span>'}</div>
+        <div class="gp-splits"><span>Home <b>${esc(X.home)}</b></span><span>Road <b>${esc(X.road)}</b></span><span>Last 10 <b>${esc(l10rec(X))}</b></span></div></div>`;
+    const form = `<div class="gp-card"><h3>Recent form <small>last 10, oldest → latest</small></h3>${formRow(a, A, ca)}${formRow(h, H, ch)}</div>`;
+
+    // key numbers (mirrored: away | stat | home), the better side is brighter
+    const sa = Object.fromEntries((A.stats || []).map((r) => [r[0], r])), sh = Object.fromEntries((H.stats || []).map((r) => [r[0], r]));
+    const n = HOCKEY ? 32 : 30;
+    const rows = Object.keys(STATROW).filter((k) => sa[k] && sh[k]).map((k) => {
+      const [lbl, hi, f] = STATROW[k], x = sa[k], y = sh[k];
+      const better = hi === 2 ? 0 : (hi ? x[1] > y[1] : x[1] < y[1]) ? -1 : x[1] === y[1] ? 0 : 1;
+      const cell = (r, on) => `<span class="${on ? "on" : ""}">${f(r[1])}<small>${ord(r[2])}</small></span>`;
+      return `<div class="gp-kr">${cell(x, better < 0)}<em>${lbl}</em>${cell(y, better > 0)}</div>`;
+    }).join("");
+    const goalies = HOCKEY && (A.goalies || H.goalies) ? `<h4>Goalies this season</h4><div class="gp-gl">${[A, H].map((X) => `<ul>${(X.goalies || []).map((q) => `<li><a href="${esc(q[8])}">${esc(q[0])}</a><span>${q[2]} starts · ${q[6] != null ? q[6].toFixed(3).replace(/^0/, "") : "–"} SV% · ${q[7] != null ? q[7].toFixed(2) : "–"} GAA</span></li>`).join("") || '<li class="gp-none">No data</li>'}</ul>`).join("")}</div>` : "";
+    const nums = rows ? `<div class="gp-card"><h3>Key numbers <small>rank of ${n} · green = better</small></h3><div class="gp-kh"><b>${esc(a)}</b><span></span><b>${esc(h)}</b></div>${rows}${goalies}
+      ${HOCKEY ? "" : '<p class="gp-fn">Points scored and allowed per 100 possessions. Pace: possessions per game.</p>'}</div>` : "";
+
+    // injuries
+    const injList = (t, X) => {
+      const L = X.inj || [];
+      const li = L.map(([nm, s, typ, ret, href]) => { const m = INJ[(s || "").toLowerCase()] || [s, "d"]; return `<li><span class="gp-tag ${m[1]}">${esc(m[0])}</span>${href ? `<a href="${esc(href)}">${esc(nm)}</a>` : `<span>${esc(nm)}</span>`}${typ && typ !== s ? `<small>${esc(typ)}</small>` : ""}</li>`; }).join("");
+      return `<div><h4><span class="gp-sw sm" style="--c:${t === a ? ca : ch}"></span>${esc(nick(t))}</h4><ul>${li || `<li class="gp-none">${v.inj_ok ? "None reported" : "Report not available yet"}</li>`}</ul></div>`;
+    };
+    const inj = `<div class="gp-card"><h3>Injuries</h3><div class="gp-inj">${injList(a, A)}${injList(h, H)}</div></div>`;
+
+    // rest, season series, last meeting
+    const rest = (t, X) => X.rest == null ? "" : X.rest === 0 ? `<li><span class="gp-tag q">Back-to-back</span>The ${esc(nick(t))} played yesterday.</li>` : `<li><span class="gp-tag d">${X.rest} day${X.rest > 1 ? "s" : ""} rest</span>The ${esc(nick(t))} last played ${X.rest === 1 ? "two days ago" : (X.rest + 1) + " days ago"}.</li>`;
+    const s = v.h2h || { w: {}, games: [] };
+    const wa = s.w[a] || 0, wh = s.w[h] || 0;
+    const series = !s.games.length ? "First meeting this season." : wa === wh ? `Season series tied ${wa}-${wh}.` : `The ${esc(nick(wa > wh ? a : h))} lead the season series ${Math.max(wa, wh)}-${Math.min(wa, wh)}.`;
+    const meet = (m, year) => { const hw = m[2] > m[4], w = hw ? [m[1], m[2]] : [m[3], m[4]], l = hw ? [m[3], m[4]] : [m[1], m[2]];
+      return `${fmtDate(m[0], year)}: ${esc(nick(w[0]))} ${w[1]}, ${esc(nick(l[0]))} ${l[1]}${m[5] ? " (" + m[5] + ")" : ""} · at ${esc(m[1])}${m[6] ? " · playoffs" : ""}`; };
+    const games = s.games.length ? `<ul class="gp-meets">${s.games.map((m) => `<li>${meet(m)}</li>`).join("")}</ul>` : "";
+    const last = v.last && !s.games.length ? `<li><span class="gp-tag d">Last meeting</span>${meet(v.last, true)}</li>` : "";
+    const upd = `<div class="gp-card"><h3>Rest and head-to-head</h3><ul class="gp-up">${rest(a, A)}${rest(h, H)}<li><span class="gp-tag d">Season series</span>${series}${games}</li>${last}</ul></div>`;
+
+    return `<section class="gp" aria-label="Game preview">${board}<div class="gp-grid">${form}${nums}${inj}${upd}</div><h2 class="gp-h">Lines for this game</h2></section>`;
+  };
+  const l10rec = (X) => { const r = X.l10.map((x) => x[0]); const w = r.filter((x) => x === "W").length, l = r.filter((x) => x === "L").length, o = r.filter((x) => x === "OTL").length; return HOCKEY ? `${w}-${l}-${o}` : `${w}-${l}`; };
+  const howNote = (v, a, h) => {
+    const m = MODEL, p = m.params, f = m.fit, t = m.test;
+    const pct = (x) => (100 * x).toFixed(1) + "%";
+    const rt = (t) => { const r = v.teams[t].rating; return r && r[1] ? `${esc(nick(t))} ${r[0] > 0 ? "+" : ""}${r[0].toFixed(HOCKEY ? 2 : 1)} (${ord(r[1])})` : ""; };
+    const cal = m.calibration.filter((c) => c[1] >= 30).map((c) => `<li><span>Said ${c[0]}</span><b>won ${Math.round(100 * c[3])}%</b><small>${c[1]} games</small></li>`).join("");
+    const what = HOCKEY
+      ? `each team's margin per game this season: ${Math.round(100 * p.W_GOALS)}% goal differential and ${Math.round(100 * (1 - p.W_GOALS))}% expected-goal differential from our own xG model (shootouts count as ties)`
+      : "each team's point margin per game this season";
+    return `<details class="gp-how"><summary>How it's calculated</summary>
+      <p>Our model starts from ${what}, adjusted for the strength of the opponents and for home ${HOCKEY ? "ice" : "court"}. Early in the season it pulls every team toward average, as if each had also played ${p.K} games at a zero margin. The win probability then adds home ${HOCKEY ? "ice" : "court"} and a penalty for playing on back-to-back nights${HOCKEY ? ", and includes overtime and shootouts" : ""}.</p>
+      <p>Ratings tonight (${HOCKEY ? "goals" : "points"} per game better than an average team): ${rt(a)}, ${rt(h)}.</p>
+      <p><b>Tested on every 2025-26 game</b> (${f.games.toLocaleString()} games), each one predicted only from games played before it: the favourite won ${pct(f.picked_winner)} of the time. Log loss ${f.log_loss.toFixed(3)}, where a coin flip scores ${f.coin_flip_log_loss.toFixed(3)} and lower is better.
+      <b>This season so far</b> (${t.games} games the model was never fitted on): the favourite won ${pct(t.picked_winner)}, log loss ${t.log_loss.toFixed(3)}.</p>
+      <p>Put simply: when it says ${HOCKEY ? "60" : "70"}%, that team should win about ${HOCKEY ? "6" : "7"} times in 10. In 2025-26:</p><ul class="gp-cal">${cal}</ul>
+      <p class="gp-fn">Built from box scores only: it doesn't know about tonight's injuries or lineup news.</p></details>`;
+  };
 
   // ---------- controls ----------
   const sorts = [["score", "Consistency"], ["l10", "Last 10 games"], ["streak", "Longest streak"], ["vs", "vs opponent"], ["ven", "Home / away"], ["szn", "This season"]]
@@ -115,6 +223,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   function draw() {
     $("#ln-slate").innerHTML = D.games.length ? chips() : "";
+    $("#ln-preview").innerHTML = st.g && G[st.g] ? preview(G[st.g]) : "";
     $("#ln-bar").innerHTML = D.games.length ? controls() : "";
     const box = $("#ln-list"), more = $("#ln-more");
     if (!D.games.length) {

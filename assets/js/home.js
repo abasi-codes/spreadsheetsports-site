@@ -3,12 +3,29 @@
   const { data, $, esc, pct, videos, videoCard, reveal, search, track, YT_CHANNEL, HOCKEY } = SS;
   $("#all-yt").href = YT_CHANNEL + "/videos";
 
-  // the main job: find a player or team
-  const list = await data(HOCKEY ? "hockey_search" : "search");
-  search($("#find-home"), list, (n) => { track("search", { search_term: n.name }); location.href = n.href; },
-    HOCKEY ? "Find any player or team…" : "Find any player or team…",
-    { big: true, cycle: HOCKEY ? ["Connor McDavid", "Edmonton Oilers", "Macklin Celebrini", "Toronto Maple Leafs", "Cale Makar"]
-                               : ["Wembanyama", "New York Knicks", "LeBron James", "Toronto Raptors", "Jalen Brunson"] });
+  // the main job: find a player or team. The search also finds the other sport's players and teams (tagged NBA / NHL,
+  // listed after this sport's matches); that index loads on first focus, or when the other-sport strip comes into view.
+  const list = await data(HOCKEY ? "hockey_search" : "search"), OTHER = HOCKEY ? "NBA" : "NHL";
+  const names = [...list];
+  let otherP;
+  const loadOther = () => (otherP ||= data(HOCKEY ? "search" : "hockey_search").then((l) => { names.push(...l.map((n) => ({ ...n, sport: OTHER }))); return l; })
+    .catch(() => { otherP = null; return []; }));
+  search($("#find-home"), names, (n) => { track("search", { search_term: n.name, sport: n.sport || (HOCKEY ? "NHL" : "NBA") }); location.href = n.href; },
+    "Find any player or team…",
+    { big: true, cycle: HOCKEY ? ["Connor McDavid", "Edmonton Oilers", "Macklin Celebrini", "Toronto Maple Leafs", "Cale Makar", "Victor Wembanyama"]
+                               : ["Wembanyama", "New York Knicks", "LeBron James", "Toronto Raptors", "Jalen Brunson", "Connor McDavid"] });
+  const inp = $("#find-home input");
+  inp.addEventListener("focus", () => loadOther().then(() => { if (inp.value && document.activeElement === inp) inp.dispatchEvent(new Event("input")); }), { once: true });
+
+  // the other sport's strip under the hero: its top 3 title / Cup odds (from that sport's search index: teams come first,
+  // sorted by odds, meta "Team · 22.8% Cup"); the links in it are static HTML
+  const xs = $("#xsport-odds");
+  if (xs) new IntersectionObserver((es, io) => { if (!es[0].isIntersecting) return; io.disconnect();
+    loadOther().then((l) => { const top = l.filter((n) => n.meta.startsWith("Team")).slice(0, 3);
+      // wide screens show the nickname ("Hurricanes"), phones the full name (one row each)
+      const nick = (t) => { const w = t.split(" "), two = w.slice(-2).join(" "); return /^(Golden Knights|Maple Leafs|Blue Jackets|Red Wings|Trail Blazers)$/.test(two) ? two : w[w.length - 1]; };
+      if (top.length) xs.innerHTML = top.map((n, i) => `<a href="${n.href}" title="${esc(n.name)}"><i>${i + 1}</i><span><em class="xs-full">${esc(n.name)}</em><em class="xs-nick">${esc(nick(n.name))}</em></span><b>${esc((n.meta.match(/[<\d.]+%/) || [""])[0])}</b></a>`).join(""); });
+  }, { rootMargin: "300px 0px" }).observe(xs);
 
   // prediction headlines (top 3 each)
   const row = (i, name, p, href) => `<a href="${href}"><i>${i}</i><span>${esc(name)}</span><b>${pct(p)}</b></a>`;

@@ -1,0 +1,55 @@
+/* NBA player pages (tools/nba_career.py, Dec 6 2026): "2026-27 so far" card + the collapsible Career card.
+   Loaded after site.css, tables-light.css and career.css (the hockey career look: .car-seg, .car-table rows, .car-r radios)
+   on /players/<slug>/ only. Career views are CSS-only: two radio groups (Regular season | Playoffs) x (Per game | Totals). */
+
+/* ---- career card: <details> so it can be collapsed; open by default (data first) ---- */
+.nc > summary.nc-sum { list-style: none; cursor: pointer; }
+.nc > summary.nc-sum::-webkit-details-marker { display: none; }
+.nc > summary .adv-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: nowrap; gap: 12px; }
+.nc > summary .adv-head > div:first-child { min-width: 0; }
+.nc .nc-tog { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; margin-left: auto; border: 1px solid var(--line-2); border-radius: 9px; color: var(--yellow); font: 600 18px var(--mono); }
+.nc .nc-tog::before { content: "+"; }
+.nc[open] .nc-tog::before { content: "−"; }
+.nc > summary:hover .nc-tog { color: var(--text); }
+.nc > summary:focus-visible { outline: 2px solid var(--yellow); outline-offset: 4px; border-radius: 6px; }
+
+.nc .nc-segs { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 14px; }
+.nc .nc-segs .car-seg { margin-top: 0; }
+#nc-rs:checked ~ .nc-segs label[for="nc-rs"], #nc-po:checked ~ .nc-segs label[for="nc-po"],
+#nc-pg:checked ~ .nc-segs label[for="nc-pg"], #nc-tot:checked ~ .nc-segs label[for="nc-tot"] {
+  background: rgba(255,255,255,.12); color: var(--text); box-shadow: inset 0 -2px 0 var(--red); }
+#nc-rs:focus-visible ~ .nc-segs label[for="nc-rs"], #nc-po:focus-visible ~ .nc-segs label[for="nc-po"],
+#nc-pg:focus-visible ~ .nc-segs label[for="nc-pg"], #nc-tot:focus-visible ~ .nc-segs label[for="nc-tot"] { outline: 2px solid var(--yellow); outline-offset: 1px; }
+.nc .nc-p { display: none; }
+#nc-rs:checked ~ #nc-pg:checked ~ .nc-rs-pg, #nc-rs:checked ~ #nc-tot:checked ~ .nc-rs-tot,
+#nc-po:checked ~ #nc-pg:checked ~ .nc-po-pg, #nc-po:checked ~ #nc-tot:checked ~ .nc-po-tot { display: block; }
+.nc .car-scroll { margin-top: 14px; }
+.car-table td.num { white-space: nowrap; }
+
+/* ---- this season ---- */
+.ts .ts-scroll { margin-top: 14px; }
+.ts-table tbody th { white-space: nowrap; }
+.ts .ts-adv-l { margin-top: 20px; }
+.ts .ts-grid { margin-top: 10px; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.ts .adv-tile { height: auto; min-height: 0; padding: 12px 14px; }
+.ts .adv-tile .k .abbr { white-space: normal; }
+.ts .adv-tile .v { font-size: 32px; }
+.ts .tsh { display: none; }
+@media (max-width: 1100px) { .ts .ts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .ts .ts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .ts .adv-tile { padding: 9px 9px 10px; border-radius: 10px; }
+  .ts .adv-tile .k { font-size: 10px; letter-spacing: .06em; }
+  .ts .adv-tile .v { font-size: 24px; }
+  .ts .adv-tile .p { font-size: 11px; }
+  .ts .tl { display: none; }
+  .ts .tsh { display: inline; }
+  .ts .adv-tile .k { font-size: 11px; }
+  .ts-table th, .ts-table td { padding-left: 6px; padding-right: 6px; font-size: 13px; }
+  .ts-table tr > :first-child { padding-left: 9px; }
+  .nc .nc-segs { flex-direction: column; }
+  .nc .nc-segs .car-seg { display: flex; width: 100%; }
+  .nc .nc-segs { gap: 6px; }
+  .nc .nc-segs .car-seg label { flex: 1 1 0; justify-content: center; min-height: 40px; padding: 0 10px; font-size: 13px; }
+  .nc .nc-tog { width: 30px; height: 30px; }
+}

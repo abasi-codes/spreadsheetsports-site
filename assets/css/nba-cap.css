@@ -1,0 +1,85 @@
+/* NBA Salary Cap (/salary-cap/**) + NBA free agents (/free-agents/). Loaded after site.css + tables-light.css + salary-cap.css +
+   free-agents.css (all shared, unchanged); only NBA-specific pieces live here. No logos or headshots. */
+.nc-h1 { margin: 14px 0 0; font-size: clamp(32px, 5.4vw, 64px); }
+.nc-nw { white-space: nowrap; }
+.nc-kpis { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .nc-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .nc-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .nc-kpis .sc-k { padding: 10px 12px; } .nc-kpis .sc-k b { font-size: 18px; } }
+.sc-k b i { font-style: normal; font-weight: 500; color: var(--dim); font-size: .7em; }
+.nc-answer { margin-top: 18px; font-size: 16px !important; color: var(--muted); }
+.nc-answer b { color: var(--text); }
+
+/* cap / tax / apron strip above the hub table */
+.nc-lines { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 4px 0 2px; }
+.nc-lines > div { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; min-width: 0; }
+.nc-lines span { display: block; font: 600 10.5px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.nc-lines b { display: block; font: 700 17px/1.25 var(--sans); font-variant-numeric: tabular-nums; color: var(--text); margin-top: 4px; white-space: nowrap; }
+@media (max-width: 640px) {
+  .nc-lines { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .nc-lines > div { padding: 7px 9px; border-radius: 8px; }
+  .nc-lines span { font-size: 9.5px; letter-spacing: .04em; }
+  .nc-lines b { font-size: 14px; margin-top: 3px; }
+}
+
+/* tags inside the light sheets */
+.nc-opt { display: inline-block; font: 700 10px/1 "Inter", Arial, sans-serif; letter-spacing: .03em; padding: 3px 5px; border-radius: 4px; margin-left: 4px; vertical-align: 1px; }
+.nc-po { background: #efe3fb; color: #5b2a91; }
+.nc-to { background: #e3f3e6; color: #22662e; }
+.nc-eto { background: #fff0d6; color: #8a5300; }
+.nc-fa { background: #e9e6dc; color: #5b5546; }
+td > .nc-opt:first-child, .sc-legend .nc-opt { margin-left: 0; }
+.sc-legend .nc-po { background: rgba(157,99,224,.25); color: #e2c8ff; }
+.sc-legend .nc-to { background: rgba(60,170,90,.22); color: #b6f0c4; }
+.sc-legend .nc-eto { background: rgba(240,160,40,.22); color: #ffd99a; }
+.sc-legend .nc-fa { background: rgba(255,255,255,.12); color: var(--muted); }
+.sc-table td.nc-nr, .fa-table td.nc-nr { color: #8d8d8d; font: 500 11.5px "Inter", Arial, sans-serif; white-space: nowrap; }
+.sc-legend .nc-nr { color: var(--dim); font-size: 12px; font-style: italic; }
+.sc-table td.nc-src { font: 500 12px "Inter", Arial, sans-serif; white-space: nowrap; }
+.sc-table td.nc-src a { color: #1d4f91; text-decoration: underline; text-decoration-color: #b9c9e0; text-underline-offset: 2px; }
+.sc-table td.nc-src small { display: block; color: #777; font-size: 11px; }
+.sc-table tfoot td.num { white-space: nowrap; }
+
+/* hub */
+.nc-hub .sc-nm { max-width: 220px; }
+.nc-hub tr.nc-pending th, .nc-hub td.nc-wait { color: #8d8d8d; }
+.nc-hub td.nc-wait { font: 500 12px "Inter", Arial, sans-serif; text-align: left; }
+.nc-st { display: inline-block; font: 600 11.5px/1.2 "Inter", Arial, sans-serif; padding: 3px 7px; border-radius: 5px; white-space: nowrap; }
+.nc-under { background: #e3f3e6; color: #22662e; }
+.nc-over { background: #eef1f4; color: #3c4a5a; }
+.nc-tax { background: #fff0d6; color: #8a5300; }
+.nc-ap1 { background: #fde4d8; color: #a33a0c; }
+.nc-ap2 { background: #fbe3e3; color: #a3191f; }
+.nc-unk { background: #f0efea; color: #777; }
+.nc-st.sc-lb { font-weight: 500; }
+
+/* free-agents hub: numeric columns by position (Age 4, Salary 6, Option 7, Impact 8, value 9, YOS last) */
+.nfa-hub td:nth-child(4), .nfa-hub td:nth-child(n+6), .nfa-hub th:nth-child(4), .nfa-hub th:nth-child(n+6),
+.nfa-tm td:nth-child(3), .nfa-tm td:nth-child(n+5), .nfa-tm th:nth-child(3), .nfa-tm th:nth-child(n+5) { text-align: right; }
+.nfa-hub thead th:nth-child(4) .sort, .nfa-hub thead th:nth-child(n+6) .sort, .nfa-tm thead th:nth-child(3) .sort, .nfa-tm thead th:nth-child(n+5) .sort { align-items: flex-end; }
+.nfa-imp { display: inline-block; min-width: 38px; padding: 2px 6px; border-radius: 4px; font-weight: 700; text-align: right;
+  background: linear-gradient(90deg, #cfe6d3 var(--p), transparent var(--p)); }
+.fa-table td .sc-pill + .fa-tag, .fa-table td .nc-opt + .fa-tag { margin-left: 4px; }
+.nfa-teams { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+@media (max-width: 1000px) { .nfa-teams { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .nfa-teams { grid-template-columns: minmax(0, 1fr); } }
+.nfa-tc { display: flex; flex-direction: column; gap: 2px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--muted); min-width: 0; }
+a.nfa-tc:hover { border-color: var(--line-2); color: var(--text); }
+.nfa-tc b { color: var(--text); font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nfa-tc span { font: 500 12px var(--mono); white-space: nowrap; }
+.nfa-tc.off { opacity: .5; }
+.fa-bar select[data-f="type"] { min-width: 0; }
+@media (max-width: 640px) {
+  .nc-hub .sc-nm { max-width: 112px; white-space: normal; line-height: 1.25; }
+  .nfa-teams .nfa-tc { padding: 8px 10px; }
+}
+.nc-hub tbody tr.nc-pending > td.nc-wait, .nc-hub tbody tr.nc-pending > td.nc-wait.on { background: inherit; }
+.nc-hub tbody tr.nc-pending > * { background: #ecebe6; }
+.nc-hub tbody tr.nc-pending:nth-child(even) > * { background: var(--zebra); }
+.nfa-sub { display: none; }
+@media (max-width: 640px) {
+  .nfa-hub th:nth-child(2), .nfa-hub td:nth-child(2), .nfa-hub th:nth-child(3), .nfa-hub td:nth-child(3) { display: none; }
+  .nfa-hub tbody th .nfa-sub { display: block; font: 500 11px "Inter", Arial, sans-serif; color: #666; margin-top: 2px; }
+  .nfa-hub .fa-tag { display: none; }
+  .fa-bar input[type="search"] { flex: 1 1 55%; }
+  .fa-bar label.fa-chk { flex: none; }
+}

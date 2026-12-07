@@ -9,6 +9,32 @@
 - [NHL players and leaders](https://spreadsheetsports.com/hockey/leaders/): search any NHL player, with stats and model scores for every player.
 - [Stanley Cup odds](https://spreadsheetsports.com/hockey/cup.html): 2026-27 odds for all 32 teams from 10,000 simulated seasons.
 
+## NBA salary cap
+
+- [NBA salary cap 2026-27](https://spreadsheetsports.com/salary-cap/): every NBA team's 2026-27 payroll against the salary cap, the luxury tax line and both aprons, with cap space and room under each line, roster count (standard + two-way) and status (under the cap, over the cap, over the tax, above the 1st or 2nd apron) for all 30 teams, plus a plain-English explainer of the cap rules.
+- Team salary sheets, e.g. [Boston Celtics salary cap](https://spreadsheetsports.com/salary-cap/boston-celtics/): one page per team at https://spreadsheetsports.com/salary-cap/<team-slug>/ with every contract from 2026-27 to 2030-31, options, dead money (waived players still being paid), two-way contracts and the team's pending free agents.
+- Quick answers: the 2026-27 NBA salary cap is $164,961,000 ($164.96M); the luxury tax line is $200,428,000 ($200.43M); the first apron is $209,015,000 ($209.01M); the second apron is $221,686,000 ($221.69M); the salary floor (minimum team salary) is $148.47M.
+- Data: 527 contracts compiled by Spreadsheet Sports from NBA.com, team announcements and news reports that state the figure (derived = worked out from a reported total and length under CBA raise rules). Salaries no public report states are never guessed: that team's salary shows as a floor (>=). Not affiliated with the NBA or NBPA.
+
+## NBA free agents
+
+- [NBA free agents 2027](https://spreadsheetsports.com/free-agents/): the 2027 NBA free-agent class (89 UFAs, 25 RFAs and 87 player, team and early-termination options; two-way players optional), filterable by type, position and team, with 2026-27 salary, 2027-28 option salary, years of service, an impact rating and a model-projected value. Each team's salary cap page lists their pending free agents too.
+
+## 2027 NBA Draft rankings
+
+- [2027 NBA Draft rankings: consensus big board](https://spreadsheetsports.com/draft/2027/): 85 prospects for the 2027 NBA Draft ranked by averaging their rank across 11 public lists (5 big boards and 6 mock drafts: Bleacher Report, CBS Sports, ClutchPoints, ESPN, FanSided, Hoops HQ, Last Word On Sports, No Ceilings, On SI, Sports Illustrated, Tankathon). For each player: consensus rank, average rank, best and worst rank, spread (agreement), number of lists, position, class, age, size and this season's stats. Filters by position and league (NCAA or international).
+- Consensus top 10 as of 2026-12-06: 1. Tyran Stokes (Kansas), 2. Caleb Holt (Arizona), 3. Quentin Coleman (Illinois), 4. Bruce Branch III (BYU), 5. Jordan Smith Jr. (Arkansas), 6. Stefan Joksimovic (Baskonia), 7. Motiejus Krivas (Arizona), 8. Ivan Kharchenkov (Arizona), 9. Amari Allen (Alabama), 10. Patrick Ngongba II (Duke).
+- Only Spreadsheet Sports' own composite ranks are published, with links to every source list; no outlet's list is reproduced.
+
+## NBA prospect rankings
+
+- [NBA prospect rankings 2026-27](https://spreadsheetsports.com/prospects/): the best young NBA players who aren't established yet (every player from the 2024, 2025 and 2026 drafts, draft-and-stash players and two-way players aged 23 or under; 198 this update), ranked by blending a consensus of 14 public lists (60%) with the Spreadsheet Sports model (40%). Top 100 table with team, position, age, size, draft slot, status and this season's stats, plus young talent by team for all 30 teams.
+- Top 8 as of 2026-12-07: 1. Cooper Flagg (DAL), 2. Dylan Harper (SAS), 3. Stephon Castle (SAS), 4. Kon Knueppel (CHA), 5. Cameron Boozer (MEM), 6. VJ Edgecombe (PHI), 7. AJ Dybantsa (WAS), 8. Darryn Peterson (UTA). Young talent by team, top 5: 1. San Antonio Spurs, 2. Dallas Mavericks, 3. Charlotte Hornets, 4. Washington Wizards, 5. Memphis Grizzlies.
+
+## NBA analytics explained
+
+- [NBA Analytics Explained: TS%, BPM, RAPM and More](https://spreadsheetsports.com/analytics/): plain-English definitions of 23 NBA advanced stats (per game vs per 100 possessions, pace, eFG%, TS%, shot quality, usage, AST%, rebound %, TOV%, box-score defense, rim protection, opponent FG% as closest defender, on/off, RAPM, BPM and VORP, win shares, PER, EPM/LEBRON/DARKO, the Four Factors, net rating, clutch stats, 3-point luck and opponent 3P%), how well each one repeats from season to season (Spreadsheet Sports' own year-to-year correlations, 2000-01 to 2025-26), common pitfalls, and a top-10 board for each (2026-27 boards re-ranked hourly). How the site's own rim protection model is built is a separate page: [methods](https://spreadsheetsports.com/methods/rim-protection.html).
+
 ## NHL analytics explained
 
 - [NHL Analytics Explained: xG, GSAx, Corsi and More](https://spreadsheetsports.com/hockey/analytics/): plain-English definitions of NHL advanced stats (shots and SH%, Corsi, Fenwick, expected goals, xGF%, goals above expected, high-danger chances, GSAx, save % vs expected, PDO, GF%, relative stats, zone starts, RAPM, WAR/GAR, TOI, points per 60, primary points, plus/minus), what a good number is, common pitfalls, and a top-10 leaderboard for each from Spreadsheet Sports data. How the site's own models are built is a separate page: [methods](https://spreadsheetsports.com/hockey/methods/).
