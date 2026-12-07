@@ -15,8 +15,16 @@
     }, 200);
   };
   show(poster);   // still frame (before playback, or with reduced motion)
+  // Autoplay blocked (iPhone Low Power Mode, data saver): keep the stat cues moving over the poster frame.
+  let still = null;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setTimeout(() => {
+    if (calm || !v.paused) return;
+    let i = poster;
+    still = setInterval(() => { if (!v.paused) { clearInterval(still); still = null; return; } i = (i + 1) % cues.length; show(i); }, 3500);
+  }, 2000);
   const tick = () => {
-    if (!v.paused && v.readyState >= 2) {
+    if (!still && !v.paused && v.readyState >= 2) {
       const t = v.currentTime, i = cues.findIndex((c) => t >= c.t0 && t < c.t1);
       show(i < 0 ? cues.length - 1 : i);
     }
