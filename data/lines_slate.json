@@ -1,6 +1,6 @@
 {
-"updated":"2026-12-07T04:10:52Z",
-"hash":"9649b73fc0fa75d6",
+"updated":"2026-12-07T07:47:59Z",
+"hash":"497cd8f21e23d4da",
 "nhl":{
 "date":"2026-12-06",
 "games":[{"start":"2026-12-06T20:00:00Z","state":"post","home":"PIT","away":"SJS"},{"start":"2026-12-06T22:00:00Z","state":"post","home":"STL","away":"NSH"},{"start":"2026-12-07T00:00:00Z","state":"post","home":"MTL","away":"OTT"},{"start":"2026-12-07T00:00:00Z","state":"post","home":"CHI","away":"EDM"},{"start":"2026-12-07T01:00:00Z","state":"post","home":"ANA","away":"WPG"},{"start":"2026-12-07T01:00:00Z","state":"post","home":"SEA","away":"BUF"}],
@@ -9,7 +9,7 @@
 },
 "nba":{
 "date":"2026-12-06",
-"games":[{"start":"2026-12-06T20:30Z","state":"post","home":"HOU","away":"PHX"},{"start":"2026-12-06T22:00Z","state":"post","home":"UTA","away":"MIL"},{"start":"2026-12-06T23:00Z","state":"post","home":"CLE","away":"ORL"},{"start":"2026-12-06T23:00Z","state":"post","home":"NYK","away":"WAS"},{"start":"2026-12-07T00:00Z","state":"post","home":"MIN","away":"LAC"},{"start":"2026-12-07T00:00Z","state":"post","home":"OKC","away":"LAL"},{"start":"2026-12-07T02:00Z","state":"in","home":"DEN","away":"SAC"}],
+"games":[{"start":"2026-12-06T20:30Z","state":"post","home":"HOU","away":"PHX"},{"start":"2026-12-06T22:00Z","state":"post","home":"UTA","away":"MIL"},{"start":"2026-12-06T23:00Z","state":"post","home":"CLE","away":"ORL"},{"start":"2026-12-06T23:00Z","state":"post","home":"NYK","away":"WAS"},{"start":"2026-12-07T00:00Z","state":"post","home":"MIN","away":"LAC"},{"start":"2026-12-07T00:00Z","state":"post","home":"OKC","away":"LAL"},{"start":"2026-12-07T02:00Z","state":"post","home":"DEN","away":"SAC"}],
 "next":null,
 "cards":866
 }

@@ -1,6 +1,6 @@
 {
-"updated":"2026-12-07T04:10:52Z",
-"hash":"37b756633ea7bd34",
+"updated":"2026-12-07T07:47:59Z",
+"hash":"0bcb9b6b43ff056b",
 "v":1,
 "sport":"nhl",
 "slate_date":"2026-12-06",
@@ -11,7 +11,7 @@
 {"id":"2026020477","start":"2026-12-06T22:00:00Z","state":"post","detail":"OFF","home":"STL","away":"NSH","hs":5,"as":4},
 {"id":"2026020478","start":"2026-12-07T00:00:00Z","state":"post","detail":"OFF","home":"MTL","away":"OTT","hs":1,"as":2},
 {"id":"2026020479","start":"2026-12-07T00:00:00Z","state":"post","detail":"OFF","home":"CHI","away":"EDM","hs":2,"as":4},
-{"id":"2026020480","start":"2026-12-07T01:00:00Z","state":"post","detail":"FINAL","home":"ANA","away":"WPG","hs":4,"as":3},
+{"id":"2026020480","start":"2026-12-07T01:00:00Z","state":"post","detail":"OFF","home":"ANA","away":"WPG","hs":4,"as":3},
 {"id":"2026020481","start":"2026-12-07T01:00:00Z","state":"post","detail":"OFF","home":"SEA","away":"BUF","hs":5,"as":3}
 ],
 "teams":{
