@@ -439,12 +439,17 @@
 /* NBA salaries are 2 digits wider than NHL cap hits: give the salary track a little more room */
 .ts-list-head.v2, .ts-list.v2 .ts-row { grid-template-columns: minmax(0, 1fr) 30px 28px 30px 34px 78px 44px 54px !important; }
 @container (max-width: 560px) {
-  .ts-list-head.v2, .ts-list.v2 .ts-row { grid-template-columns: minmax(0, 1fr) 24px 34px 74px 38px 52px !important; gap: 5px; }
+  /* Value gets 64px: a range like "○ −10…+12" is 63px wide and spilled into Term at 52px (Dec 7); Term needs only 26px */
+  .ts-list-head.v2, .ts-list.v2 .ts-row { grid-template-columns: minmax(0, 1fr) 22px 32px 74px 32px 64px !important; gap: 5px; }
 }
 @container (max-width: 330px) {
-  .ts-list-head.v2, .ts-list.v2 .ts-row { grid-template-columns: minmax(0, 1fr) 24px 70px 34px 48px !important; gap: 4px; }
+  .ts-list-head.v2, .ts-list.v2 .ts-row { grid-template-columns: minmax(0, 1fr) 22px 72px 30px 62px !important; gap: 4px; }
 }
 /* narrow columns: the option tag repeats the Term column, so names get the room */
 @container (max-width: 560px) { .ts-row .ts-c-name .ts-tag:not(.inj) { display: none; } }
 /* 80% value band next to a value chip (the uncertainty, as on the hockey simulator) */
 .ts-band { font: 600 10px/1 var(--mono); color: var(--muted); white-space: nowrap; margin-left: -4px; }
+/* 2- and 3-team desktop columns: the two money stats size to their text ("~ $199.71M" ran into "$9.30M"); the bars take what is left */
+@media (min-width: 701px) {
+  @container (max-width: 560px) { .ts-capbox { grid-template-columns: max-content max-content minmax(0, 1fr) minmax(0, 1fr); gap: 8px 14px; } }
+}
