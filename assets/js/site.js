@@ -79,6 +79,8 @@ const SS = (() => {
                           ["/hockey/prospects/", "2027 Draft Rankings", "Consensus big board from 10 public lists"],
                           ["/hockey/prospects/top-100/", "Prospect Rankings", "Top 100 NHL prospects and all 32 farm systems"],
                           ["/hockey/lines/", "Lines", "Tonight's player lines and how often they've hit"],
+                          ["/hockey/awards/", "Awards", "Every NHL trophy winner by season and Stanley Cup champions since 1893"],
+                          ["/hockey/history/", "Records", "All-time leaders, leaders by season and single-season records"],
                           ["/hockey/analytics/", "Analytics Explained", "xG, GSAx, Corsi and every stat in plain English"]]
                        : [["/salary-cap/", "Salary Cap", "Payroll vs the cap, tax line and both aprons for all 30 teams"],
                           ["/free-agents/", "Free Agents", "The 2027 class: every UFA, RFA and player option"],
