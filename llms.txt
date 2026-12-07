@@ -31,6 +31,11 @@
 - [NBA prospect rankings 2026-27](https://spreadsheetsports.com/prospects/): the best young NBA players who aren't established yet (every player from the 2024, 2025 and 2026 drafts, draft-and-stash players and two-way players aged 23 or under; 198 this update), ranked by blending a consensus of 14 public lists (60%) with the Spreadsheet Sports model (40%). Top 100 table with team, position, age, size, draft slot, status and this season's stats, plus young talent by team for all 30 teams.
 - Top 8 as of 2026-12-07: 1. Cooper Flagg (DAL), 2. Dylan Harper (SAS), 3. Stephon Castle (SAS), 4. Kon Knueppel (CHA), 5. Cameron Boozer (MEM), 6. VJ Edgecombe (PHI), 7. AJ Dybantsa (WAS), 8. Darryn Peterson (UTA). Young talent by team, top 5: 1. San Antonio Spurs, 2. Dallas Mavericks, 3. Charlotte Hornets, 4. Washington Wizards, 5. Memphis Grizzlies.
 
+## NBA Trade Machine
+
+- [NBA Trade Machine](https://spreadsheetsports.com/trade-machine/): build a 2- or 3-team NBA trade with players and draft picks and check it against the 2026-27 salary cap, tax line and both aprons (salary matching, hard caps, roster limits), with each player's trade value from the Spreadsheet Sports value model (value over the rest of his contract, with an 80% range). Values are model estimates.
+- Data: contracts compiled by Spreadsheet Sports from public team, NBA.com and news reports (each salary cites its source); derived and estimated figures are marked.
+
 ## NBA analytics explained
 
 - [NBA Analytics Explained: TS%, BPM, RAPM and More](https://spreadsheetsports.com/analytics/): plain-English definitions of 23 NBA advanced stats (per game vs per 100 possessions, pace, eFG%, TS%, shot quality, usage, AST%, rebound %, TOV%, box-score defense, rim protection, opponent FG% as closest defender, on/off, RAPM, BPM and VORP, win shares, PER, EPM/LEBRON/DARKO, the Four Factors, net rating, clutch stats, 3-point luck and opponent 3P%), how well each one repeats from season to season (Spreadsheet Sports' own year-to-year correlations, 2000-01 to 2025-26), common pitfalls, and a top-10 board for each (2026-27 boards re-ranked hourly). How the site's own rim protection model is built is a separate page: [methods](https://spreadsheetsports.com/methods/rim-protection.html).

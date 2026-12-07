@@ -72,7 +72,6 @@ const SS = (() => {
                ["Standings", HOCKEY ? "/hockey/cup.html" : "/teams/", HOCKEY ? "Standings for all 32 teams and their Cup odds" : "Standings, rosters and title odds for all 30 teams"],
                ["Shop", "https://shop.spreadsheetsports.com/", "Tees, hoodies and hats from the channel"]];
   // "Tools" menu, same shape for both sports: the data tools that aren't predictions (Lines lives here too).
-  // NBA Trade Machine (/trade-machine/) stays out while it's a noindex preview; add it here when it's released.
   const TOOLS = HOCKEY ? [["/hockey/trade-simulator/", "Trade Sim", "Build any NHL trade and check it against the cap"],
                           ["/hockey/salary-cap/", "Salary Cap", "Cap space, cap hits and every contract for all 32 teams"],
                           ["/hockey/free-agents/", "Free Agents", "Pending 2027 UFAs and RFAs with projected contracts"],
@@ -82,7 +81,8 @@ const SS = (() => {
                           ["/hockey/awards/", "Awards", "Every NHL trophy winner by season and Stanley Cup champions since 1893"],
                           ["/hockey/history/", "Records", "All-time leaders, leaders by season and single-season records"],
                           ["/hockey/analytics/", "Analytics Explained", "xG, GSAx, Corsi and every stat in plain English"]]
-                       : [["/salary-cap/", "Salary Cap", "Payroll vs the cap, tax line and both aprons for all 30 teams"],
+                       : [["/trade-machine/", "Trade Machine", "Build any NBA trade and check it against the cap and aprons"],
+                          ["/salary-cap/", "Salary Cap", "Payroll vs the cap, tax line and both aprons for all 30 teams"],
                           ["/free-agents/", "Free Agents", "The 2027 class: every UFA, RFA and player option"],
                           ["/draft/2027/", "2027 Draft Rankings", "Consensus big board from 11 public lists"],
                           ["/prospects/", "Prospect Rankings", "The best young players and every team's young talent"],
