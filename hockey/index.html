@@ -19,7 +19,7 @@
 <link rel="icon" href="/assets/img/logo-hockey.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=43">
+<link rel="stylesheet" href="/assets/css/site.css?v=44">
 <script src="/assets/js/site.js?v=42" defer></script>
 <script src="/assets/js/hero.js?v=28" defer></script>
 <style>
@@ -65,21 +65,33 @@
   </section>
 
   <section class="xsport" aria-label="NBA on Spreadsheet Sports">
-    <div class="wrap"><div class="xs-card">
-      <a class="xs-head" href="/" aria-label="Go to the NBA side: NBA, by the numbers"><span class="xs-badge">NBA</span><span class="xs-t"><small>Also on Spreadsheet Sports</small><b>NBA, by the numbers</b></span><span class="xs-go" aria-hidden="true">→</span></a>
-      <div class="xs-data"><span class="k">2027 NBA title odds</span><div class="xs-odds" id="xsport-odds"></div></div>
-      <nav class="xs-links" aria-label="NBA pages"><a href="/teams/">Standings</a><a href="/leaders/">Players</a><a href="/models/mvp.html">MVP tracker</a><a href="/lines/">Lines</a></nav>
+    <div class="wrap"><div class="xs-bar">
+      <a class="xs-head" href="/"><span class="xs-badge">NBA</span><span class="xs-t">NBA, by the numbers</span><span class="xs-go" aria-hidden="true">→</span></a>
+      <span class="xs-k">Title odds</span><div class="xs-odds" id="xsport-odds"></div>
     </div></div>
   </section>
 
   <section class="home-sec vids-first" id="videos">
     <div class="wrap">
       <div class="section-head">
-        <div><span class="eyebrow">Just watched a video?</span><h2 class="display" style="margin-top:12px">The numbers from every video</h2>
-          <p class="muted" style="margin:10px 0 0;max-width:560px">Each new video has its own page: the full rankings, every player and how the model works.</p></div>
+        <div><span class="eyebrow">New on YouTube</span><h2 class="display" style="margin-top:12px">Latest videos</h2></div>
         <a class="link-arrow" id="all-yt" href="#" target="_blank" rel="noopener">All videos on YouTube</a>
       </div>
       <div class="grid g3" id="latest"></div>
+    </div>
+  </section>
+
+  <section class="home-sec tools-new" id="tools">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">Tools</span><h2 class="display" style="margin-top:12px">Try the new tools</h2></div></div>
+      <div class="tl-grid">
+        <a class="card tl" href="/hockey/trade-simulator/"><b>Trade Simulator <span class="tag red">New</span></b><span>Build any NHL trade and check it against the cap, the contract limit and retained salary.</span><span class="link-arrow">Build a trade</span></a>
+        <a class="card tl" href="/hockey/salary-cap/"><b>Salary Cap <span class="tag red">New</span></b><span>Cap hits, cap space and every contract for all 32 teams.</span><span class="link-arrow">See every cap sheet</span></a>
+        <a class="card tl" href="/hockey/free-agents/"><b>2027 Free Agents <span class="tag red">New</span></b><span>Every pending UFA and RFA with our model's projected next contract.</span><span class="link-arrow">See the class</span></a>
+        <a class="card tl" href="/hockey/prospects/top-100/"><b>Top 100 Prospects <span class="tag red">New</span></b><span>Every prospect NHL teams hold, ranked, plus all 32 farm systems.</span><span class="link-arrow">See the rankings</span></a>
+        <a class="card tl" href="/hockey/awards/"><b>Awards &amp; Records <span class="tag red">New</span></b><span>Every trophy winner and Stanley Cup champion since 1893, plus the all-time leaders.</span><span class="link-arrow">Browse the history</span></a>
+        <a class="card tl" href="/hockey/lines/"><b>Lines</b><span>Tonight's player lines and how often each one has hit, updated hourly.</span><span class="link-arrow">See tonight's lines</span></a>
+      </div>
     </div>
   </section>
 

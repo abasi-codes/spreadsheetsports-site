@@ -1333,43 +1333,45 @@ body[data-adv] .adv-sec, body[data-player] .adv-sec { padding: 10px 0; }
 /* search: other-sport results carry a tag */
 .suggest .sg-sport { margin-left: 8px; padding: 2px 6px; border-radius: 5px; border: 1px solid var(--line-2); font: 700 10px/1.2 var(--mono); font-style: normal; letter-spacing: .1em; color: var(--text); vertical-align: 2px; }
 /* home: the other sport's strip under the hero (data first: its top-3 odds, then four links) */
-.xsport { padding: 28px 0 0; }
-.xs-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px 32px; padding: 16px 20px; border: 1px solid var(--line-2); border-radius: 14px; background: linear-gradient(180deg, var(--panel-2), var(--panel)); }
-.xs-head { grid-row: span 2; display: flex; align-items: center; gap: 14px; padding-right: 32px; border-right: 1px solid var(--line); color: var(--text); }
-.xs-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 64px; height: 44px; padding: 0 12px; border-radius: 10px; background: var(--text); color: #08090b; font: 400 26px/1 var(--display); letter-spacing: .04em; }
-.xs-t { display: flex; flex-direction: column; gap: 3px; }
-.xs-t small { font: 600 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
-.xs-t b { font: 400 22px/1 var(--display); text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; }
-.xs-go { font: 600 20px var(--mono); color: var(--red); transition: transform .15s; }
+/* the other sport: one slim bar under the hero (Dec 7 2026: was a full card with chips; the owner found it too big) */
+.xsport { padding: 16px 0 0; }
+.xs-bar { display: flex; align-items: center; gap: 8px 18px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); font-size: 13px; }
+.xs-head { display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--text); font-weight: 600; white-space: nowrap; }
+.xs-badge { padding: 4px 7px 3px; border-radius: 5px; background: var(--text); color: #08090b; font: 400 13px/1 var(--display); letter-spacing: .06em; }
+.xs-go { font: 600 14px var(--mono); color: var(--red); transition: transform .15s; }
 .xs-head:hover .xs-go { transform: translateX(3px); }
-.xs-head:hover .xs-t b { color: var(--yellow); }
-.xs-data { min-width: 0; }
-.xs-data .k { display: block; font: 600 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-bottom: 6px; }
-.xs-odds { display: grid; grid-template-columns: repeat(3, minmax(0, 180px)); gap: 6px 28px; min-height: 22px; }
-.xs-odds a { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; font-size: 14px; }
-.xs-odds i { font: 600 11px var(--mono); font-style: normal; color: var(--dim); }
-.xs-odds span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
-.xs-odds b { font: 700 14px var(--mono); }
-.xs-odds a:hover span { color: var(--yellow); }
+.xs-head:hover .xs-t { color: var(--yellow); }
+.xs-k { margin-left: auto; font: 600 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); white-space: nowrap; }
+.xs-odds { display: flex; gap: 16px; min-width: 0; min-height: 18px; }
+.xs-odds a { display: flex; gap: 6px; align-items: baseline; white-space: nowrap; color: var(--muted); }
+.xs-odds i { font: 600 10px var(--mono); font-style: normal; color: var(--dim); }
+.xs-odds span { font-weight: 600; }
 .xs-odds em { font-style: normal; }
 .xs-odds .xs-full { display: none; }
-.xs-links { display: flex; flex-wrap: wrap; gap: 6px; }
-.xs-links a { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
-.xs-links a:hover { color: var(--text); border-color: var(--text); }
-@media (max-width: 1023px) {   /* tablets: three full-name rows next to the badge */
-  .xs-odds { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .xs-odds .xs-full { display: inline; } .xs-odds .xs-nick { display: none; }
-}
+.xs-odds b { font: 700 12px var(--mono); color: var(--text); }
+.xs-odds a:hover span { color: var(--yellow); }
 @media (max-width: 760px) {
-  .xsport { padding-top: 20px; }
-  .xs-card { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; gap: 12px; }
-  .xs-head { grid-row: auto; justify-content: space-between; padding-right: 0; border-right: 0; }
-  .xs-t { flex: 1; min-width: 0; }
-  .xs-t b { font-size: 20px; }
-  .xs-badge { min-width: 56px; height: 40px; font-size: 22px; }
-  .xs-odds { grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 99px; }
-  .xs-odds a { padding: 7px 0; border-bottom: 1px solid var(--line); }
-  .xs-odds .xs-full { display: inline; } .xs-odds .xs-nick { display: none; }
-  .xs-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .xs-links a { padding: 10px 12px; text-align: center; }
+  .xsport { padding-top: 12px; }
+  .xs-bar { padding: 8px 12px; gap: 12px; }
+  .xs-k { display: none; }
+  .xs-odds { margin-left: auto; }
+  .xs-odds a:nth-child(n+2) { display: none; }   /* phones: the favourite only */
+}
+@media (max-width: 360px) { .xs-odds { display: none; } }
+
+/* home: the new tools (Trade Machine / Trade Simulator, cap, free agents, draft or prospects, awards, lines) */
+.home-sec.tools-new { padding: 28px 0 8px; }
+.tl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.card.tl { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; color: var(--text); transition: border-color .15s, transform .15s; }
+.card.tl:hover { border-color: var(--text); transform: translateY(-2px); }
+.card.tl b { display: flex; align-items: center; gap: 8px; font: 400 22px/1.05 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.card.tl b .tag { font-size: 9px; padding: 4px 6px; }
+.card.tl > span:not(.link-arrow) { font-size: 14px; line-height: 1.45; color: var(--muted); flex: 1; }
+.card.tl .link-arrow { font-size: 13px; }
+@media (max-width: 1023px) { .tl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .tl-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .card.tl { padding: 14px 16px; gap: 6px; }
+  .card.tl b { font-size: 20px; }
+  .card.tl .link-arrow { display: none; }
 }

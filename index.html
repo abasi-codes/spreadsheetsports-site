@@ -18,7 +18,7 @@
 <link rel="icon" href="/assets/img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=43">
+<link rel="stylesheet" href="/assets/css/site.css?v=44">
 <script src="/assets/js/site.js?v=42" defer></script>
 <script src="/assets/js/hero.js?v=28" defer></script>
 </head>
@@ -48,21 +48,33 @@
   </section>
 
   <section class="xsport" aria-label="NHL on Spreadsheet Sports">
-    <div class="wrap"><div class="xs-card">
-      <a class="xs-head" href="/hockey/" aria-label="Go to the NHL side: hockey, by the numbers"><span class="xs-badge">NHL</span><span class="xs-t"><small>Also on Spreadsheet Sports</small><b>Hockey, by the numbers</b></span><span class="xs-go" aria-hidden="true">→</span></a>
-      <div class="xs-data"><span class="k">2027 Stanley Cup odds</span><div class="xs-odds" id="xsport-odds"></div></div>
-      <nav class="xs-links" aria-label="NHL pages"><a href="/hockey/cup.html">Standings</a><a href="/hockey/leaders/">Players</a><a href="/hockey/mvp.html">MVP odds</a><a href="/hockey/trade-simulator/">Trade Sim</a></nav>
+    <div class="wrap"><div class="xs-bar">
+      <a class="xs-head" href="/hockey/"><span class="xs-badge">NHL</span><span class="xs-t">Hockey, by the numbers</span><span class="xs-go" aria-hidden="true">→</span></a>
+      <span class="xs-k">Cup odds</span><div class="xs-odds" id="xsport-odds"></div>
     </div></div>
   </section>
 
   <section class="home-sec vids-first" id="videos">
     <div class="wrap">
       <div class="section-head">
-        <div><span class="eyebrow">Just watched a video?</span><h2 class="display" style="margin-top:12px">The numbers from every video</h2>
-          <p class="muted" style="margin:10px 0 0;max-width:560px">Each new video has its own page: the full rankings, every player and how the model works.</p></div>
+        <div><span class="eyebrow">New on YouTube</span><h2 class="display" style="margin-top:12px">Latest videos</h2></div>
         <a class="link-arrow" id="all-yt" href="#" target="_blank" rel="noopener">All videos on YouTube</a>
       </div>
       <div class="grid g3" id="latest"></div>
+    </div>
+  </section>
+
+  <section class="home-sec tools-new" id="tools">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">Tools</span><h2 class="display" style="margin-top:12px">Try the new tools</h2></div></div>
+      <div class="tl-grid">
+        <a class="card tl" href="/trade-machine/"><b>Trade Machine <span class="tag red">New</span></b><span>Build any NBA trade and check it against the cap and both aprons, with each player's trade value.</span><span class="link-arrow">Build a trade</span></a>
+        <a class="card tl" href="/salary-cap/"><b>Salary Cap <span class="tag red">New</span></b><span>Payroll, cap space, the tax line and both aprons for all 30 teams, contract by contract.</span><span class="link-arrow">See every payroll</span></a>
+        <a class="card tl" href="/free-agents/"><b>2027 Free Agents <span class="tag red">New</span></b><span>Every pending free agent and player option, with this season's stats.</span><span class="link-arrow">See the class</span></a>
+        <a class="card tl" href="/draft/2027/"><b>2027 Draft Rankings <span class="tag red">New</span></b><span>A consensus big board built from 11 public rankings.</span><span class="link-arrow">See the big board</span></a>
+        <a class="card tl" href="/awards/"><b>Awards &amp; Records <span class="tag red">New</span></b><span>Every NBA award winner and champion since 1947, plus the all-time leaders.</span><span class="link-arrow">Browse the history</span></a>
+        <a class="card tl" href="/lines/"><b>Lines</b><span>Tonight's player lines and how often each one has hit, updated hourly.</span><span class="link-arrow">See tonight's lines</span></a>
+      </div>
     </div>
   </section>
 
