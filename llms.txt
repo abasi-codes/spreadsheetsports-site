@@ -86,3 +86,10 @@
 - One page per trophy at https://spreadsheetsports.com/hockey/awards/<slug>/, e.g. [Hart Trophy winners](https://spreadsheetsports.com/hockey/awards/hart-trophy/): every winner with team and position, counts by player and team.
 - [NHL records & all-time leaders](https://spreadsheetsports.com/hockey/history/): regular-season career leaders (points, goals, assists, games, plus/minus, PIM; goalie wins, shutouts, save %, GAA with a 250-game minimum), league leaders for every season since 1917-18, and top-10 single-season records, from the NHL's public records.
 - Not affiliated with or endorsed by the NHL.
+
+## NBA awards & history
+
+- [NBA awards history](https://spreadsheetsports.com/awards/): every NBA award winner by season since 1946-47 (MVP, Finals MVP, DPOY, ROY, Sixth Man, MIP, Clutch, Coach, Executive, Sportsmanship, Teammate, All-Star MVP, scoring champions, champions), the latest winners and the players with the most awards.
+- One page per award at https://spreadsheetsports.com/awards/<slug>/ (e.g. [NBA MVP winners](https://spreadsheetsports.com/awards/mvp/), [NBA champions by year](https://spreadsheetsports.com/awards/nba-champions/), [All-NBA teams](https://spreadsheetsports.com/awards/all-nba/)): every winner with team, position and stat line, plus counts by player and team.
+- [NBA history & records](https://spreadsheetsports.com/history/): all-time career and per-game leaders, league leaders every season, and every champion with the best and worst records.
+- Not affiliated with or endorsed by the NBA.

@@ -87,6 +87,8 @@ const SS = (() => {
                           ["/draft/2027/", "2027 Draft Rankings", "Consensus big board from 11 public lists"],
                           ["/prospects/", "Prospect Rankings", "The best young players and every team's young talent"],
                           ["/lines/", "Lines", "Tonight's player lines and how often they've hit"],
+                          ["/awards/", "Awards", "Every NBA award winner by season and NBA champions since 1947"],
+                          ["/history/", "Records", "All-time leaders, league leaders by season and champions' records"],
                           ["/analytics/", "Analytics Explained", "TS%, BPM, RAPM and every stat in plain English"]];
   const NL_HREF = HOCKEY ? "/hockey/#newsletter" : "/#newsletter";
   const path = location.pathname;
