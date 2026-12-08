@@ -1,5 +1,24 @@
 [
  {
+  "id": "wHYpUdZ98-w",
+  "title": "I Built a Model to Rank the Rookies in the NHL's Best Class in Years",
+  "kind": "Model",
+  "sport": "hockey",
+  "date": "2026-12-08",
+  "publishAt": "2026-12-08T18:52:13Z",
+  "blurb": "Three NHL rookies were tied for the scoring lead, and that hadn't happened this deep into a season in at least 21 years.",
+  "auto": true
+ },
+ {
+  "id": "ah6aSxjWUjo",
+  "title": "Steph Curry's Return Was Insane. He Makes The Warriors Instant Contenders Instead of Lottery Team.",
+  "kind": "Deep Dive",
+  "date": "2026-12-08",
+  "publishAt": "2026-12-08T14:24:35Z",
+  "blurb": "Without Steph Curry this season, the Warriors played like a lottery team. With him, they played like a contender.",
+  "auto": true
+ },
+ {
   "id": "nzWqNxoi2fA",
   "title": "Luka vs SGA Was Never Close",
   "kind": "Deep Dive",

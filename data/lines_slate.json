@@ -1,6 +1,6 @@
 {
-"updated":"2026-12-08T10:46:21Z",
-"hash":"23609f87479f8d4f",
+"updated":"2026-12-08T22:03:50Z",
+"hash":"67da2afafb0079bc",
 "nhl":{
 "date":"2026-12-08",
 "games":[{"start":"2026-12-09T00:00:00Z","state":"pre","home":"MTL","away":"VGK"},{"start":"2026-12-09T00:00:00Z","state":"pre","home":"OTT","away":"ANA"},{"start":"2026-12-09T00:00:00Z","state":"pre","home":"FLA","away":"BOS"},{"start":"2026-12-09T00:00:00Z","state":"pre","home":"CAR","away":"NYR"},{"start":"2026-12-09T00:00:00Z","state":"pre","home":"WPG","away":"PHI"},{"start":"2026-12-09T00:30:00Z","state":"pre","home":"PIT","away":"CHI"},{"start":"2026-12-09T01:00:00Z","state":"pre","home":"STL","away":"COL"},{"start":"2026-12-09T01:00:00Z","state":"pre","home":"CGY","away":"NSH"},{"start":"2026-12-09T01:00:00Z","state":"pre","home":"MIN","away":"EDM"},{"start":"2026-12-09T03:00:00Z","state":"pre","home":"SJS","away":"SEA"}],
@@ -11,6 +11,6 @@
 "date":"2026-12-08",
 "games":[{"start":"2026-12-09T00:00Z","state":"pre","home":"ATL","away":"BOS"},{"start":"2026-12-09T02:30Z","state":"pre","home":"MEM","away":"SAS"}],
 "next":null,
-"cards":257
+"cards":247
 }
 }
