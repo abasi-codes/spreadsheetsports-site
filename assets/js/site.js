@@ -51,6 +51,7 @@ const SS = (() => {
   const PRED = HOCKEY
     ? [["/hockey/mvp.html", "NHL MVP odds", "2027 Hart odds for every candidate, 10,000 seasons"],
        ["/hockey/cup.html", "Stanley Cup odds", "2027 odds for all 32 teams, 10,000 seasons"],
+       ["/hockey/rookies.html", "Rookie of the Year", "2027 Calder odds for every rookie"],
        ["/hockey/underrated.html", "Most underrated", "Impact vs the experts, every team"],
        ["/hockey/overrated.html", "Most overrated", "The experts vs the data, every team"],
        ["/hockey/unluckiest.html", "Unluckiest player ever", "The careers the bounces went against"],

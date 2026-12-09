@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSBYLFEM9T"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSBYLFEM9T');</script>
+<title>NHL Rookie Rankings 2026-27: Calder Trophy Odds for Every Rookie · Spreadsheet Sports</title>
+<meta name="description" content="Calder Trophy odds, projected points and 5-on-5 offence and defence for all 102 NHL rookies in 2026-27, from my model&#x27;s 10,000 simulated seasons.">
+<link rel="canonical" href="https://spreadsheetsports.com/hockey/rookies.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spreadsheet Sports">
+<meta property="og:title" content="NHL Rookie Rankings 2026-27: Calder Trophy Odds for Every Rookie · Spreadsheet Sports">
+<meta property="og:description" content="Calder Trophy odds, projected points and 5-on-5 offence and defence for all 102 NHL rookies in 2026-27, from my model&#x27;s 10,000 simulated seasons.">
+<meta property="og:url" content="https://spreadsheetsports.com/hockey/rookies.html">
+<meta property="og:image" content="https://spreadsheetsports.com/assets/img/og-hockey.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://spreadsheetsports.com/assets/img/og-hockey.png">
+<meta name="theme-color" content="#08090b">
+<link rel="icon" href="/assets/img/logo-hockey.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=43">
+<script src="/assets/js/site.js?v=42" defer></script>
+<style>
+.rk-bar { display: grid; grid-template-columns: minmax(130px, 190px) minmax(0, 1fr) 62px; gap: 12px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); }
+.rk-bar:first-of-type { border-top: 0; }
+.rk-bn { font-weight: 600; font-size: 14px; } .rk-bn small { display: block; color: var(--dim); font: 500 11px var(--mono); margin-top: 2px; }
+.rk-bt { height: 10px; background: var(--panel-2); border-radius: 6px; overflow: hidden; } .rk-bt i { display: block; height: 100%; background: var(--muted); border-radius: 6px; }
+.rk-bar.lead .rk-bt i { background: var(--red); } .rk-bar b { font: 700 15px var(--mono); text-align: right; } .rk-bar.lead b { color: var(--yellow); }
+.rk-chart-card { padding: 18px; }
+.rk-tools { display: flex; gap: 12px 18px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.rk-tools #cfind { flex: 1 1 220px; max-width: 320px; }
+.rk-tog { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; color: var(--muted); cursor: pointer; }
+.rk-key { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+.rk-key i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; } .rk-key i.d { background: var(--yellow); margin-left: 8px; } .rk-key i.f { background: var(--blue); }
+.rk-chart { position: relative; width: 100%; }
+.rk-chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.rk-chart .ax { stroke: var(--line-2); } .rk-chart .grid { stroke: var(--grid); }
+.rk-chart .zero { stroke: var(--muted); stroke-dasharray: 4 4; opacity: .6; }
+.rk-chart .tick { fill: var(--dim); font: 500 11px var(--mono); }
+.rk-chart .axl { fill: var(--muted); font: 600 12px var(--sans); }
+.rk-chart .ql { fill: var(--dim); font: 700 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+.rk-chart .dot { stroke: var(--bg); stroke-width: 1.5; cursor: pointer; transition: r .15s; }
+.rk-chart .dot.F { fill: var(--blue); } .rk-chart .dot.D { fill: var(--yellow); }
+.rk-chart .dot.on { stroke: var(--red); stroke-width: 3; }
+.rk-chart .lbl { fill: var(--text); font: 600 11px var(--sans); paint-order: stroke; stroke: var(--panel); stroke-width: 3px; pointer-events: none; }
+.rk-chart .lbl.on { fill: var(--yellow); font-size: 13px; }
+.rk-tip { position: absolute; pointer-events: none; background: var(--panel-2); border: 1px solid var(--line-2); border-radius: 10px; padding: 9px 11px; font-size: 13px; min-width: 170px; transform: translate(-50%, calc(-100% - 12px)); z-index: 3; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+.rk-tip b { display: block; font-size: 14px; } .rk-tip span { display: block; color: var(--muted); font: 500 12px var(--mono); margin-top: 3px; }
+.rk-find { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+.rk-find #find { flex: 1 1 260px; max-width: 420px; }
+#find-clear[hidden] { display: none; }
+#rows .rk-meta { white-space: nowrap; }
+@media (max-width: 560px) { #rows .rk-meta { display: block; font-size: 11px; margin-top: 2px; }
+  .rk-bar { grid-template-columns: minmax(0, 1fr) 70px 56px; gap: 8px; } .rk-chart .lbl { font-size: 10px; } .rk-chart-card { padding: 12px; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Rookie model · 2026-27</span>
+      <h1 class="display">NHL rookie rankings:<br><span class="hl">Calder odds</span> for every rookie</h1>
+      <p class="lead">Cole Hutson wins the Calder Trophy in 64.6% of my model's 10,000 simulated seasons. Every rookie below, with his odds, projected points and what he does at both ends of the ice.</p>
+      <div class="meta-row"><span><b>102</b> rookie skaters</span><span><b>10</b> rookie goalies</span><span><b>10,000</b> seasons simulated</span><span>Updated <b>Dec 7, 2026</b></span></div>
+    </div>
+  </section>
+  <section style="padding-top:16px">
+    <div class="wrap grid g2" style="align-items:start">
+      <div class="card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap"><span class="card-label">Calder Trophy odds</span><span class="tag red">10,000 seasons</span></div>
+        <div class="rk-bar lead"><span class="rk-bn">Cole Hutson<small>D · WSH</small></span><span class="rk-bt"><i style="width:100.0%"></i></span><b>64.6%</b></div><div class="rk-bar"><span class="rk-bn">Trevor Connelly<small>LW · VGK</small></span><span class="rk-bt"><i style="width:12.8%"></i></span><b>8.3%</b></div><div class="rk-bar"><span class="rk-bn">Ivar Stenberg<small>LW · SJS</small></span><span class="rk-bt"><i style="width:12.4%"></i></span><b>8.0%</b></div><div class="rk-bar"><span class="rk-bn">T.J. Hughes<small>RW · COL</small></span><span class="rk-bt"><i style="width:9.9%"></i></span><b>6.4%</b></div><div class="rk-bar"><span class="rk-bn">Roman Kantserov<small>RW · CHI</small></span><span class="rk-bt"><i style="width:8.4%"></i></span><b>5.4%</b></div><div class="rk-bar"><span class="rk-bn">Gavin McKenna<small>LW · TOR</small></span><span class="rk-bt"><i style="width:2.3%"></i></span><b>1.5%</b></div><div class="rk-bar"><span class="rk-bn">James Hagens<small>C · BOS</small></span><span class="rk-bt"><i style="width:2.0%"></i></span><b>1.3%</b></div><div class="rk-bar"><span class="rk-bn">Stian Solberg<small>D · ANA</small></span><span class="rk-bt"><i style="width:1.2%"></i></span><b>0.7%</b></div><div class="rk-bar"><span class="rk-bn">Jacob Fowler<small>G · MTL</small></span><span class="rk-bt"><i style="width:1.2%"></i></span><b>0.5%</b></div>
+        <details class="fold-note" style="margin-top:14px"><summary>How to read this</summary><p>How often each rookie wins the Calder when the rest of the season is played out 10,000 times, with hot and cold streaks pulled back toward normal. Without that luck adjustment, Hutson is at 71.2%.</p></details>
+      </div>
+      <div class="reveal"><div id="video"></div>
+        <p class="muted" style="font-size:14px;margin:14px 2px 0">The video: how the model works, and why Hutson is the favourite.</p></div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">Both ends of the ice</span><h2 class="display" style="margin-top:12px">Offence vs defence, every rookie</h2></div>
+        <p class="muted" style="max-width:460px;margin:0">All 39 rookies with 15+ games at 5-on-5. Right = his team creates more chances with him on the ice; up = they allow fewer. Hover or tap any dot to see who it is.</p></div>
+      <div class="card rk-chart-card">
+        <div class="rk-tools"><div id="cfind"></div><label class="rk-tog"><input type="checkbox" id="all-names"> Show every name</label>
+          <span class="rk-key"><i class="f"></i>Forward <i class="d"></i>Defenceman</span></div>
+        <div id="chart" class="rk-chart"></div>
+        <p class="dim" style="font-size:13px;margin:10px 0 0">Expected goals per 60 minutes at 5-on-5, with him on the ice vs off it. Connelly is the only top rookie well above zero at both ends; Hutson drives the most offence in the class by a mile, but is slightly below zero defensively.</p>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">Every rookie</span><h2 class="display" style="margin-top:12px">All 102 rookie skaters</h2></div>
+        <p class="muted" style="max-width:460px;margin:0">Sorted by Calder odds. Search any rookie or tap a column to sort.</p></div>
+      <div class="rk-find"><div id="find"></div><button class="btn sm ghost" id="find-clear" hidden>Show every rookie</button></div>
+      <div id="rows"></div>
+      <details class="fold-note" style="margin-top:14px"><summary>How to read this table</summary><p>Pace = points over 84 games at his current rate (10+ games). 5v5 xG% = his team's share of the expected goals at 5-on-5 with him on the ice. Offence and defence = expected goals per 60 created (+) and prevented (+) compared with his team without him, for the 39 rookies with 15+ games. Deserves = my "deserves it" rank of those 39: production, creation and defence, equal parts. Calder odds and projected points come from 10,000 simulated seasons; rookies outside the top 22 are under 0.1%.</p></details>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">In net</span><h2 class="display" style="margin-top:12px">Rookie goalies</h2></div>
+        <p class="muted" style="max-width:460px;margin:0">Jacob Fowler has the best save percentage of any rookie goalie with 10+ games, but voters haven't picked a goalie since 2008-09.</p></div>
+      <div id="goalies"></div>
+    </div>
+  </section>
+  <section class="fold-sec">
+    <div class="wrap">
+      <div class="fold-head"><span class="eyebrow">How it works</span><h2 class="display">How the model works</h2></div>
+      <div class="fold-list"><details class="fold-i"><summary><span class="fold-l">The voters</span><span class="fold-h">What Calder voters reward</span><span class="fold-g">I fit a model on every Calder vote from 2008-09 to 2025-26 (18 votes)…</span></summary><div class="fold-b"><p>I fit a model on every Calder vote from 2008-09 to 2025-26 (18 votes): each rookie's share of the vote points, from his final stats. Voters mostly reward points, then goals, and they give an extra bump to defencemen who score. Goalies get credit for wins and saves, but no goalie has won since Steve Mason in 2008-09. Leaving each season out in turn, it picks the real winner from final stats in 13 of 18 seasons.</p></div></details><details class="fold-i"><summary><span class="fold-l">Luck</span><span class="fold-h">Hot and cold streaks</span><span class="fold-g">Over 30 games, about 85% of a shooting streak turns out to be noise, so the model keeps about 15% of a hot or cold streak as skill and treats the rest as luck.</span></summary><div class="fold-b"><p>Over 30 games, about 85% of a shooting streak turns out to be noise, so the model keeps about 15% of a hot or cold streak as skill and treats the rest as luck. Rookie goalies' save percentages drift back toward average the same way. The points already banked still count.</p></div></details><details class="fold-i"><summary><span class="fold-l">The simulation</span><span class="fold-h">10,000 seasons to 84 games</span><span class="fold-g">Each rookie&#x27;s scoring rate and games left (injuries and late call-ups included) play out 10,000 times to the end of the 84-game season.</span></summary><div class="fold-b"><p>Each rookie's scoring rate and games left (injuries and late call-ups included) play out 10,000 times to the end of the 84-game season. In every one, the voting model picks a winner. Calder odds = how often each rookie wins. Projected points = the average finish; the range is the 10th to 90th percentile.</p></div></details><details class="fold-i"><summary><span class="fold-l">Offence vs defence</span><span class="fold-h">The 5-on-5 chart</span><span class="fold-g">Offence = how many more expected goals his team creates per 60 minutes at 5-on-5 with him on the ice than without him.</span></summary><div class="fold-b"><p>Offence = how many more expected goals his team creates per 60 minutes at 5-on-5 with him on the ice than without him. Defence = how many fewer they allow (positive is good). Expected goals weigh every shot by how often a shot like it goes in. Rookies with 15+ games (39 of them) are on the chart; under that, the on-ice numbers are too noisy.</p></div></details><details class="fold-i"><summary><span class="fold-l">Deserves it</span><span class="fold-h">My "deserves it" ranking</span><span class="fold-g">A score with 3 equal parts, each compared with the other rookies…</span></summary><div class="fold-b"><p>A score with 3 equal parts, each compared with the other rookies: production (points and goals per 60), creation (the chances he generates himself and with him on the ice) and defence (what his team allows with him on the ice). It ignores what voters like and asks who's actually played best.</p></div></details><details class="fold-i"><summary><span class="fold-l">Caveats</span><span class="fold-h">What it can't see</span><span class="fold-g">Deployment matters: Cole Hutson starts 88% of his non-neutral-zone 5-on-5 shifts in the offensive zone, the most of any NHL defenceman, which makes…</span></summary><div class="fold-b"><p>Deployment matters: Cole Hutson starts 88% of his non-neutral-zone 5-on-5 shifts in the offensive zone, the most of any NHL defenceman, which makes offence easier and the numbers kinder. On-ice numbers also carry linemates. The model doesn't know about future call-ups, trades or injuries. Sources: NHL stats API and MoneyPuck (5-on-5 on-ice expected goals).</p></div></details></div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">More models</span><h2 class="display" style="margin-top:12px">Keep digging</h2></div></div>
+      <div class="grid g3">
+        <a class="card reveal" href="/hockey/mvp.html" style="display:block"><span class="card-label">NHL MVP odds</span><h3 style="margin:10px 0 6px">The 2027 Hart race →</h3><p class="muted" style="margin:0">Odds for every candidate, from 10,000 simulated seasons.</p></a>
+        <a class="card reveal" href="/hockey/prospects/top-100/" style="display:block"><span class="card-label">Prospect rankings</span><h3 style="margin:10px 0 6px">The next rookie class</h3><p class="muted" style="margin:0">The top 100 NHL prospects and all 32 farm systems.</p></a>
+        <a class="card reveal" href="/hockey/awards/calder-trophy/" style="display:block"><span class="card-label">Calder history</span><h3 style="margin:10px 0 6px">Every winner since 1933</h3><p class="muted" style="margin:0">Every Rookie of the Year, runner-up and finalist.</p></a>
+      </div>
+    </div>
+  </section>
+  <section id="newsletter"><div class="wrap"><div class="card news reveal">
+    <div><span class="eyebrow">The newsletter</span><h2 class="display" style="margin:12px 0 10px">The numbers that didn't make the video</h2>
+      <p class="muted" style="margin:0 0 16px">Extra charts, cut segments and tracker updates between videos. Free.</p>
+      <a class="btn red" id="sub-page" href="https://www.youtube.com/@spreadsheetsportshockey?sub_confirmation=1" target="_blank" rel="noopener">▶&nbsp; Subscribe on YouTube</a></div>
+    <div id="nl-page"></div></div></div></section>
+</main>
+<script src="/assets/js/hockey-rookies.js?v=1" defer></script>
+</body>
+</html>
