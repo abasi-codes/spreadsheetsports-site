@@ -1,11 +1,11 @@
 {
-"updated":"2026-12-10T01:05:47Z",
-"hash":"a241a78fbe16f15c",
+"updated":"2026-12-10T05:38:51Z",
+"hash":"1ec8b88f25d0a98e",
 "nhl":{
 "date":"2026-12-09",
-"games":[{"start":"2026-12-10T00:00:00Z","state":"in","home":"NJD","away":"DET"},{"start":"2026-12-10T00:30:00Z","state":"in","home":"DAL","away":"TOR"},{"start":"2026-12-10T02:30:00Z","state":"pre","home":"LAK","away":"SJS"}],
+"games":[{"start":"2026-12-10T00:00:00Z","state":"post","home":"NJD","away":"DET"},{"start":"2026-12-10T00:30:00Z","state":"post","home":"DAL","away":"TOR"},{"start":"2026-12-10T02:30:00Z","state":"post","home":"LAK","away":"SJS"}],
 "next":null,
-"cards":241
+"cards":231
 },
 "nba":{
 "date":"2026-12-09",
