@@ -30,7 +30,7 @@ def blurb_of(desc, title):
     """First real sentence(s) of the description: no links, hashtags, chapters or calls to subscribe."""
     for line in desc.splitlines():
         s = line.strip()
-        if len(s) < 25 or re.search(r"https?://|www\.|#\w|subscribe|newsletter|^\d+:\d+|sponsor|chapters", s, re.I): continue
+        if len(s) < 25 or re.search(r"https?://|www\.|#\w|subscribe|newsletter|^\d+:\d+|sponsor|chapters|18\+|entertainment purposes|app store|promo|would mean the world|^\^", s, re.I): continue
         if len(s) > 170:
             cut = s[:170].rsplit(". ", 1)
             s = cut[0] + "." if len(cut) > 1 else s[:167].rsplit(" ", 1)[0] + "…"

@@ -5,8 +5,10 @@
   "kind": "Model",
   "date": "2026-12-12",
   "publishAt": "2026-12-12T00:49:25Z",
-  "blurb": "PropGPT provides AI-powered sports stats and insights. For entertainment purposes only. 18+.",
-  "auto": true
+  "blurb": "James Harden ran less per minute than anyone in the NBA last season. Then the model started handing out excuses.",
+  "auto": true,
+  "model": "laziest",
+  "page": "/models/laziest.html"
  },
  {
   "id": "vX7VG-fEHeg",
@@ -15,7 +17,7 @@
   "sport": "hockey",
   "date": "2026-12-11",
   "publishAt": "2026-12-11T19:40:43Z",
-  "blurb": "^ Would mean the world as it really helps the channel!!!",
+  "blurb": "William Nylander's scoring has dried up. I used the NHL's skating data to check whether his effort did too.",
   "auto": true
  },
  {

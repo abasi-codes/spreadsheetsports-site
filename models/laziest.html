@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSBYLFEM9T"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSBYLFEM9T');</script>
+<title>Laziest Player in the NBA: Effort Model, All 233 Players · Spreadsheet Sports</title>
+<meta name="description" content="Gary Trent Jr. runs and hustles less than his role asks for more than any NBA player, by NBA.com&#x27;s tracking data. Search all 233 players in my model.">
+<link rel="canonical" href="https://spreadsheetsports.com/models/laziest.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spreadsheet Sports">
+<meta property="og:title" content="Laziest Player in the NBA: Effort Model, All 233 Players · Spreadsheet Sports">
+<meta property="og:description" content="Gary Trent Jr. runs and hustles less than his role asks for more than any NBA player, by NBA.com&#x27;s tracking data. Search all 233 players in my model.">
+<meta property="og:url" content="https://spreadsheetsports.com/models/laziest.html">
+<meta property="og:image" content="https://spreadsheetsports.com/assets/img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://spreadsheetsports.com/assets/img/og.png">
+<meta name="theme-color" content="#08090b">
+<link rel="icon" href="/assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=43">
+<script src="/assets/js/site.js?v=42" defer></script>
+<style>
+.lz-def { max-width: 720px; font-size: 15px; margin: 14px 0 0; }
+.lz-stat .lz-big { font: 400 46px/1 var(--display); color: var(--yellow); margin: 10px 0 8px; }
+.lz-stat p { margin: 0; font-size: 14px; }
+.lz-rank { font: 400 34px/1 var(--display); margin: 8px 0 4px; }
+.lz-more { display: grid; gap: 14px; }
+.lz-find { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+.lz-find #find { flex: 1 1 260px; max-width: 420px; }
+#find-clear[hidden] { display: none; }
+#rows .lz-meta { white-space: nowrap; }
+#rows td.num .dim { font-size: 11px; }
+.lz-heat { display: grid; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+.lz-hrow { display: grid; grid-template-columns: 150px repeat(6, minmax(58px, 1fr)); gap: 6px; align-items: stretch; min-width: 540px; }
+.lz-hname { font-weight: 600; font-size: 14px; align-self: center; }
+.lz-cell { border-radius: 6px; padding: 9px 4px; text-align: center; font: 600 13px var(--mono); border: 1px solid var(--line); color: var(--text); }
+.lz-cell.out { opacity: .55; }
+.lz-cell.no { color: var(--dim); background-image: repeating-linear-gradient(45deg, transparent 0 5px, rgba(255,255,255,.05) 5px 10px); }
+.lz-cell.head { border: 0; padding: 0 4px 2px; color: var(--dim); font-size: 11px; }
+.lz-cell.head small { display: block; font-size: 9px; }
+@media (max-width: 560px) { #rows .lz-meta { display: block; font-size: 11px; margin-top: 2px; }
+  .ub-row { grid-template-columns: 22px minmax(0, 1fr) 64px 60px; gap: 8px; } .ub-row .lz-hide { display: none; } .ub-gap { font-size: 22px; }
+  .lz-hrow { grid-template-columns: 112px repeat(6, minmax(50px, 1fr)); min-width: 440px; } .lz-hname { font-size: 12px; } .lz-cell { font-size: 11px; padding: 8px 2px; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Laziest model · NBA</span>
+      <h1 class="display">Who's the laziest<br><span class="hl">player</span> in the NBA?</h1>
+      <p class="lead">Gary Trent Jr. The NBA tracks every step every player takes, and by that tracking data he runs and hustles less than his role asks for more than any of the 233 players in my model.</p>
+      <p class="muted lz-def">"Lazy" here means running and hustling less than your role asks for, by NBA.com's tracking data. It isn't a claim about anyone's attitude: tracking can't tell "won't" from "can't".</p>
+      <div class="meta-row"><span><b>233</b> players ranked</span><span><b>3</b> seasons weighted</span><span><b>5,969</b> player seasons</span><span>Answer: <b>Gary Trent Jr.</b></span></div>
+    </div>
+  </section>
+  <section style="padding-top:16px">
+    <div class="wrap grid g2" style="align-items:start">
+      <div class="card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap"><span class="card-label">The bottom five</span><span class="tag red">Effort gap · last 3 seasons</span></div>
+        <div class="ub-row"><span class="ub-n">1</span><span class="ub-name"><a href="/players/gary-trent-jr/">Gary Trent Jr.</a><small>Guard · MIL · age 27</small></span><span class="ub-r lz-hide"><b>−3.99</b><small>2025-26</small></span><span class="ub-r"><b>–</b><small>this season</small></span><span class="ub-gap">−3.24</span></div><div class="ub-row"><span class="ub-n">2</span><span class="ub-name"><a href="/players/jayson-tatum/">Jayson Tatum</a><small>Wing · BOS · age 28</small></span><span class="ub-r lz-hide"><b>16 GP</b><small>2025-26</small></span><span class="ub-r"><b>−1.53</b><small>this season</small></span><span class="ub-gap">−2.45</span></div><div class="ub-row"><span class="ub-n">3</span><span class="ub-name"><a href="/players/jaxson-hayes/">Jaxson Hayes</a><small>Big · UTA · age 26</small></span><span class="ub-r lz-hide"><b>−2.46</b><small>2025-26</small></span><span class="ub-r"><b>−2.37</b><small>this season</small></span><span class="ub-gap">−2.24</span></div><div class="ub-row"><span class="ub-n">4</span><span class="ub-name"><a href="/players/james-harden/">James Harden</a><small>Guard · CLE · age 37</small></span><span class="ub-r lz-hide"><b>−2.26</b><small>2025-26</small></span><span class="ub-r"><b>−1.34</b><small>this season</small></span><span class="ub-gap">−2.19</span></div><div class="ub-row"><span class="ub-n">5</span><span class="ub-name"><a href="/players/brandon-ingram/">Brandon Ingram</a><small>Wing · LAC · age 29</small></span><span class="ub-r lz-hide"><b>−1.85</b><small>2025-26</small></span><span class="ub-r"><b>–</b><small>this season</small></span><span class="ub-gap">−1.79</span></div>
+        <details class="fold-note" style="margin-top:16px"><summary>How to read this</summary><p>Big number = his effort gap: how much he runs and hustles compared with what his role predicts, in standard deviations, over the last three seasons. 0 is normal; negative is less.</p></details>
+      </div>
+      <div class="reveal"><div id="video"></div>
+        <p class="muted" style="font-size:14px;margin:14px 2px 0">Watch the model get built, version by version.</p></div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">The answer</span><h2 class="display" style="margin-top:12px">The case for Gary Trent Jr.</h2></div>
+        <p class="muted" style="max-width:440px;margin:0">The model can't find him an excuse. He's 27, he doesn't carry the ball, and he plays normal minutes. In fact his role says he should work harder than average.</p></div>
+      <div class="grid g3"><div class="card reveal lz-stat"><span class="card-label">Effort gap</span><div class="lz-big">−3.24</div><p class="muted">The lowest of all 233 players. A gap of −3.24 means he runs and hustles more than three standard deviations less than a player in his role normally would.</p></div><div class="card reveal lz-stat"><span class="card-label">2025-26 on its own</span><div class="lz-big">−3.99</div><p class="muted">The lowest single season of any player since 2021-22. Second-lowest: his own 2024-25 (−2.87).</p></div><div class="card reveal lz-stat"><span class="card-label">What his role predicts</span><div class="lz-big">+0.67</div><p class="muted">Above average. At 27, playing 21.2 minutes a game in a spot-up role, the model expects him to work harder than a typical player. He was −3.32 instead.</p></div><div class="card reveal lz-stat"><span class="card-label">Contested shots per 36</span><div class="lz-big">Last</div><p class="muted">Fewest of any guard in 2025-26, and his miles on offense were in the bottom 1% of guards.</p></div><div class="card reveal lz-stat"><span class="card-label">Five seasons</span><div class="lz-big">3 straight drops</div><p class="muted">Gap by season since 2021-22: −1.07, −0.98, −2.08, −2.87, −3.99. It has fallen three years in a row, through his move from Toronto to Milwaukee in 2024-25.</p></div><div class="card reveal lz-stat"><span class="card-label">Points per mile</span><div class="lz-big">98th</div><p class="muted">Of 242 players over five seasons. The stars who run the least (Embiid, Luka, Giannis) turn it into points. He doesn't.</p></div></div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">Every player</span><h2 class="display" style="margin-top:12px">All 233 players, ranked</h2></div>
+        <p class="muted" style="max-width:460px;margin:0">The final model (version 5). #1 runs and hustles the least for his role. Search any player or tap a column to sort.</p></div>
+      <div class="lz-find"><div id="find"></div><button class="btn sm ghost" id="find-clear" hidden>Show the full board</button></div>
+      <div id="rows"></div>
+      <details class="fold-note" style="margin-top:14px"><summary>How to read this table</summary><p>Effort gap = how much he runs and hustles compared with what his role predicts, in standard deviations (0 = normal, negative = less). The final number weights 2023-24, 2024-25 and 2025-26 at 20/30/50 by games played. * = injury-shortened season, counted at half weight; "GP" alone = too few minutes to count (under 1,000). This season = 2026-27 so far, players with 200+ minutes, not part of the ranking. Miles, defensive miles, contests and deflections are per 36 minutes, from 2025-26.</p></details>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap lz-more">
+      <details class="card lb-every"><summary>The bottom five, season by season</summary>
+        <p class="muted" style="margin:16px 0 18px">Each player's effort gap in every season since 2021-22. The darker the red, the less he ran and hustled for his role. The model uses 2023-24 to 2025-26 (the bright columns); the older seasons and this season are shown as a check.</p>
+        <div class="lz-heat"><div class="lz-hrow lz-hhead"><span class="lz-hname"></span><span class="lz-cell head out">21-22</span><span class="lz-cell head out">22-23</span><span class="lz-cell head">23-24</span><span class="lz-cell head">24-25</span><span class="lz-cell head">25-26</span><span class="lz-cell head">26-27<small>so far</small></span></div><div class="lz-hrow"><span class="lz-hname">Gary Trent Jr.</span><span class="lz-cell out" style="background:rgba(227,20,30,0.38)" title="2021-22: −1.07 in 70 GP (TOR)">−1.07</span><span class="lz-cell out" style="background:rgba(227,20,30,0.36)" title="2022-23: −0.98 in 66 GP (TOR)">−0.98</span><span class="lz-cell" style="background:rgba(227,20,30,0.63)" title="2023-24: −2.08 in 71 GP (TOR)">−2.08</span><span class="lz-cell" style="background:rgba(227,20,30,0.82)" title="2024-25: −2.87 in 74 GP (MIL)">−2.87</span><span class="lz-cell" style="background:rgba(227,20,30,0.90)" title="2025-26: −3.99 in 65 GP (MIL)">−3.99</span><span class="lz-cell no" style="background:transparent" title="2026-27: −1.95 in 10 GP (MIL), too few minutes to count">10 GP</span></div><div class="lz-hrow"><span class="lz-hname">Jayson Tatum</span><span class="lz-cell out" style="background:rgba(227,20,30,0.41)" title="2021-22: −1.18 in 76 GP (BOS)">−1.18</span><span class="lz-cell out" style="background:rgba(227,20,30,0.33)" title="2022-23: −0.85 in 74 GP (BOS)">−0.85</span><span class="lz-cell" style="background:rgba(227,20,30,0.72)" title="2023-24: −2.47 in 74 GP (BOS)">−2.47</span><span class="lz-cell" style="background:rgba(227,20,30,0.71)" title="2024-25: −2.43 in 72 GP (BOS)">−2.43</span><span class="lz-cell no" style="background:transparent" title="2025-26: −1.69 in 16 GP (BOS), too few minutes to count">16 GP</span><span class="lz-cell" style="background:rgba(227,20,30,0.49)" title="2026-27: −1.53 in 19 GP (BOS)">−1.53</span></div><div class="lz-hrow"><span class="lz-hname">Jaxson Hayes</span><span class="lz-cell out" style="background:rgba(227,20,30,0.48)" title="2021-22: −1.48 in 70 GP (NOP)">−1.48</span><span class="lz-cell out no" style="background:transparent" title="2022-23: −2.17 in 47 GP (NOP), too few minutes to count">47 GP</span><span class="lz-cell no" style="background:transparent" title="2023-24: −0.16 in 70 GP (LAL), too few minutes to count">70 GP</span><span class="lz-cell" style="background:rgba(227,20,30,0.45)" title="2024-25: −1.36 in 56 GP (LAL)">−1.36</span><span class="lz-cell" style="background:rgba(227,20,30,0.72)" title="2025-26: −2.46 in 66 GP (LAL)">−2.46</span><span class="lz-cell" style="background:rgba(227,20,30,0.70)" title="2026-27: −2.37 in 17 GP (UTA)">−2.37</span></div><div class="lz-hrow"><span class="lz-hname">James Harden</span><span class="lz-cell out" style="background:rgba(227,20,30,0.48)" title="2021-22: −1.48 in 65 GP (PHI)">−1.48</span><span class="lz-cell out" style="background:rgba(227,20,30,0.66)" title="2022-23: −2.20 in 58 GP (PHI)">−2.20</span><span class="lz-cell" style="background:rgba(227,20,30,0.51)" title="2023-24: −1.61 in 72 GP (LAC)">−1.61</span><span class="lz-cell" style="background:rgba(227,20,30,0.71)" title="2024-25: −2.42 in 79 GP (LAC)">−2.42</span><span class="lz-cell" style="background:rgba(227,20,30,0.67)" title="2025-26: −2.26 in 70 GP (CLE)">−2.26</span><span class="lz-cell" style="background:rgba(227,20,30,0.45)" title="2026-27: −1.34 in 19 GP (CLE)">−1.34</span></div><div class="lz-hrow"><span class="lz-hname">Brandon Ingram</span><span class="lz-cell out" style="background:rgba(227,20,30,0.41)" title="2021-22: −1.19 in 55 GP (NOP)">−1.19</span><span class="lz-cell out" style="background:rgba(227,20,30,0.51)" title="2022-23: −1.61 in 45 GP (NOP)">−1.61</span><span class="lz-cell" style="background:rgba(227,20,30,0.46)" title="2023-24: −1.38 in 64 GP (NOP)">−1.38</span><span class="lz-cell no" style="background:transparent" title="2024-25: −1.57 in 18 GP (TOR), too few minutes to count">18 GP</span><span class="lz-cell" style="background:rgba(227,20,30,0.57)" title="2025-26: −1.85 in 77 GP (TOR)">−1.85</span><span class="lz-cell no" style="background:transparent" title="2026-27: −1.68 in 4 GP (LAC), too few minutes to count">4 GP</span></div></div>
+        <p class="dim" style="font-size:13px;margin:12px 0 0">Jayson Tatum is ranked on two seasons: his 2025-26 was 16 games after the Achilles tear, too few minutes to count.</p>
+      </details>
+      <details class="card lb-every"><summary>Version by version</summary>
+        <p class="muted" style="margin:16px 0 18px">I built the model one version at a time, each fixing the last one's flaw. Trent's rank at each step. Versions 1 to 4 rank last season's 279 regulars; version 5 ranks the 233 with at least two qualifying seasons.</p>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px"><div class="card" style="padding:14px"><span class="card-label">V1 · Raw running</span><div class="lz-rank">#28</div><div class="dim" style="font-size:13px">Trent's rank of 279 · leader: James Harden</div><p class="muted" style="font-size:13px;margin:10px 0 0">Miles per 36 minutes on the court. The lowest in the league are mostly old stars carrying the ball: Harden, Embiid, LeBron, Durant, Jokić.</p></div><div class="card" style="padding:14px"><span class="card-label">V2 · Within position</span><div class="lz-rank">#13</div><div class="dim" style="font-size:13px">Trent's rank of 279 · leader: James Harden</div><p class="muted" style="font-size:13px;margin:10px 0 0">Guards, wings and bigs run different amounts by design, so each player is compared only with his own position.</p></div><div class="card" style="padding:14px"><span class="card-label">V3 · Plus hustle</span><div class="lz-rank">#3</div><div class="dim" style="font-size:13px">Trent's rank of 279 · leader: James Harden</div><p class="muted" style="font-size:13px;margin:10px 0 0">Running alone misses the effort plays, so this adds deflections, contested shots, loose balls, box-outs, charges and screens.</p></div><div class="card" style="padding:14px"><span class="card-label">V4 · The effort gap</span><div class="lz-rank">#1</div><div class="dim" style="font-size:13px">Trent's rank of 279 · leader: Gary Trent Jr.</div><p class="muted" style="font-size:13px;margin:10px 0 0">A second model predicts how much a player should run and hustle from his role, minutes, age and size. The gap is what he does minus that prediction. The ball only excuses offense.</p></div><div class="card" style="padding:14px"><span class="card-label">V5 · Trait or slump</span><div class="lz-rank">#1</div><div class="dim" style="font-size:13px">Trent's rank of 233 · leader: Gary Trent Jr.</div><p class="muted" style="font-size:13px;margin:10px 0 0">The last three seasons, weighted 20/30/50 by games played, with injury-shortened seasons at half weight, so one bad year can&#x27;t win it.</p></div></div>
+        <p class="dim" style="font-size:13px;margin:14px 0 0">LeBron James was bottom two in the first three versions. Once his age (41) and minutes are counted, he lands at #64 of 233.</p>
+      </details>
+      <details class="card lb-every"><summary>Famous names</summary>
+        <p class="muted" style="margin:16px 0 14px">Where the stars land, out of 233. 1st = runs and hustles the least for his role.</p>
+        <div class="table-wrap"><table><thead><tr><th>Player</th><th class="num">Rank</th><th class="num">Effort gap</th></tr></thead><tbody><tr><td><a href="/players/james-harden/">James Harden</a></td><td class="num"><b>4th</b></td><td class="num">−2.19</td></tr><tr><td><a href="/players/trae-young/">Trae Young</a></td><td class="num"><b>6th</b></td><td class="num">−1.76</td></tr><tr><td><a href="/players/joel-embiid/">Joel Embiid</a></td><td class="num"><b>11th</b></td><td class="num">−1.57</td></tr><tr><td><a href="/players/luka-doncic/">Luka Dončić</a></td><td class="num"><b>18th</b></td><td class="num">−1.27</td></tr><tr><td><a href="/players/nikola-jokic/">Nikola Jokić</a></td><td class="num"><b>26th</b></td><td class="num">−1.12</td></tr><tr><td><a href="/players/shai-gilgeous-alexander/">Shai Gilgeous-Alexander</a></td><td class="num"><b>34th</b></td><td class="num">−1.00</td></tr><tr><td><a href="/players/giannis-antetokounmpo/">Giannis Antetokounmpo</a></td><td class="num"><b>51st</b></td><td class="num">−0.72</td></tr><tr><td><a href="/players/lebron-james/">LeBron James</a></td><td class="num"><b>64th</b></td><td class="num">−0.63</td></tr><tr><td><a href="/players/kevin-durant/">Kevin Durant</a></td><td class="num"><b>82nd</b></td><td class="num">−0.46</td></tr><tr><td><a href="/players/victor-wembanyama/">Victor Wembanyama</a></td><td class="num"><b>100th</b></td><td class="num">−0.24</td></tr><tr><td><a href="/players/jalen-brunson/">Jalen Brunson</a></td><td class="num"><b>167th</b></td><td class="num">+0.36</td></tr><tr><td><a href="/players/stephen-curry/">Stephen Curry</a></td><td class="num"><b>230th</b></td><td class="num">+2.30</td></tr></tbody></table></div>
+      </details>
+      <details class="card lb-every"><summary>Is it a trait? Does it matter?</summary>
+        <div class="grid g2" style="margin-top:22px;align-items:start">
+          <div class="card"><span class="card-label">It repeats</span>
+            <p class="muted" style="margin:10px 0 0">Comparing every player's effort gap from one season to the next (800 pairs), the correlation is 0.76. When I shuffled the seasons between players 10,000 times, the shuffled version never got close. In other words, if you ran less than your job asked last year, you almost certainly will again, even after changing teams (0.71 for players who moved).</p></div>
+          <div class="card"><span class="card-label">The backtest</span>
+            <p class="muted" style="margin:10px 0 12px">A backtest means I went back to past seasons, took the players the model would have called lazy that year, and checked what happened to them the next season, without letting the model see the future.</p>
+            <div class="table-wrap"><table><thead><tr><th>Next season</th><th class="num">Laziest 10%</th><th class="num">Middle</th><th class="num">Top 10%</th></tr></thead><tbody>
+              <tr><td>On a new team by opening night</td><td class="num">36%</td><td class="num">23%</td><td class="num">18%</td></tr>
+              <tr><td>Minutes cut 4+ a game</td><td class="num">29%</td><td class="num">21%</td><td class="num">28%</td></tr>
+              <tr><td>Out of the league</td><td class="num">6%</td><td class="num">6%</td><td class="num">6%</td></tr>
+            </tbody></table></div>
+            <p class="dim" style="font-size:13px;margin:12px 0 0">The laziest 10% were about 1.5 times as likely to be on a new team the next season. Their minutes didn't clearly drop. Top 10% = ran and hustled the most for their role. Seasons 2021-22 to 2024-25, outcomes the season after.</p></div>
+          <div class="card"><span class="card-label">Defense</span>
+            <p class="muted" style="margin:10px 0 0">It shows up on defense. With age, role and minutes accounted for, every step lower on the effort gap costs a team about 0.5 points per 100 possessions on defense with him on the floor. On offense there's no link at all.</p></div>
+          <div class="card"><span class="card-label">Running isn't scoring</span>
+            <p class="muted" style="margin:10px 0 0">The players who run the least often score the most. Over five seasons the most points per mile run: Joel Embiid 14.6, Luka Dončić 13.5, Giannis Antetokounmpo 13.1, Shai Gilgeous-Alexander 12.6, Nikola Jokić 11.8, Jayson Tatum 11.8. Gary Trent Jr. is 98th of 242, which is why he's a fair answer and the stars aren't.</p></div>
+        </div>
+      </details>
+      <details class="card lb-every"><summary>How the model works</summary>
+        <div class="grid g2" style="margin-top:22px;align-items:start">
+          <div><div class="steps">
+            <div class="step"><div><h3>The data</h3><p>NBA.com player tracking: miles run on offense and defense, speed, touches, time of possession, catch-and-shoot and paint touches. Plus hustle stats (deflections, contested shots, loose balls, box-outs, charges, screen assists) and the usual stats (minutes, usage, age, size). 5,969 player seasons since 2016-17.</p></div></div>
+            <div class="step"><div><h3>The effort score</h3><p>Two halves. Offense: miles per 36 on offense plus screen assists. Defense: miles per 36 on defense plus hustle. Each player is compared with his own position (guards, wings, bigs) in the same season.</p></div></div>
+            <div class="step"><div><h3>The effort gap</h3><p>A second model predicts each half from a player's excuses (the table on the right). The gap is what he actually does minus that prediction, in standard deviations. Carrying the ball excuses standing around on offense, but not on defense.</p></div></div>
+            <div class="step"><div><h3>Trait, not slump</h3><p>The final number averages the last three seasons, weighted 20/30/50 and by games played. An injury-shortened season counts half. A player needs two qualifying seasons (1,000+ minutes) and has to be active last season or this one: 233 qualify.</p></div></div>
+          </div></div>
+          <div>
+            <div class="card"><span class="card-label">The excuses</span>
+              <p class="muted" style="margin:10px 0 12px">How much each one lowers the effort a player is expected to give, in standard deviations of each half. Minutes and age are the biggest on defense.</p>
+              <div class="table-wrap"><table><thead><tr><th>Excuse</th><th class="num">Offense</th><th class="num">Defense</th></tr></thead><tbody><tr><td>+5 points of usage</td><td class="num">−0.20</td><td class="num"><span class=dim>not an excuse</span></td></tr><tr><td>+1 second per touch</td><td class="num">−0.95</td><td class="num"><span class=dim>not an excuse</span></td></tr><tr><td>Starter instead of bench</td><td class="num">+0.09</td><td class="num">+0.66</td></tr><tr><td>Age 35 instead of 27</td><td class="num">−0.33</td><td class="num">−0.64</td></tr><tr><td>36 minutes a game instead of 20</td><td class="num">−0.67</td><td class="num">−2.01</td></tr><tr><td>Big instead of guard</td><td class="num">−1.26</td><td class="num">−0.32</td></tr></tbody></table></div></div>
+            <div class="card" style="margin-top:14px"><span class="card-label">14 versions of the rules</span>
+              <p class="muted" style="margin:10px 0 12px">Trent is #1 under 8 of them and never worse than 6th when he qualifies. Jayson Tatum is #1 under 5, mostly the ones that lean on running alone.</p>
+              <div class="table-wrap"><table><thead><tr><th>Rules</th><th class="num">Trent</th><th class="num">Tatum</th></tr></thead><tbody><tr><td>Main rules: 1,000+ minutes, 2 seasons</td><td class="num"><b>#1</b></td><td class="num">#2</td></tr><tr><td>Stricter: 1,500+ minutes</td><td class="num"><b>not eligible</b></td><td class="num">#1</td></tr><tr><td>Looser: 500+ minutes, 1 season is enough</td><td class="num"><b>#1</b></td><td class="num">#3</td></tr><tr><td>Must qualify in all 3 seasons</td><td class="num"><b>#1</b></td><td class="num">#None</td></tr><tr><td>Injury seasons count in full</td><td class="num"><b>#1</b></td><td class="num">#2</td></tr><tr><td>All 3 seasons weighted equally</td><td class="num"><b>#1</b></td><td class="num">#2</td></tr><tr><td>Running only, no hustle stats</td><td class="num"><b>#4</b></td><td class="num">#1</td></tr><tr><td>No charges or screens</td><td class="num"><b>#1</b></td><td class="num">#2</td></tr><tr><td>Defense only</td><td class="num"><b>#6</b></td><td class="num">#4</td></tr><tr><td>Speed on each end, no hustle</td><td class="num"><b>#5</b></td><td class="num">#1</td></tr><tr><td>Extra role excuses (drives, passes, rebounds)</td><td class="num"><b>#2</b></td><td class="num">#1</td></tr><tr><td>No position groups</td><td class="num"><b>#2</b></td><td class="num">#1</td></tr><tr><td>Teammates&#x27; hustle as an excuse</td><td class="num"><b>#1</b></td><td class="num">#2</td></tr><tr><td>Only minutes, age and position as excuses</td><td class="num"><b>#1</b></td><td class="num">#2</td></tr></tbody></table></div></div>
+            <div class="card" style="margin-top:14px"><span class="card-label">Caveats</span>
+              <ul class="muted" style="margin:10px 0 0;padding-left:18px;line-height:1.7">
+                <li>Tracking can't tell "won't" from "can't". A player hiding an injury looks the same as one who isn't trying.</li>
+                <li>Team scheme only enters through how much the whole team runs. A drop coverage big or a zone defense can look lower than it is.</li>
+                <li>Splitting offense and defense is a choice: stars who save their legs on defense because they carry the offense aren't excused for it.</li>
+                <li>Tatum's number rests on two seasons (2023-24 and 2024-25).</li>
+              </ul>
+              <p class="dim" style="font-size:13px;margin:14px 0 0">Source: NBA.com player tracking, hustle and stats dashboards (regular season).</p></div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">More models</span><h2 class="display" style="margin-top:12px">Keep digging</h2></div></div>
+      <div class="grid g3">
+        <a class="card reveal" href="/models/underrated.html" style="display:block"><span class="card-label">Most underrated</span><h3 style="margin:10px 0 6px">Impact vs the experts →</h3><p class="muted" style="margin:0">Which players do far more than the expert rankings give them credit for.</p></a>
+        <a class="card reveal" href="/models/unluckiest.html" style="display:block"><span class="card-label">Most cursed careers</span><h3 style="margin:10px 0 6px">The CURSE model</h3><p class="muted" style="margin:0">Rings, teammates, injuries and timing: the unluckiest careers ever.</p></a>
+        <a class="card reveal" href="/hockey/laziest.html" style="display:block"><span class="card-label">Hockey version</span><h3 style="margin:10px 0 6px">Laziest player in the NHL</h3><p class="muted" style="margin:0">The same idea with the NHL's skating data, all 351 forwards.</p></a>
+      </div>
+    </div>
+  </section>
+  <section id="newsletter"><div class="wrap"><div class="card news reveal">
+    <div><span class="eyebrow">The newsletter</span><h2 class="display" style="margin:12px 0 10px">The numbers that didn't make the video</h2>
+      <p class="muted" style="margin:0 0 16px">Extra charts, cut segments and tracker updates between videos. Free.</p>
+      <a class="btn red" id="sub-page" href="https://www.youtube.com/@spreadsheetsportsanalytics?sub_confirmation=1" target="_blank" rel="noopener">▶&nbsp; Subscribe on YouTube</a></div>
+    <div id="nl-page"></div></div></div></section>
+</main>
+<script src="/assets/js/nba-laziest.js?v=1" defer></script>
+</body>
+</html>

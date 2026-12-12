@@ -66,7 +66,8 @@ const SS = (() => {
        ["/models/underrated.html", "Most underrated", "Impact vs the expert rankings"],
        ["/models/unluckiest.html", "Most cursed careers", "The CURSE model, all-time"],
        ["/models/no3.html", "No 3-point line", "Every playoff game since 1980, re-scored"],
-       ["/models/contract.html", "Contract years", "Do players play better when they're due?"]];
+       ["/models/contract.html", "Contract years", "Do players play better when they're due?"],
+       ["/models/laziest.html", "Laziest player", "Who runs least for his role, all 233 players"]];
   const P = HOCKEY ? "/hockey" : "";
   // "Players" is the leaders page (player search on top); the old /players/ index redirects there, profiles stay at /players/<slug>/
   const NAV = [["Stats", `${P}/leaders/`, HOCKEY ? "Search any NHL player · points, 5v5 defense and goalie leaders" : "Search any player · who's best at scoring, passing, defense"],
