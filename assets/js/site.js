@@ -56,7 +56,8 @@ const SS = (() => {
        ["/hockey/overrated.html", "Most overrated", "The experts vs the data, every team"],
        ["/hockey/unluckiest.html", "Unluckiest player ever", "The careers the bounces went against"],
        ["/hockey/luckiest.html", "Luckiest player ever", "The most Cups a career didn't earn"],
-       ["/hockey/laziest.html", "Laziest player", "Who skates least for his role, all 351 forwards"]]
+       ["/hockey/laziest.html", "Laziest player", "Who skates least for his role, all 351 forwards"],
+       ["/hockey/hardest-working.html", "Hardest-working player", "Who skates most for his role, all 349 forwards"]]
     : [["/models/mvp.html", "MVP tracker", "2027 MVP odds for every projected starter"],
        ["/models/title.html", "Title odds", "All 30 teams, 10,000 simulated seasons"],
        ["/models/roy.html", "Rookie of the Year", "2027 odds for every rookie"],

@@ -1,5 +1,14 @@
 [
  {
+  "id": "cNz_Y6YmTbE",
+  "title": "I Built a Model to Find the Hardest-Working Player in the NHL",
+  "kind": "Model",
+  "sport": "hockey",
+  "date": "2026-12-13",
+  "blurb": "The NHL tracks every stride. The same skating model as the laziest video, ranked from the other end, and the best player in the world is in the race.",
+  "page": "/hockey/hardest-working.html"
+ },
+ {
   "id": "eE_qXVE_qls",
   "title": "I Built a Model to Find the Laziest Player in the NBA",
   "kind": "Model",
