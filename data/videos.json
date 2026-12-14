@@ -1,5 +1,14 @@
 [
  {
+  "id": "VQ9oZfAGOYw",
+  "title": "I Built a Model to See If the Warriors Can Survive When Steph Curry Retires",
+  "kind": "Model",
+  "date": "2026-12-14",
+  "publishAt": "2026-12-14T05:28:29Z",
+  "blurb": "When Steph Curry was a rookie, the Golden State Warriors were only the 18th most valuable team in the NBA.",
+  "auto": true
+ },
+ {
   "id": "cNz_Y6YmTbE",
   "title": "I Built a Model to Find the Hardest-Working Player in the NHL",
   "kind": "Model",
