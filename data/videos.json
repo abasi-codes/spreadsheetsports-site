@@ -1,7 +1,26 @@
 [
  {
+  "id": "4bOC5lWgrK4",
+  "title": "I Built a Model to See If Evan Bouchard Is the Best Defenceman in the NHL",
+  "kind": "Model",
+  "sport": "hockey",
+  "date": "2026-12-15",
+  "publishAt": "2026-12-15T04:33:37Z",
+  "blurb": "Evan Bouchard has 51 points in 35 games and people say he's putting up Bobby Orr numbers.",
+  "auto": true
+ },
+ {
+  "id": "Zfn1qPMEbr4",
+  "title": "MPJ Has the Best Off-Ball Gravity in the NBA. Zion is Thriving Next to it.",
+  "kind": "Deep Dive",
+  "date": "2026-12-14",
+  "publishAt": "2026-12-14T22:56:11Z",
+  "blurb": "Michael Porter Jr. scored 28 points in his first game with the New Orleans Pelicans, the most anyone has ever scored in a first game for New Orleans.",
+  "auto": true
+ },
+ {
   "id": "VQ9oZfAGOYw",
-  "title": "I Built a Model to See If the Warriors Can Survive When Steph Curry Retires",
+  "title": "I Built a Model to See If the Warriors Can Survive Financially When Steph Curry Retires",
   "kind": "Model",
   "date": "2026-12-14",
   "publishAt": "2026-12-14T05:28:29Z",
