@@ -1375,3 +1375,9 @@ body[data-adv] .adv-sec, body[data-player] .adv-sec { padding: 10px 0; }
   .card.tl b { font-size: 20px; }
   .card.tl .link-arrow { display: none; }
 }
+
+/* Real app community card (home pages) */
+.community { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; padding: 40px; background: linear-gradient(180deg, var(--panel-2), var(--panel)); }
+.community .join { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.community .join .note { font-size: 13px; margin: 0; }
+@media (max-width: 760px) { .community { grid-template-columns: 1fr; padding: 28px 20px; } .community .join .btn { width: 100%; justify-content: center; } }

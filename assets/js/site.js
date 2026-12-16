@@ -4,6 +4,8 @@ const SS = (() => {
   // /hockey/* pages get the hockey channel, logo and nav; everything else is the NBA site
   const HOCKEY = location.pathname.startsWith("/hockey");
   const YT_CHANNEL = HOCKEY ? "https://www.youtube.com/@spreadsheetsportshockey" : "https://www.youtube.com/@spreadsheetsportsanalytics";
+  // Real app community groups (user, Dec 16 2026): XWOc… = "Spreadsheet Sports Basketball", Z6Pc… = hockey group
+  const REAL_GROUP = HOCKEY ? "https://www.realapp.com/Z6PcaFvFrVQ" : "https://www.realapp.com/XWOcYFDFG9d";
   const LOGO = HOCKEY ? "/assets/img/logo-hockey.png" : "/assets/img/logo.png", HOME = HOCKEY ? "/hockey/" : "/";
     const SUB = YT_CHANNEL + "?sub_confirmation=1";
   const SOCIAL = [
@@ -139,7 +141,7 @@ const SS = (() => {
       <p style="margin:8px 0 0">All enquiries: <a href="mailto:team@spreadsheetsports.com" style="color:var(--text)">team@spreadsheetsports.com</a></p></div>
       ${col("Explore", [...NAV.map(([t, u]) => [t, u]), ...TOOLS.map(([u, t]) => [t, u]), ["Predictions", HOCKEY ? "/hockey/cup.html" : "/models/"], ["How it works", HOCKEY ? "/hockey/methods/" : "/methods/rim-protection.html"]])}
       <div class="foot-col foot-sport"><b>Sports</b><a href="/"${HOCKEY ? "" : ' class="on" aria-current="true"'}>${ICON.nba}NBA</a><a href="/hockey/"${HOCKEY ? ' class="on" aria-current="true"' : ""}>${ICON.nhl}NHL</a></div>
-      ${col("Follow", [["Newsletter", NL_HREF], ["YouTube", YT_CHANNEL, 1], ["X", "https://x.com/SpreadsheetSprt", 1], ["Instagram", "https://www.instagram.com/spreadsheetsportsanalytics/", 1]])}
+      ${col("Follow", [["Newsletter", NL_HREF], ["YouTube", YT_CHANNEL, 1], ["Real community", REAL_GROUP, 1], ["X", "https://x.com/SpreadsheetSprt", 1], ["Instagram", "https://www.instagram.com/spreadsheetsportsanalytics/", 1]])}
       <div class="socials big">${icons()}</div>
       <div class="fine">© ${new Date().getFullYear()} Spreadsheet Sports. Not affiliated with the ${HOCKEY ? "NHL" : "NBA"} or its teams.</div>
     </div></footer>`));
@@ -301,5 +303,5 @@ const SS = (() => {
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
-  return { HOCKEY, data, $, $$, h, esc, pct, ord, fold, slug, track, shareBar, thumb, bars, videos, videoCard, embed, table, search, reveal, newsletter, fmtDate, YT_CHANNEL, SUB, icons };
+  return { HOCKEY, data, $, $$, h, esc, pct, ord, fold, slug, track, shareBar, thumb, bars, videos, videoCard, embed, table, search, reveal, newsletter, fmtDate, YT_CHANNEL, SUB, REAL_GROUP, icons };
 })();
