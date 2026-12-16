@@ -1,0 +1,34 @@
+/* NBA Best Lineups (/lineups/): only what site.css + tables-light.css don't already give the explorer-style table. */
+.lu-hero { padding-bottom: 0; }
+.lu-hero .lead { margin-bottom: 0; }
+.lu-sec { padding-top: 22px; }
+.lu-controls { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 2fr); }
+.lu-controls .lx-f.wide { grid-column: auto; }
+.lu-size button { padding: 0 14px; white-space: nowrap; }
+/* the lineup column: five names wrap onto two lines, sticky on scroll */
+.lu-table .lu-col { min-width: 240px; max-width: 360px; white-space: normal; text-align: left; }
+.lu-table tbody th.lu-col { font-weight: 600; line-height: 1.35; }
+.lu-table .lu-names a, .lu-table .lu-names span { white-space: nowrap; }
+.lu-table tbody th.lu-col small { display: flex; align-items: center; gap: 6px; margin-top: 3px; font: 600 11px "Inter", Arial, sans-serif; letter-spacing: .02em; }
+.lu-sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }
+.lu-table td.num { white-space: nowrap; }
+.lu-table thead th button.sort small { max-width: 84px; }
+.lu-pos { color: #287a26; }
+.lu-neg { color: #c81a00; }
+.lu-about { max-width: 860px; }
+.lu-about-b { padding: 2px 0 10px 32px; }
+.lu-about-b ul { margin: 0; padding-left: 18px; }
+.lu-about-b li { font-size: 14px; line-height: 1.6; color: var(--muted); margin: 0 0 8px; max-width: 78ch; }
+.lu-about-b b { color: var(--text); }
+@media (max-width: 900px) { .lu-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); } .lu-controls .lx-f.wide { grid-column: 1 / -1; } }
+@media (max-width: 640px) {
+  .lu-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lu-controls .lx-f:first-child { grid-column: 1 / -1; }
+  .lu-size { width: 100%; display: flex; }
+  .lu-size button { flex: 1 1 0; padding: 0 6px; font-size: 13px; }
+  .lu-table .lu-col { min-width: 150px; max-width: 158px; }
+  .lu-table .lu-names { font-size: 12.5px; }
+  .lu-table .lu-names a, .lu-table .lu-names span { white-space: normal; }
+  .lu-about-b { padding-left: 0; }
+}
+.lu-table th, .lu-table td { padding-left: 9px; padding-right: 9px; }
