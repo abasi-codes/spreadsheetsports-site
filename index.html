@@ -18,7 +18,7 @@
 <link rel="icon" href="/assets/img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=45">
+<link rel="stylesheet" href="/assets/css/site.css?v=46">
 <script src="/assets/js/site.js?v=42" defer></script>
 <script src="/assets/js/hero.js?v=28" defer></script>
 </head>
@@ -103,22 +103,26 @@
     </div>
   </section>
 
-  <section class="home-sec" id="community">
-    <div class="wrap">
-      <div class="card community reveal">
-        <div><span class="eyebrow">The community</span><h2 class="display" style="margin:12px 0 10px">Talk ball with me on Real.</h2>
-          <p class="muted" style="margin:0">Join my free group on the Real app to argue about the models, follow game nights together and tell me what I should build next.</p></div>
-        <div class="join"><a class="btn red big" href="https://www.realapp.com/XWOcYFDFG9d" target="_blank" rel="noopener" onclick="SS.track('community_click',{place:'home'})">Join the group &rarr;</a>
-          <p class="note dim">Free. Opens in the Real app.</p></div>
-      </div>
-    </div>
-  </section>
   <section class="home-sec" id="newsletter">
     <div class="wrap">
-      <div class="card news reveal">
-        <div><span class="eyebrow">The newsletter</span><h2 class="display" style="margin:12px 0 10px">The numbers that didn't make the video.</h2>
-          <p class="muted" style="margin:0">Extra charts, cut segments, the ideas that failed and the model updates between videos. Free, and it takes two minutes to read.</p></div>
-        <div data-nl=""></div>
+      <div class="card stay reveal">
+        <div class="stay-head"><span class="eyebrow">Between videos</span><h2 class="display" style="margin:12px 0 10px">The numbers that didn't make the video.</h2>
+          <p class="muted" style="margin:0">Two free ways to keep up with the models until the next upload.</p></div>
+        <div class="stay-grid">
+          <div class="stay-opt">
+            <span class="stay-k"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>Newsletter</span>
+            <h3>In your inbox, once a week</h3>
+            <p class="muted">Extra charts, cut segments, the ideas that failed and the model updates between videos.</p>
+            <div class="stay-act" data-nl=""></div>
+          </div>
+          <div class="stay-opt" id="community">
+            <span class="stay-k"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>Real app group</span>
+            <h3>Talk ball with me on Real</h3>
+            <p class="muted">Argue about the models, follow game nights together and tell me what I should build next.</p>
+            <div class="stay-act"><a class="btn red" href="https://www.realapp.com/XWOcYFDFG9d" target="_blank" rel="noopener" onclick="SS.track('community_click',{place:'home'})">Join the group &rarr;</a>
+              <p class="note dim">Free. Opens in the Real app.</p></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
