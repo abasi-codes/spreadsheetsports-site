@@ -135,14 +135,19 @@ const SS = (() => {
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !nav.hidden) set(false); });
     matchMedia("(min-width: 761px)").addEventListener("change", (e) => e.matches && set(false));
     const col = (title, links) => `<div class="foot-col"><b>${title}</b>${links.map(([t, u, ext]) => `<a href="${u}"${ext ? ' target="_blank" rel="noopener"' : ""}>${t}</a>`).join("")}</div>`;
-    document.body.append(h(`<footer class="site-foot"><div class="wrap">
+    // Footer: short grouped columns (was one 15-link "Explore" list). Tools are sorted into groups by URL, so new pages land in a group automatically.
+    const FT = (re) => TOOLS.filter(([u]) => re.test(u)).map(([u, t]) => [t, u]);
+    const FOOT = [["Data", [...NAV.filter(([t]) => t !== "Shop").map(([t, u]) => [t, u]), ...FT(/lineups|\/lines\/|awards|history/)]],
+                  ["Tools", FT(/trade|salary-cap|free-agents|prospects|draft/)],
+                  ["Predictions", [...PRED.slice(0, 4).map(([u, t]) => [t, u]), ...(HOCKEY ? [] : [["All predictions →", "/models/"]])]],
+                  ["Learn", [...FT(/analytics/), ["How it works", HOCKEY ? "/hockey/methods/" : "/methods/rim-protection.html"], ...NAV.filter(([t]) => t === "Shop").map(([t, u]) => [t, u, 1])]]];
+    document.body.append(h(`<footer class="site-foot"><div class="wrap foot-grid">
       <div class="foot-brand"><a class="brand" href="${HOME}"><img src="${LOGO}" alt="" width="28" height="28">Spreadsheet <b>Sports</b></a>
-      <p style="margin:10px 0 0;max-width:340px">${HOCKEY ? "Hockey" : "NBA"}, by the numbers. Models, simulations and ${HOCKEY ? "backtests" : "film breakdowns"}.</p>
-      <p style="margin:8px 0 0">All enquiries: <a href="mailto:team@spreadsheetsports.com" style="color:var(--text)">team@spreadsheetsports.com</a></p></div>
-      ${col("Explore", [...NAV.map(([t, u]) => [t, u]), ...TOOLS.map(([u, t]) => [t, u]), ["Predictions", HOCKEY ? "/hockey/cup.html" : "/models/"], ["How it works", HOCKEY ? "/hockey/methods/" : "/methods/rim-protection.html"]])}
-      <div class="foot-col foot-sport"><b>Sports</b><a href="/"${HOCKEY ? "" : ' class="on" aria-current="true"'}>${ICON.nba}NBA</a><a href="/hockey/"${HOCKEY ? ' class="on" aria-current="true"' : ""}>${ICON.nhl}NHL</a></div>
-      ${col("Follow", [["Newsletter", NL_HREF], ["YouTube", YT_CHANNEL, 1], ["Real community", REAL_GROUP, 1], ["X", "https://x.com/SpreadsheetSprt", 1], ["Instagram", "https://www.instagram.com/spreadsheetsportsanalytics/", 1]])}
-      <div class="socials big">${icons()}</div>
+      <p style="margin:10px 0 0;max-width:320px">${HOCKEY ? "Hockey" : "NBA"}, by the numbers. Models, simulations and ${HOCKEY ? "backtests" : "film breakdowns"}.</p>
+      <p style="margin:8px 0 0">All enquiries: <a href="mailto:team@spreadsheetsports.com" style="color:var(--text)">team@spreadsheetsports.com</a></p>
+      <div class="foot-sports" role="navigation" aria-label="Sport"><a href="/"${HOCKEY ? "" : ' class="on" aria-current="true"'}>${ICON.nba}NBA</a><a href="/hockey/"${HOCKEY ? ' class="on" aria-current="true"' : ""}>${ICON.nhl}NHL</a></div></div>
+      ${FOOT.map(([t, l]) => col(t, l)).join("")}
+      <div class="foot-col"><b>Follow</b><a href="${NL_HREF}">Newsletter</a><a href="${REAL_GROUP}" target="_blank" rel="noopener">Real community</a><div class="socials big">${icons()}</div></div>
       <div class="fine">© ${new Date().getFullYear()} Spreadsheet Sports. Not affiliated with the ${HOCKEY ? "NHL" : "NBA"} or its teams.</div>
     </div></footer>`));
   }
