@@ -1,5 +1,14 @@
 [
  {
+  "id": "zxbOtWEu53E",
+  "title": "I Built a Model to Rank All 32 NHL Teams",
+  "kind": "Model",
+  "sport": "hockey",
+  "date": "2026-12-15",
+  "blurb": "Five versions, each one fixing what the last got wrong, tested on 16 seasons. It mostly agrees with the standings, except about one of the top 2 teams.",
+  "page": "/hockey/power-rankings.html"
+ },
+ {
   "id": "4bOC5lWgrK4",
   "title": "I Built a Model to See If Evan Bouchard Is the Best Defenceman in the NHL",
   "kind": "Model",

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSBYLFEM9T"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSBYLFEM9T');</script>
+<title>NHL Power Rankings 2026-27: A Model Ranks All 32 Teams · Spreadsheet Sports</title>
+<meta name="description" content="NHL power rankings from a model backtested on 16 seasons: all 32 teams ranked on how good they are right now, vs the standings, with playoff odds.">
+<link rel="canonical" href="https://spreadsheetsports.com/hockey/power-rankings.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spreadsheet Sports">
+<meta property="og:title" content="NHL Power Rankings 2026-27: A Model Ranks All 32 Teams · Spreadsheet Sports">
+<meta property="og:description" content="NHL power rankings from a model backtested on 16 seasons: all 32 teams ranked on how good they are right now, vs the standings, with playoff odds.">
+<meta property="og:url" content="https://spreadsheetsports.com/hockey/power-rankings.html">
+<meta property="og:image" content="https://spreadsheetsports.com/assets/img/og-hockey.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://spreadsheetsports.com/assets/img/og-hockey.png">
+<meta name="theme-color" content="#08090b">
+<link rel="icon" href="/assets/img/logo-hockey.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=43">
+<script src="/assets/js/site.js?v=42" defer></script>
+<style>
+.pr-hero .lead { max-width: 760px; }
+.pr-asof { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+.pr-asof b { color: var(--yellow); font-weight: 600; }
+.pr-stat .pr-big { font: 400 46px/1 var(--display); color: var(--yellow); margin: 10px 0 8px; }
+.pr-stat p { margin: 0; font-size: 14px; }
+.pr-more { display: grid; gap: 14px; }
+.pr-list, .pr-why { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pr-list li { display: grid; grid-template-columns: 210px 52px minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.pr-list .pr-sc { font: 600 14px var(--mono); color: var(--yellow); text-align: right; }
+.pr-tested { margin: 0; padding-left: 18px; line-height: 1.7; font-size: 14px; }
+.pr-why { margin-top: 16px; font-size: 14px; }
+.pr-why li { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.pr-tm { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; vertical-align: middle; }
+.pr-ab { display: none; font: 600 13px var(--mono); }
+.pr-tm img { width: 30px; height: 20px; object-fit: contain; flex: none; }
+.pr-mv { font: 600 13px var(--mono); white-space: nowrap; }
+.pr-mv.up { color: var(--green); } .pr-mv.down { color: #ff5a60; } .pr-mv.eq { color: var(--dim); }
+.pr-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+.pr-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.pr-legend .btn { margin-left: auto; }
+.pr-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
+.pr-dot.std { border: 2px solid var(--muted); background: var(--panel); }
+.pr-dot.up { background: var(--green); } .pr-dot.down { background: #ff5a60; } .pr-dot.eq { background: var(--text); }
+.pr-chart { display: grid; gap: 2px; }
+.pr-row { display: grid; grid-template-columns: 210px minmax(0, 1fr) 110px; gap: 12px; align-items: center; min-height: 30px; border-radius: 6px; }
+.pr-row:hover { background: rgba(255,255,255,.04); }
+.pr-row .pr-tm { font-size: 14px; overflow: hidden; }
+.pr-track { position: relative; height: 30px; margin: 0 9px; }
+.pr-track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--line); }
+.pr-seg { position: absolute; top: 50%; height: 2px; transform: translateY(-50%); opacity: .55; }
+.pr-seg.up { background: var(--green); } .pr-seg.down { background: #ff5a60; }
+.pr-track .pr-dot { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 14px; height: 14px; box-shadow: 0 0 0 2px var(--panel); }
+.pr-lab { text-align: right; font: 600 13px var(--mono); white-space: nowrap; }
+.pr-lab small { display: block; font: 400 11px var(--sans); color: var(--dim); }
+.pr-axis { display: grid; grid-template-columns: 210px minmax(0, 1fr) 110px; gap: 12px; margin-top: 6px; font-size: 11px; color: var(--dim); }
+.pr-axis .pr-ticks { position: relative; height: 30px; margin: 0 9px; border-top: 1px solid var(--line-2); }
+.pr-axis .pr-ticks span { position: absolute; top: 4px; transform: translateX(-50%); white-space: nowrap; }
+.pr-axis .pr-ticks span.first { transform: none; } .pr-axis .pr-ticks span.last { transform: translateX(-100%); }
+.pr-axis .pr-ticks em { position: absolute; top: 18px; font-style: normal; } .pr-axis .pr-ticks em.r { right: 0; }
+@media (max-width: 1100px) { .g4.pr-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .g4.pr-sum { grid-template-columns: minmax(0, 1fr); }
+  .pr-list li { grid-template-columns: minmax(0, 1fr) 48px; } .pr-list li .muted { grid-column: 1 / -1; }
+  .pr-row, .pr-axis { grid-template-columns: 62px minmax(0, 1fr) 74px; gap: 6px; }
+  .pr-tm .pr-nm { display: none; } .pr-ab { display: inline; } .pr-row .pr-tm img { width: 24px; height: 16px; }
+  .pr-axis .pr-ticks span.mid { display: none; } .pr-lab { font-size: 12px; } .pr-lab small { font-size: 10px; }
+  .pr-legend .btn { margin-left: 0; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="page-hero pr-hero">
+    <div class="wrap">
+      <span class="eyebrow">Power rankings model · all 32 NHL teams</span>
+      <h1 class="display">NHL power rankings<br><span class="hl">2026-27</span></h1>
+      <p class="lead">I built a model to rank every team on how good they are right now, not on how many points they've banked. It mostly agrees with the standings at the top and the bottom, but 16 of 32 teams move 4 or more spots.</p>
+      <p class="pr-asof"><b>Numbers through games of Monday, December 14, 2026</b> · injury report of December 15</p>
+    </div>
+  </section>
+  <section style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">The rankings</span><h2 class="display" style="margin-top:12px">All 32 teams</h2></div>
+        <p class="muted" style="max-width:460px;margin:0">My model's rank next to the NHL standings. Tap a column to sort.</p></div>
+      <div id="rows"></div>
+      <details class="fold-note" style="margin-top:14px"><summary>How to read this table</summary><p># = my model's rank. Standings = where they sit in the NHL standings by points. Move = how many spots my model moves them (▲ higher than the standings, ▼ lower). Projected points and playoff odds come from playing every game left on the schedule 10,000 times; hover a projection for the middle 80% range.</p></details>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">Model vs standings</span><h2 class="display" style="margin-top:12px">Who moved the most</h2></div>
+        <p class="muted" style="max-width:460px;margin:0">The 16 teams my model moves 4+ spots, biggest jump first. Worse is left, better is right.</p></div>
+      <div class="card pr-chart-card">
+        <div class="pr-legend"><span><i class="pr-dot std"></i>Standings</span><span><i class="pr-dot up"></i>My model, higher</span><span><i class="pr-dot down"></i>My model, lower</span>
+          <button class="btn sm ghost" id="chart-all" type="button">Show all 32</button></div>
+        <div id="chart"></div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">The short version</span><h2 class="display" style="margin-top:12px">What the model found</h2></div></div>
+      <div class="grid g4 pr-sum"><div class="card reveal pr-stat"><span class="card-label">Edmonton Oilers</span><div class="pr-big">10th</div><p class="muted">2nd in the standings, 10th in my model. They've scored about half a goal a game more than their chances say they should, against the 4th-easiest schedule. Still 99% to make the playoffs.</p></div><div class="card reveal pr-stat"><span class="card-label">Washington Capitals</span><div class="pr-big">+13</div><p class="muted">The biggest jump: 22nd in the standings, 9th in my model. They've played the fewest games, have no overtime losses, and they're 3rd at 5-on-5.</p></div><div class="card reveal pr-stat"><span class="card-label">Carolina Hurricanes</span><div class="pr-big">73%</div><p class="muted">1st in the standings and 1st in my model, by a mile. They win the Presidents' Trophy in 73% of my 10,000 simulated seasons.</p></div><div class="card reveal pr-stat"><span class="card-label">The backtest</span><div class="pr-big">0.60</div><p class="muted">Tested on 16 seasons: the model scored 0.60, the standings 0.50. When the two disagreed by 8+ spots, the model was closer 61 times out of 100, the standings 37.</p></div></div>
+      <div class="grid g2" style="align-items:center;margin-top:26px">
+        <div class="reveal"><div id="video"></div></div>
+        <div class="reveal"><h3 style="margin:0 0 8px">Watch the model get built</h3>
+          <p class="muted" style="margin:0 0 16px">Five versions, each one fixing what the last got wrong, then the full countdown from 32 to 1.</p>
+          <a class="btn red" id="sub-top" href="https://www.youtube.com/@spreadsheetsportshockey?sub_confirmation=1" target="_blank" rel="noopener">▶&nbsp; Subscribe on YouTube</a></div>
+      </div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap pr-more">
+      <details class="card lb-every"><summary>How the model works</summary>
+        <p class="muted" style="margin:16px 0 14px">Five versions, each graded by the same backtest. The score is a correlation with how teams played the rest of the season: 1 is a perfect match, 0 is no link.</p>
+        <ul class="pr-list"><li><b>V1 · The standings</b> <span class="pr-sc">0.50</span><span class="muted">Points percentage, so teams with games in hand aren't punished.</span></li><li><b>V2 · Goal differential</b> <span class="pr-sc">0.53</span><span class="muted">Goals for minus goals against per game, because overtime and shootouts can pad a record.</span></li><li><b>V3 · 5-on-5 expected goals</b> <span class="pr-sc">0.47</span><span class="muted">The share of expected goals at 5-on-5. It did worse than the standings: it leaves out the power play, the penalty kill and the goalies.</span></li><li><b>V4 · All situations, no luck</b> <span class="pr-sc">0.51</span><span class="muted">Expected-goal differential in every situation, with shooting and goaltending luck taken out.</span></li><li><b>V5 · The final model</b> <span class="pr-sc">0.60</span><span class="muted">Keeps about half of a team's finishing above expected and two-thirds of their goaltending above expected, adjusts for schedule, remembers last season (half follows the team, half follows today's roster) and reads today's injury report.</span></li></ul>
+        <p class="muted" style="margin:16px 0 0"><b>The backtest.</b> I went back to every season since 2008-09 (16 seasons, 493 team-seasons), froze each one at this point of the year, and had every version predict how each team would play the rest of the way. Across those seasons, 100 teams were 8+ spots apart in the model and the standings at this point: the model ended up closer for 61, the standings for 37.</p>
+        <p class="muted" style="margin:12px 0 0"><b>What drives the rating.</b> About 60% is this season's chances, 30% is last season, and most of the rest is goaltending.</p>
+        <p class="muted" style="margin:16px 0 8px"><b>What I tested that didn't help</b></p>
+        <ul class="pr-tested muted"><li><b>Points and close games.</b> Adding points back in didn't make the model any better. A team's record in close games tells you almost nothing about the rest of their season.</li><li><b>Hot streaks.</b> A team's last 10 games predicted the rest of the season worse than their whole season did (0.43 vs 0.51).</li><li><b>Extra power-play credit.</b> The power play is already counted in expected goals. Giving it extra weight didn't make the predictions any better.</li><li><b>Corsi.</b> 5-on-5 shot-attempt share scored 0.44, below the standings.</li></ul>
+        <p class="dim" style="font-size:13px;margin:14px 0 0">Sources: NHL API (standings, schedule, games), MoneyPuck (expected goals, score- and venue-adjusted), public injury report of December 15. Data through games of Monday, December 14, 2026.</p>
+      </details>
+      <details class="card lb-every"><summary>Why the big movers moved</summary>
+        <ul class="pr-why"><li><b>Washington Capitals</b> <span class="dim mono">22nd → 9th</span><br><span class="muted">They've played 30 games, tied for the fewest, and all 13 of their losses came in regulation. They're 3rd in the league at 5-on-5 against the 4th-toughest schedule. Their goaltending (24th) is the one thing holding them back.</span></li><li><b>Pittsburgh Penguins</b> <span class="dim mono">29th → 18th</span><br><span class="muted">They're 11th at 5-on-5, but their shooters are 27th at finishing and their goalies are near the bottom of the league at 5-on-5. They're getting the chances; the puck isn't going in at either end.</span></li><li><b>Colorado Avalanche</b> <span class="dim mono">7th → 2nd</span><br><span class="muted">2nd at 5-on-5, and last season nobody had a better expected-goal differential.</span></li><li><b>Edmonton Oilers</b> <span class="dim mono">2nd → 10th</span><br><span class="muted">They've scored about half a goal a game more than their chances say they should, the 2nd-biggest gap in the league. In every situation, power play included, they're 11th at out-chancing teams, against the 4th-easiest schedule.</span></li><li><b>New York Rangers</b> <span class="dim mono">17th → 26th</span><br><span class="muted">12th at 5-on-5, but 30th at finishing, and last season they were 27th in expected-goal differential. Take last season out and they'd still only be 22nd, and Igor Shesterkin is out for the season.</span></li><li><b>Toronto Maple Leafs</b> <span class="dim mono">27th → 25th</span><br><span class="muted">28th in expected goals for, and they're scoring a bit more than their chances say. Last season they were 30th in expected-goal differential; without last season they'd be 23rd.</span></li><li><b>San Jose Sharks</b> <span class="dim mono">21st → 28th</span><br><span class="muted">They've been outscored by a goal a game, and only Vancouver give up more chances.</span></li></ul>
+      </details>
+      <details class="card lb-every"><summary>Every team at every version</summary>
+        <p class="muted" style="margin:16px 0 14px">Each team's rank at each version of the model. V5 is the final ranking; the last column is V5 without last season.</p>
+        <div class="table-wrap"><table><thead><tr><th>Team</th><th class="num">Standings</th><th class="num">V1 Pts %</th><th class="num">V2 Goal diff</th><th class="num">V3 5v5 xG</th><th class="num">V4 All xG</th><th class="num"><b>V5 Final</b></th><th class="num">V5 w/o last season</th></tr></thead><tbody><tr><td><b>1</b>&nbsp; Carolina Hurricanes</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num"><b>1</b></td><td class="num">1</td></tr><tr><td><b>2</b>&nbsp; Colorado Avalanche</td><td class="num">7</td><td class="num">7</td><td class="num">3</td><td class="num">3</td><td class="num">4</td><td class="num"><b>2</b></td><td class="num">3</td></tr><tr><td><b>3</b>&nbsp; New Jersey Devils</td><td class="num">3</td><td class="num">2</td><td class="num">2</td><td class="num">4</td><td class="num">2</td><td class="num"><b>3</b></td><td class="num">2</td></tr><tr><td><b>4</b>&nbsp; Ottawa Senators</td><td class="num">5</td><td class="num">5</td><td class="num">8</td><td class="num">6</td><td class="num">8</td><td class="num"><b>4</b></td><td class="num">6</td></tr><tr><td><b>5</b>&nbsp; Minnesota Wild</td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">7</td><td class="num">3</td><td class="num"><b>5</b></td><td class="num">4</td></tr><tr><td><b>6</b>&nbsp; Tampa Bay Lightning</td><td class="num">12</td><td class="num">10</td><td class="num">13</td><td class="num">8</td><td class="num">5</td><td class="num"><b>6</b></td><td class="num">7</td></tr><tr><td><b>7</b>&nbsp; Vegas Golden Knights</td><td class="num">6</td><td class="num">8</td><td class="num">7</td><td class="num">9</td><td class="num">7</td><td class="num"><b>7</b></td><td class="num">10</td></tr><tr><td><b>8</b>&nbsp; Dallas Stars</td><td class="num">9</td><td class="num">6</td><td class="num">6</td><td class="num">13</td><td class="num">9</td><td class="num"><b>8</b></td><td class="num">9</td></tr><tr><td><b>9</b>&nbsp; Washington Capitals</td><td class="num">22</td><td class="num">15</td><td class="num">12</td><td class="num">2</td><td class="num">10</td><td class="num"><b>9</b></td><td class="num">5</td></tr><tr><td><b>10</b>&nbsp; Edmonton Oilers</td><td class="num">2</td><td class="num">3</td><td class="num">5</td><td class="num">21</td><td class="num">11</td><td class="num"><b>10</b></td><td class="num">8</td></tr><tr><td><b>11</b>&nbsp; Florida Panthers</td><td class="num">8</td><td class="num">9</td><td class="num">9</td><td class="num">15</td><td class="num">13</td><td class="num"><b>11</b></td><td class="num">13</td></tr><tr><td><b>12</b>&nbsp; Utah Mammoth</td><td class="num">11</td><td class="num">12</td><td class="num">15</td><td class="num">5</td><td class="num">6</td><td class="num"><b>12</b></td><td class="num">14</td></tr><tr><td><b>13</b>&nbsp; Nashville Predators</td><td class="num">10</td><td class="num">11</td><td class="num">11</td><td class="num">18</td><td class="num">12</td><td class="num"><b>13</b></td><td class="num">11</td></tr><tr><td><b>14</b>&nbsp; Montreal Canadiens</td><td class="num">13</td><td class="num">14</td><td class="num">20</td><td class="num">11</td><td class="num">15</td><td class="num"><b>14</b></td><td class="num">15</td></tr><tr><td><b>15</b>&nbsp; Winnipeg Jets</td><td class="num">16</td><td class="num">20</td><td class="num">17</td><td class="num">23</td><td class="num">20</td><td class="num"><b>15</b></td><td class="num">16</td></tr><tr><td><b>16</b>&nbsp; Boston Bruins</td><td class="num">14</td><td class="num">13</td><td class="num">10</td><td class="num">17</td><td class="num">23</td><td class="num"><b>16</b></td><td class="num">12</td></tr><tr><td><b>17</b>&nbsp; Los Angeles Kings</td><td class="num">28</td><td class="num">25</td><td class="num">22</td><td class="num">14</td><td class="num">14</td><td class="num"><b>17</b></td><td class="num">19</td></tr><tr><td><b>18</b>&nbsp; Pittsburgh Penguins</td><td class="num">29</td><td class="num">29</td><td class="num">25</td><td class="num">10</td><td class="num">17</td><td class="num"><b>18</b></td><td class="num">24</td></tr><tr><td><b>19</b>&nbsp; Columbus Blue Jackets</td><td class="num">26</td><td class="num">24</td><td class="num">26</td><td class="num">24</td><td class="num">26</td><td class="num"><b>19</b></td><td class="num">21</td></tr><tr><td><b>20</b>&nbsp; Buffalo Sabres</td><td class="num">19</td><td class="num">19</td><td class="num">19</td><td class="num">16</td><td class="num">18</td><td class="num"><b>20</b></td><td class="num">20</td></tr><tr><td><b>21</b>&nbsp; Philadelphia Flyers</td><td class="num">25</td><td class="num">27</td><td class="num">27</td><td class="num">28</td><td class="num">21</td><td class="num"><b>21</b></td><td class="num">26</td></tr><tr><td><b>22</b>&nbsp; New York Islanders</td><td class="num">18</td><td class="num">16</td><td class="num">14</td><td class="num">20</td><td class="num">27</td><td class="num"><b>22</b></td><td class="num">17</td></tr><tr><td><b>23</b>&nbsp; St. Louis Blues</td><td class="num">15</td><td class="num">18</td><td class="num">18</td><td class="num">19</td><td class="num">24</td><td class="num"><b>23</b></td><td class="num">18</td></tr><tr><td><b>24</b>&nbsp; Anaheim Ducks</td><td class="num">20</td><td class="num">22</td><td class="num">16</td><td class="num">27</td><td class="num">22</td><td class="num"><b>24</b></td><td class="num">25</td></tr><tr><td><b>25</b>&nbsp; Toronto Maple Leafs</td><td class="num">27</td><td class="num">28</td><td class="num">23</td><td class="num">25</td><td class="num">25</td><td class="num"><b>25</b></td><td class="num">23</td></tr><tr><td><b>26</b>&nbsp; New York Rangers</td><td class="num">17</td><td class="num">17</td><td class="num">21</td><td class="num">12</td><td class="num">16</td><td class="num"><b>26</b></td><td class="num">22</td></tr><tr><td><b>27</b>&nbsp; Detroit Red Wings</td><td class="num">31</td><td class="num">30</td><td class="num">28</td><td class="num">22</td><td class="num">19</td><td class="num"><b>27</b></td><td class="num">27</td></tr><tr><td><b>28</b>&nbsp; San Jose Sharks</td><td class="num">21</td><td class="num">23</td><td class="num">29</td><td class="num">26</td><td class="num">28</td><td class="num"><b>28</b></td><td class="num">29</td></tr><tr><td><b>29</b>&nbsp; Seattle Kraken</td><td class="num">23</td><td class="num">21</td><td class="num">24</td><td class="num">30</td><td class="num">29</td><td class="num"><b>29</b></td><td class="num">28</td></tr><tr><td><b>30</b>&nbsp; Calgary Flames</td><td class="num">24</td><td class="num">26</td><td class="num">30</td><td class="num">29</td><td class="num">30</td><td class="num"><b>30</b></td><td class="num">30</td></tr><tr><td><b>31</b>&nbsp; Chicago Blackhawks</td><td class="num">30</td><td class="num">31</td><td class="num">31</td><td class="num">31</td><td class="num">31</td><td class="num"><b>31</b></td><td class="num">31</td></tr><tr><td><b>32</b>&nbsp; Vancouver Canucks</td><td class="num">32</td><td class="num">32</td><td class="num">32</td><td class="num">32</td><td class="num">32</td><td class="num"><b>32</b></td><td class="num">32</td></tr></tbody></table></div>
+      </details>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">More models</span><h2 class="display" style="margin-top:12px">Keep digging</h2></div></div>
+      <div class="grid g3">
+        <a class="card reveal" href="/hockey/cup.html" style="display:block"><span class="card-label">Stanley Cup odds</span><h3 style="margin:10px 0 6px">Every team's Cup chances →</h3><p class="muted" style="margin:0">Live standings for all 32 teams, plus each team's 2027 Cup odds from 10,000 simulated seasons.</p></a>
+        <a class="card reveal" href="/hockey/mvp.html" style="display:block"><span class="card-label">NHL MVP odds</span><h3 style="margin:10px 0 6px">Who wins the Hart</h3><p class="muted" style="margin:0">A Hart Trophy model backtested on 41 seasons, with odds for every candidate.</p></a>
+        <a class="card reveal" href="/hockey/hardest-working.html" style="display:block"><span class="card-label">Hardest-working player</span><h3 style="margin:10px 0 6px">Who skates the most</h3><p class="muted" style="margin:0">NHL tracking data on which forwards skate the most for their role.</p></a>
+      </div>
+    </div>
+  </section>
+  <section id="newsletter"><div class="wrap"><div class="card news reveal">
+    <div><span class="eyebrow">The newsletter</span><h2 class="display" style="margin:12px 0 10px">The numbers that didn't make the video</h2>
+      <p class="muted" style="margin:0 0 16px">Extra charts, cut segments and tracker updates between videos. Free.</p>
+      <a class="btn red" id="sub-page" href="https://www.youtube.com/@spreadsheetsportshockey?sub_confirmation=1" target="_blank" rel="noopener">▶&nbsp; Subscribe on YouTube</a></div>
+    <div id="nl-page"></div></div></div></section>
+</main>
+<script src="/assets/js/hockey-power-rankings.js?v=1" defer></script>
+</body>
+</html>
