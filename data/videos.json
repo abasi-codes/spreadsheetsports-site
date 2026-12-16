@@ -1,5 +1,24 @@
 [
  {
+  "id": "KLKBiytLB-I",
+  "title": "I Built a Model to Find the One Thing Wemby Fixed This Summer",
+  "kind": "Model",
+  "date": "2026-12-15",
+  "publishAt": "2026-12-15T23:24:03Z",
+  "blurb": "Victor Wembanyama went from 25 points a game to 32, and he's scoring more per minute than anyone in the NBA. My comments say it's the new mid-range jumper.",
+  "auto": true
+ },
+ {
+  "id": "4bOC5lWgrK4",
+  "title": "I Built a Model to Find the Best Defenceman in the NHL",
+  "kind": "Model",
+  "sport": "hockey",
+  "date": "2026-12-15",
+  "publishAt": "2026-12-15T04:33:37Z",
+  "blurb": "Evan Bouchard has 51 points in 35 games and people say he's putting up Bobby Orr numbers.",
+  "auto": true
+ },
+ {
   "id": "zxbOtWEu53E",
   "title": "I Built a Model to Rank All 32 NHL Teams",
   "kind": "Model",
@@ -7,16 +26,6 @@
   "date": "2026-12-15",
   "blurb": "Five versions, each one fixing what the last got wrong, tested on 16 seasons. It mostly agrees with the standings, except about one of the top 2 teams.",
   "page": "/hockey/power-rankings.html"
- },
- {
-  "id": "4bOC5lWgrK4",
-  "title": "I Built a Model to See If Evan Bouchard Is the Best Defenceman in the NHL",
-  "kind": "Model",
-  "sport": "hockey",
-  "date": "2026-12-15",
-  "publishAt": "2026-12-15T04:33:37Z",
-  "blurb": "Evan Bouchard has 51 points in 35 games and people say he's putting up Bobby Orr numbers.",
-  "auto": true
  },
  {
   "id": "Zfn1qPMEbr4",
