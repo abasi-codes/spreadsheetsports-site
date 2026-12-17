@@ -17,6 +17,7 @@ Sources (all public, logged out):
 """
 import json
 import os
+import urllib.parse
 
 import engine
 import nba
@@ -107,7 +108,11 @@ def nba_team_stats(slate_day, log=print):
 def nhl_special_teams(season, log=print):
     """{team: (PP%, PK%)} from the NHL stats API team summary."""
     try:
-        d = get_json("https://api.nhle.com/stats/rest/en/team/summary?limit=50&cayenneExp=seasonId=" + f"{season - 1}{season}%20and%20gameTypeId=2")
+        sid = f"{season - 1}{season}"     # the API needs isAggregate/isGame, a sort ending in teamId and a season range (Dec 17 2026)
+        d = get_json("https://api.nhle.com/stats/rest/en/team/summary?" + urllib.parse.urlencode({
+            "isAggregate": "false", "isGame": "false", "start": 0, "limit": 50,
+            "sort": '[{"property":"points","direction":"DESC"},{"property":"teamId","direction":"ASC"}]',
+            "cayenneExp": f"gameTypeId=2 and seasonId<={sid} and seasonId>={sid}"}))
         by_name = {engine.fold(n): t for t, n in nhl.NAMES.items()}
         out = {}
         for r in d.get("data", []):

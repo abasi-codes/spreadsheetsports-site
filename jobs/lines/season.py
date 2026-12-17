@@ -9,6 +9,7 @@ Players are keyed by the site's own page slug, so the page script can look itsel
 """
 import json
 import os
+import urllib.parse
 
 import engine
 import nba
@@ -85,13 +86,17 @@ def _toi(sec):
 
 def nhl_season(end_year, log=print):
     sid = f"{end_year - 1}{end_year}"
-    q = f"?limit=-1&cayenneExp=seasonId={sid}%20and%20gameTypeId=2"
     base = "https://api.nhle.com/stats/rest/en/"
-    # the stats API caps every response at 100 rows (limit=-1 is ignored since Nov 2026): page through with start=
-    def every(path):
+    # Dec 17 2026: the stats API now rejects any query without isAggregate/isGame, an explicit sort that ends in the
+    # row id, and a season range; pages are capped at 100 rows. Same shape NHL.com's own stats page sends.
+    cay = f"gameTypeId=2 and seasonId<={sid} and seasonId>={sid}"
+    def every(path, key="playerId", by="gamesPlayed"):
         rows, start = [], 0
+        sort = json.dumps([{"property": by, "direction": "DESC"}, {"property": key, "direction": "ASC"}], separators=(",", ":"))
         while True:
-            d = get_json(base + path + q.replace("limit=-1", f"limit=100&start={start}"))
+            q = urllib.parse.urlencode({"isAggregate": "false", "isGame": "false", "sort": sort,
+                                        "start": start, "limit": 100, "cayenneExp": cay})
+            d = get_json(base + path + "?" + q)
             rows += d["data"]
             start += 100
             if not d["data"] or start >= (d.get("total") or 0):
