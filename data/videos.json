@@ -1,7 +1,17 @@
 [
  {
+  "id": "jlglKL4BsOc",
+  "title": "I Built a Model to Find the Unluckiest Team in NHL History",
+  "kind": "Model",
+  "sport": "hockey",
+  "date": "2026-12-17",
+  "publishAt": "2026-12-17T20:00:05Z",
+  "blurb": "Since 1927 the NHL has handed out 99 Stanley Cups.",
+  "auto": true
+ },
+ {
   "id": "sGz1T0SSfRs",
-  "title": "Luka Just Scored 31 in One Quarter. Is He the Best 1st Quarter Player Ever?",
+  "title": "I Built a Model to Find the Best 1st Quarter Player in NBA History",
   "kind": "Model",
   "date": "2026-12-17",
   "publishAt": "2026-12-17T16:46:32Z",
