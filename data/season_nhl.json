@@ -1,6 +1,6 @@
 {
-"updated":"2026-12-17T18:43:37Z",
-"hash":"0c893a0009b5b47d",
+"updated":"2026-12-17T19:40:51Z",
+"hash":"de543bb63257bb83",
 "season":"2026-27",
 "players":{
 "dmitry-orlov":{"t":"SJS","gp":38,"g":3,"a":18,"p":21,"pm":-15,"pim":10,"ppp":11,"sog":45,"sh":6.7,"toi":"17:35","hit":60,"blk":32,"fo":null},
@@ -687,6 +687,7 @@
 "vinni-lettieri":{"t":"TOR","gp":9,"g":1,"a":0,"p":1,"pm":-2,"pim":14,"ppp":0,"sog":9,"sh":11.1,"toi":"9:44","hit":25,"blk":9,"fo":100.0},
 "cameron-crotty":{"t":"VAN","gp":9,"g":0,"a":0,"p":0,"pm":-1,"pim":2,"ppp":0,"sog":3,"sh":0.0,"toi":"9:44","hit":7,"blk":3,"fo":null},
 "cole-reinhardt":{"t":"VAN","gp":9,"g":0,"a":1,"p":1,"pm":-4,"pim":4,"ppp":0,"sog":7,"sh":0.0,"toi":"11:12","hit":31,"blk":1,"fo":null},
+"chase-wouters":{"t":"VAN","gp":9,"g":0,"a":0,"p":0,"pm":-2,"pim":5,"ppp":0,"sog":4,"sh":0.0,"toi":"10:46","hit":30,"blk":4,"fo":48.7},
 "adam-beckman":{"t":"COL","gp":9,"g":1,"a":1,"p":2,"pm":-1,"pim":6,"ppp":1,"sog":6,"sh":16.7,"toi":"10:58","hit":7,"blk":4,"fo":16.7},
 "brennan-othmann":{"t":"CGY","gp":9,"g":1,"a":1,"p":2,"pm":0,"pim":7,"ppp":0,"sog":11,"sh":9.1,"toi":"9:34","hit":21,"blk":4,"fo":null},
 "taylor-makar":{"t":"COL","gp":9,"g":0,"a":0,"p":0,"pm":1,"pim":2,"ppp":0,"sog":6,"sh":0.0,"toi":"7:12","hit":11,"blk":2,"fo":null},
@@ -701,6 +702,9 @@
 "justin-danforth":{"t":"BUF","gp":8,"g":0,"a":0,"p":0,"pm":1,"pim":2,"ppp":0,"sog":3,"sh":0.0,"toi":"9:23","hit":6,"blk":3,"fo":55.6},
 "cale-fleury":{"t":"SEA","gp":8,"g":0,"a":1,"p":1,"pm":-4,"pim":5,"ppp":0,"sog":7,"sh":0.0,"toi":"12:46","hit":19,"blk":10,"fo":null},
 "kyle-maclean":{"t":"NYI","gp":8,"g":0,"a":0,"p":0,"pm":-1,"pim":17,"ppp":0,"sog":2,"sh":0.0,"toi":"9:48","hit":21,"blk":4,"fo":50.0},
+"lucas-mercuri":{"t":"TBL","gp":8,"g":1,"a":0,"p":1,"pm":-2,"pim":32,"ppp":0,"sog":13,"sh":7.7,"toi":"10:07","hit":18,"blk":2,"fo":56.7},
+"jagger-firkus":{"t":"SEA","gp":8,"g":1,"a":3,"p":4,"pm":5,"pim":2,"ppp":1,"sog":7,"sh":14.3,"toi":"12:36","hit":6,"blk":5,"fo":50.0},
+"kirill-kudryavtsev":{"t":"VAN","gp":8,"g":0,"a":1,"p":1,"pm":2,"pim":2,"ppp":0,"sog":9,"sh":0.0,"toi":"17:53","hit":1,"blk":14,"fo":null},
 "nick-blankenburg":{"t":"TOR","gp":8,"g":1,"a":0,"p":1,"pm":-2,"pim":0,"ppp":0,"sog":6,"sh":16.7,"toi":"13:12","hit":8,"blk":4,"fo":null},
 "alex-bump":{"t":"PHI","gp":8,"g":0,"a":0,"p":0,"pm":-1,"pim":0,"ppp":0,"sog":19,"sh":0.0,"toi":"13:05","hit":16,"blk":2,"fo":66.7},
 "victor-mancini":{"t":"VAN","gp":8,"g":0,"a":0,"p":0,"pm":-2,"pim":0,"ppp":0,"sog":3,"sh":0.0,"toi":"12:25","hit":7,"blk":7,"fo":null},
@@ -712,6 +716,7 @@
 "ryan-tverberg":{"t":"TOR","gp":7,"g":0,"a":0,"p":0,"pm":-4,"pim":4,"ppp":0,"sog":4,"sh":0.0,"toi":"11:24","hit":22,"blk":6,"fo":57.1},
 "aatu-raty":{"t":"TOR","gp":7,"g":1,"a":0,"p":1,"pm":-2,"pim":2,"ppp":0,"sog":7,"sh":14.3,"toi":"11:21","hit":25,"blk":2,"fo":61.5},
 "avery-hayes":{"t":"PIT","gp":7,"g":0,"a":0,"p":0,"pm":-1,"pim":0,"ppp":0,"sog":14,"sh":0.0,"toi":"12:46","hit":13,"blk":5,"fo":20.0},
+"cam-lund":{"t":"SJS","gp":7,"g":0,"a":1,"p":1,"pm":-2,"pim":0,"ppp":0,"sog":7,"sh":0.0,"toi":"11:19","hit":4,"blk":2,"fo":50.0},
 "ethen-frank":{"t":"WSH","gp":7,"g":2,"a":1,"p":3,"pm":5,"pim":2,"ppp":0,"sog":14,"sh":14.3,"toi":"10:37","hit":7,"blk":2,"fo":null},
 "gavin-brindley":{"t":"COL","gp":7,"g":0,"a":1,"p":1,"pm":1,"pim":2,"ppp":0,"sog":5,"sh":0.0,"toi":"8:27","hit":8,"blk":2,"fo":null},
 "axel-sandin-pellikka":{"t":"DET","gp":7,"g":0,"a":1,"p":1,"pm":-1,"pim":4,"ppp":0,"sog":6,"sh":0.0,"toi":"12:42","hit":3,"blk":7,"fo":null},
@@ -832,8 +837,11 @@
 "arvid-soderblom":{"t":"CHI","gp":5,"gs":4,"w":0,"l":3,"otl":1,"sv":0.8421,"gaa":4.67041,"so":0,"sa":133},
 "jonas-johansson":{"t":"OTT","gp":4,"gs":4,"w":1,"l":2,"otl":0,"sv":0.84761,"gaa":4.60247,"so":0,"sa":105},
 "filip-gustavsson":{"t":"MIN","gp":4,"gs":4,"w":2,"l":1,"otl":0,"sv":0.86486,"gaa":3.02851,"so":0,"sa":74},
+"nikke-kokko":{"t":"SEA","gp":4,"gs":3,"w":2,"l":0,"otl":1,"sv":0.88679,"gaa":3.75456,"so":0,"sa":106},
+"ilya-nabokov":{"t":"COL","gp":4,"gs":4,"w":2,"l":2,"otl":0,"sv":0.90566,"gaa":2.49601,"so":0,"sa":106},
+"michal-postava":{"t":"DET","gp":4,"gs":2,"w":2,"l":0,"otl":1,"sv":0.94202,"gaa":1.47239,"so":1,"sa":69},
 "calvin-pickard":{"t":"MIN","gp":3,"gs":3,"w":1,"l":1,"otl":1,"sv":0.85526,"gaa":3.6013,"so":0,"sa":76},
 "james-reimer":{"t":"NYR","gp":1,"gs":1,"w":0,"l":0,"otl":0,"sv":0.625,"gaa":9.0,"so":0,"sa":8}
 },
-"unmatched":80
+"unmatched":72
 }
