@@ -5,7 +5,7 @@ const SS = (() => {
   const HOCKEY = location.pathname.startsWith("/hockey");
   const YT_CHANNEL = HOCKEY ? "https://www.youtube.com/@spreadsheetsportshockey" : "https://www.youtube.com/@spreadsheetsportsanalytics";
   // Real app community groups (user, Dec 16 2026): XWOc… = "Spreadsheet Sports Basketball", Z6Pc… = hockey group
-  const REAL_GROUP = HOCKEY ? "https://www.realapp.com/Z6PcaFvFrVQ" : "https://www.realapp.com/XWOcYFDFG9d";
+  const REAL_GROUP = HOCKEY ? "https://realapp.info/spreadsheetsports" : "https://realapp.info/spreadsheetsports";
   const LOGO = HOCKEY ? "/assets/img/logo-hockey.png" : "/assets/img/logo.png", HOME = HOCKEY ? "/hockey/" : "/";
     const SUB = YT_CHANNEL + "?sub_confirmation=1";
   const SOCIAL = [
