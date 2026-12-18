@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSBYLFEM9T"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSBYLFEM9T');</script>
+<title>NHL Analytics Consulting for Teams · Spreadsheet Sports Hockey</title>
+<meta name="description" content="Hockey analytics consulting for NHL clubs: coaching, front office, scouting and player development. Tested models, explained in plain English.">
+<link rel="canonical" href="https://spreadsheetsports.com/hockey/consulting/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spreadsheet Sports">
+<meta property="og:title" content="Your outside hockey R&amp;D team · Spreadsheet Sports Hockey">
+<meta property="og:description" content="Hockey analytics consulting for NHL clubs: coaching, front office, scouting and player development. Tested models, explained in plain English.">
+<meta property="og:url" content="https://spreadsheetsports.com/hockey/consulting/">
+<meta property="og:image" content="https://spreadsheetsports.com/assets/img/og-hockey.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://spreadsheetsports.com/assets/img/og-hockey.png">
+<meta name="theme-color" content="#08090b">
+<link rel="icon" href="/assets/img/logo-hockey.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=46">
+<script src="/assets/js/site.js?v=43" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"NHL Analytics Consulting for Teams","url":"https://spreadsheetsports.com/hockey/consulting/","description":"Hockey analytics consulting for NHL clubs: coaching, front office, scouting and player development. Tested models, explained in plain English.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Spreadsheet Sports","url":"https://spreadsheetsports.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Spreadsheet Sports Hockey","item":"https://spreadsheetsports.com/hockey/"},{"@type":"ListItem","position":2,"name":"For NHL teams","item":"https://spreadsheetsports.com/hockey/consulting/"}]}]}</script>
+<style>
+.cx-hero { padding-bottom: 12px; }
+.cx-hero .lead { max-width: 760px; }
+.cx-addr { font: 500 13px var(--mono); color: var(--dim); margin: 14px 0 0; }
+.cx-addr a { color: var(--muted); }
+.cx-hero .meta-row { margin-top: 26px; gap: 10px 26px; }
+.gm-feat { display: flex; flex-direction: column; gap: 6px; min-height: 200px; }
+.gm-feat h3 { font: 400 24px/1.05 var(--display); text-transform: uppercase; letter-spacing: .02em; margin: 6px 0 0; }
+.gm-feat p { margin: 0; font-size: 15px; }
+.gm-feat .out { color: var(--text); font-weight: 600; margin-top: auto; padding-top: 10px; }
+.gm-feat .tag { align-self: flex-start; margin-top: 6px; }
+.cx-center { display: flex; justify-content: center; margin-top: 18px; }
+.cx-center .chip, .cx-chips .chip { cursor: default; border-radius: 14px; text-align: center; }
+.cx-center .chip:hover, .cx-chips .chip:hover { color: var(--muted); border-color: var(--line); background: rgba(255,255,255,.05); }
+.cx-chart { position: relative; margin-top: 26px; }
+.cx-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: end; height: 220px; position: relative; border-bottom: 1px solid var(--line-2); }
+.cx-bars .b { background: #2b3038; border: 1px solid #3a4049; border-bottom: 0; border-radius: 6px 6px 0 0; position: relative; z-index: 1; }
+.cx-bars .b.hot { background: var(--red); border-color: var(--red); }
+.cx-bars .b.hot span { background: rgba(0,0,0,.35); border-color: rgba(255,255,255,.25); }
+.cx-bars .b span { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); z-index: 2; white-space: nowrap; font: 600 14px/1 var(--mono); color: var(--text); background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 5px; padding: 4px 6px; }
+.cx-ref { position: absolute; left: 0; right: 0; bottom: 83.3%; border-top: 1px dashed var(--muted); pointer-events: none; }
+.cx-ref em { position: absolute; z-index: 3; right: 0; top: -20px; font: 500 11px var(--mono); font-style: normal; color: var(--muted); background: var(--panel); padding: 0 4px; }
+.cx-x { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; font: 500 12px var(--mono); color: var(--muted); text-align: center; margin-top: 8px; }
+.cx-cap { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
+.cx-table table { white-space: normal; }
+.cx-table th { cursor: default; position: static; }
+.cx-table td { white-space: normal; vertical-align: top; color: var(--muted); }
+.cx-table td:first-child { white-space: nowrap; font: 600 15px var(--mono); color: var(--text); }
+.cx-table td b { color: var(--text); font-weight: 600; }
+.cx-list { list-style: none; counter-reset: n; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.cx-list li { counter-increment: n; display: grid; grid-template-columns: 30px 1fr; gap: 10px; color: var(--muted); font-size: 15px; }
+.cx-list li::before { content: counter(n, decimal-leading-zero); font: 700 13px/1.7 var(--mono); color: var(--red); }
+.cx-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.cx-card-h { font: 400 24px/1.05 var(--display); text-transform: uppercase; letter-spacing: .02em; margin: 8px 0 0; }
+.mock-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.mock-wrap { display: flex; flex-direction: column; gap: 6px; }
+.mock-wrap .card-label { font-size: 10px; }
+.mock { aspect-ratio: 8.5/11; background: var(--bg-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+.mock { overflow: hidden; gap: 5px; }
+.cx-mockcard { display: flex; flex-direction: column; justify-content: center; }
+.mock i { display: block; flex: none; height: 7px; border-radius: 3px; background: var(--line-2); }
+.mock i.t { height: 14px; width: 70%; background: rgba(255,255,255,.22); }
+.mock i.r { background: rgba(227,20,30,.55); width: 30%; }
+.mock i.s { width: 55%; }
+.mock i.m { width: 80%; }
+.mock .bx { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin: 4px 0; }
+.mock .bx i { height: 26px; border-radius: 4px; }
+.mock .ch { flex: 1; min-height: 12px; border-radius: 4px; background: linear-gradient(0deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); border: 1px solid var(--line); }
+.mock .cv { flex: 1; border-radius: 4px; background: radial-gradient(ellipse at 100% 0%, rgba(227,20,30,.28), transparent 60%), rgba(255,255,255,.03); border: 1px solid var(--line); }
+.cx-steps { max-width: 820px; }
+.cx-steps .step h3 { font-size: 17px; }
+.cx-steps .step p { font-size: 15px; }
+.cx-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.cx-stats .stat { display: flex; flex-direction: column; }
+.cx-stats .stat .big { font-size: clamp(40px, 4.4vw, 52px); color: var(--yellow); }
+.cx-bul { margin: 22px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: 15px; max-width: 820px; }
+.cx-bul b { color: var(--text); }
+.cx-links { margin-top: 22px; }
+.cx-callout { font-size: clamp(17px, 2vw, 20px); color: var(--text); max-width: 760px; margin: 0; }
+.faq-list { display: grid; gap: 10px; }
+.faq-list details > summary { font-size: clamp(19px, 2.2vw, 24px); }
+.faq-list details p { margin: 14px 0 0; color: var(--muted); max-width: 78ch; }
+.cx-wait { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+.cx-wait h2.display { font-size: clamp(30px, 3.8vw, 46px); line-height: 1.02; }
+.cx-wait .act { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.cx-wait .btn { max-width: 100%; white-space: normal; text-align: center; }
+@media (max-width: 760px) {
+  .cx-wait { grid-template-columns: minmax(0, 1fr); padding: 26px 20px; }
+  .cx-hero .lb-cta .btn.big { width: 100%; justify-content: center; text-align: center; white-space: normal; }
+  .cx-hero .lb-cta .btn.ghost { width: 100%; justify-content: center; }
+  .cx-wait .act, .cx-wait .btn { width: 100%; justify-content: center; }
+  .cx-wait .btn.big { font-size: 15px; padding-left: 12px; padding-right: 12px; }
+  .cx-bars, .cx-x { gap: 8px; }
+  .cx-bars { height: 180px; }
+  .cx-x { font-size: 11px; }
+  .cx-bars .b span { font-size: 12px; padding: 3px 4px; }
+}
+@media (max-width: 960px) { .mock-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .gm-feat { min-height: 0; } .gm-feat .out { padding-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Hero -->
+  <section class="entity-hero cx-hero"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/hockey/">Spreadsheet Sports Hockey</a> / For NHL teams</nav>
+    <span class="eyebrow" style="margin-top:18px">Analytics consulting · Working with NHL clubs</span>
+    <h1 class="display">Your outside <span class="hl">hockey R&amp;D team</span></h1>
+    <p class="lead">We work with NHL clubs, bringing analytics and sports science together for coaches, front offices, scouts and development staff. Tested models, explained in plain English.</p>
+    <div class="lb-cta">
+      <a class="btn red big" href="mailto:team@spreadsheetsports.com?subject=NHL%20club%20inquiry&amp;body=Club%20%2F%20role%3A%0AThe%20question%3A%0AWho%20will%20use%20the%20answer%3A%0ADeadline%20(if%20any)%3A%0A" onclick="SS.track('generate_lead',{form:'consulting',page:location.pathname})">Email team@spreadsheetsports.com</a>
+      <a class="btn ghost" href="#what">See what we build</a>
+    </div>
+    <p class="cx-addr">Client work is confidential. We never name clubs or publish their data.</p>
+  </div></section>
+
+  <!-- 2. What we build -->
+  <section id="what" style="padding-top:16px;scroll-margin-top:70px"><div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">What we build</span><h2 class="display" style="margin-top:12px">Analytics for your whole hockey ops staff</h2></div>
+      <p class="muted" style="max-width:460px;margin:0">Custom models, reports and data, built around the questions your staff are asking.</p></div>
+    <div class="grid g4">
+      <div class="card gm-feat"><span class="card-label">01 Coaching</span><h3>Game &amp; opponent analysis</h3><p class="muted">What's driving results, line by line, and what to expect from the next opponent.</p></div>
+      <div class="card gm-feat"><span class="card-label">02 GM &amp; front office</span><h3>Roster &amp; trade decisions</h3><p class="muted">Player value, contracts and trade targets, with a clear read on what's skill and what's luck.</p></div>
+      <div class="card gm-feat"><span class="card-label">03 Scouting</span><h3>Player evaluation</h3><p class="muted">Objective profiles of any player in the league, compared with players in the same role.</p></div>
+      <div class="card gm-feat"><span class="card-label">04 Player development</span><h3>Development insights</h3><p class="muted">Where each player is improving, where he isn't, and what to focus on next. Prospects in your system, including your AHL affiliate, measured against what NHL players looked like at the same age.</p></div>
+    </div>
+  </div></section>
+
+  <!-- 3. What you get -->
+  <section style="padding-top:16px"><div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">What you get</span><h2 class="display" style="margin-top:12px">Reports your whole staff will actually read</h2></div></div>
+    <div class="grid g2">
+      <div class="card">
+        <ol class="cx-list">
+          <li>A one-page summary with the key numbers up front</li>
+          <li>Your team against all 32 clubs</li>
+          <li>Player-by-player breakdowns</li>
+          <li>A sortable Google Sheet of every table, and answers to your staff's follow-up questions</li>
+        </ol>
+      </div>
+      <div class="card cx-mockcard">
+        <div class="mock-grid" aria-hidden="true">
+          <div class="mock-wrap"><span class="card-label">Cover</span><div class="mock"><i class="r"></i><i class="t"></i><i class="s"></i><div class="cv"></div><i class="s"></i></div></div>
+          <div class="mock-wrap"><span class="card-label">Summary</span><div class="mock"><i class="t"></i><div class="bx"><i></i><i></i><i></i></div><i></i><i class="m"></i><i class="s"></i><div class="ch"></div></div></div>
+          <div class="mock-wrap"><span class="card-label">Player page</span><div class="mock"><i class="t"></i><i class="s"></i><div class="ch"></div><i class="r"></i><i></i><i class="m"></i><i class="s"></i></div></div>
+          <div class="mock-wrap"><span class="card-label">Methods</span><div class="mock"><i class="t"></i><i></i><i class="m"></i><i></i><i class="s"></i><i></i><i class="m"></i><i class="s"></i></div></div>
+        </div>
+        <p class="cx-cap" style="margin-top:14px">Sample layout. Club reports are never published.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- 4. How it works -->
+  <section style="padding-top:16px"><div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">How it works</span><h2 class="display" style="margin-top:12px">Start with one question</h2></div></div>
+    <div class="steps cx-steps">
+      <div class="step"><div><h3>Send the question</h3><p>Tell us what you want to know and who will use the answer. No prep needed.</p></div></div>
+      <div class="step"><div><h3>Get a pilot report</h3><p>One question, one report, one agreed date, under NDA. Public NHL data is enough to start.</p></div></div>
+      <div class="step"><div><h3>Ask follow-ups</h3><p>Your staff send questions, we answer each one. Then you decide whether to keep going.</p></div></div>
+    </div>
+  </div></section>
+
+  <!-- 5. Why us -->
+  <section style="padding-top:16px"><div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">Why clubs work with us</span><h2 class="display" style="margin-top:12px">Analytics and sports science, together</h2></div></div>
+    <div class="grid g3">
+      <div class="card gm-feat"><span class="card-label">Trusted by NHL clubs</span><h3>Working with NHL teams</h3><p class="muted">We're working with NHL clubs this season. Client work stays confidential: we never name clubs or publish their data.</p></div>
+      <div class="card gm-feat"><span class="card-label">Sports science</span><h3>One set of numbers</h3><p class="muted">We connect your wearable, load and recovery data with game data, so performance staff and analysts work from the same picture. Always under a written agreement and within league rules.</p></div>
+      <div class="card gm-feat"><span class="card-label">Speed</span><h3>Answers in days</h3><p class="muted">A first report in days, not months, with a plain-English takeaway on every finding.</p></div>
+    </div>
+  </div></section>
+
+  <!-- 6. Contact -->
+  <section id="contact" style="padding-top:16px"><div class="wrap">
+    <div class="card news cx-wait">
+      <div><span class="eyebrow">Work with us</span><h2 class="display" style="margin:12px 0 10px">Got a question your staff haven't had time for?</h2>
+        <p class="muted" style="margin:0">We're working with NHL clubs this season. Send one question and we'll reply with a scope and a date.</p></div>
+      <div class="act">
+        <a class="btn red big" href="mailto:team@spreadsheetsports.com?subject=NHL%20club%20inquiry&amp;body=Club%20%2F%20role%3A%0AThe%20question%3A%0AWho%20will%20use%20the%20answer%3A%0ADeadline%20(if%20any)%3A%0A" onclick="SS.track('generate_lead',{form:'consulting',page:location.pathname})">Email team@spreadsheetsports.com</a>
+        <p class="muted" style="margin:0;font:500 13px var(--mono)">Club enquiries are confidential.</p>
+      </div>
+    </div>
+  </div></section>
+</main>
+</body>
+</html>
