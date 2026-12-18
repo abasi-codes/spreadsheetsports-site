@@ -80,7 +80,7 @@ const SS = (() => {
                ["Standings", HOCKEY ? "/hockey/cup.html" : "/teams/", HOCKEY ? "Standings for all 32 teams and their Cup odds" : "Standings, rosters and title odds for all 30 teams"],
                ["Shop", "https://shop.spreadsheetsports.com/", "Tees, hoodies and hats from the channel"]];
   // hockey only: the club-facing consulting page gets its own header link (NBA side never mentions NHL club work)
-  const CONSULT = HOCKEY ? [["Consulting", "/hockey/consulting/", "Analytics for NHL clubs"]] : [];
+  const CONSULT = HOCKEY ? [["For Teams", "/hockey/consulting/", "Analytics for NHL clubs"]] : [];
   // "Tools" menu, same shape for both sports: the data tools that aren't predictions (Lines lives here too).
   const TOOLS = HOCKEY ? [["/hockey/trade-simulator/", "Trade Sim", "Build any NHL trade and check it against the cap"],
                           ["/hockey/salary-cap/", "Salary Cap", "Cap space, cap hits and every contract for all 32 teams"],
