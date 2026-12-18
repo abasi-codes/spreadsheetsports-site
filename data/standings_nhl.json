@@ -1,6 +1,6 @@
 {
-"updated":"2026-12-18T19:41:16Z",
-"hash":"a04f7e1956f8ecbb",
+"updated":"2026-12-18T23:35:47Z",
+"hash":"775c7b49259b20ba",
 "season":"2026-27",
 "date":"2026-12-18",
 "teams":[
@@ -8,7 +8,7 @@
 {"t":"EDM","name":"Edmonton Oilers","short":"Oilers","conf":"Western","div":"Pacific","divseq":1,"confseq":1,"wc":0,"gp":37,"w":25,"l":8,"otl":4,"pts":54,"pp":0.73,"gf":135,"ga":101,"diff":34,"l10":"8-2-0","strk":"W1"},
 {"t":"NJD","name":"New Jersey Devils","short":"Devils","conf":"Eastern","div":"Metropolitan","divseq":2,"confseq":2,"wc":0,"gp":35,"w":26,"l":9,"otl":0,"pts":52,"pp":0.743,"gf":143,"ga":98,"diff":45,"l10":"9-1-0","strk":"W1"},
 {"t":"MIN","name":"Minnesota Wild","short":"Wild","conf":"Western","div":"Central","divseq":1,"confseq":2,"wc":0,"gp":36,"w":23,"l":7,"otl":6,"pts":52,"pp":0.722,"gf":126,"ga":92,"diff":34,"l10":"5-4-1","strk":"W2"},
-{"t":"OTT","name":"Ottawa Senators","short":"Senators","conf":"Eastern","div":"Atlantic","divseq":1,"confseq":3,"wc":0,"gp":36,"w":22,"l":9,"otl":5,"pts":49,"pp":0.681,"gf":116,"ga":97,"diff":19,"l10":"6-2-2","strk":"OT2"},
+{"t":"OTT","name":"Ottawa Senators","short":"Senators","conf":"Eastern","div":"Atlantic","divseq":1,"confseq":3,"wc":0,"gp":37,"w":22,"l":10,"otl":5,"pts":49,"pp":0.662,"gf":117,"ga":102,"diff":15,"l10":"5-3-2","strk":"L1"},
 {"t":"COL","name":"Colorado Avalanche","short":"Avalanche","conf":"Western","div":"Central","divseq":2,"confseq":3,"wc":0,"gp":34,"w":21,"l":9,"otl":4,"pts":46,"pp":0.676,"gf":131,"ga":94,"diff":37,"l10":"7-2-1","strk":"W1"},
 {"t":"VGK","name":"Vegas Golden Knights","short":"Golden Knights","conf":"Western","div":"Pacific","divseq":2,"confseq":4,"wc":0,"gp":35,"w":19,"l":8,"otl":8,"pts":46,"pp":0.657,"gf":122,"ga":107,"diff":15,"l10":"5-2-3","strk":"OT2"},
 {"t":"FLA","name":"Florida Panthers","short":"Panthers","conf":"Eastern","div":"Atlantic","divseq":2,"confseq":4,"wc":0,"gp":35,"w":20,"l":10,"otl":5,"pts":45,"pp":0.643,"gf":115,"ga":101,"diff":14,"l10":"6-2-2","strk":"OT2"},
@@ -34,7 +34,7 @@
 {"t":"LAK","name":"Los Angeles Kings","short":"Kings","conf":"Western","div":"Pacific","divseq":7,"confseq":14,"wc":8,"gp":32,"w":14,"l":16,"otl":2,"pts":30,"pp":0.469,"gf":94,"ga":103,"diff":-9,"l10":"6-4-0","strk":"W1"},
 {"t":"TOR","name":"Toronto Maple Leafs","short":"Maple Leafs","conf":"Eastern","div":"Atlantic","divseq":7,"confseq":15,"wc":9,"gp":36,"w":12,"l":18,"otl":6,"pts":30,"pp":0.417,"gf":104,"ga":119,"diff":-15,"l10":"3-4-3","strk":"L1"},
 {"t":"DET","name":"Detroit Red Wings","short":"Red Wings","conf":"Eastern","div":"Atlantic","divseq":8,"confseq":16,"wc":10,"gp":34,"w":12,"l":17,"otl":5,"pts":29,"pp":0.426,"gf":89,"ga":106,"diff":-17,"l10":"3-5-2","strk":"W2"},
-{"t":"CHI","name":"Chicago Blackhawks","short":"Blackhawks","conf":"Western","div":"Central","divseq":8,"confseq":15,"wc":9,"gp":34,"w":12,"l":20,"otl":2,"pts":26,"pp":0.382,"gf":83,"ga":132,"diff":-49,"l10":"4-6-0","strk":"L6"},
+{"t":"CHI","name":"Chicago Blackhawks","short":"Blackhawks","conf":"Western","div":"Central","divseq":8,"confseq":15,"wc":9,"gp":35,"w":13,"l":20,"otl":2,"pts":28,"pp":0.4,"gf":88,"ga":133,"diff":-45,"l10":"4-6-0","strk":"W1"},
 {"t":"VAN","name":"Vancouver Canucks","short":"Canucks","conf":"Western","div":"Pacific","divseq":8,"confseq":16,"wc":10,"gp":37,"w":7,"l":28,"otl":2,"pts":16,"pp":0.216,"gf":96,"ga":162,"diff":-66,"l10":"1-8-1","strk":"L2"}
 ]
 }
