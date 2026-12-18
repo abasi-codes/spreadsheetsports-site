@@ -58,6 +58,7 @@ const SS = (() => {
        ["/hockey/underrated.html", "Most underrated", "Impact vs the experts, every team"],
        ["/hockey/overrated.html", "Most overrated", "The experts vs the data, every team"],
        ["/hockey/unluckiest.html", "Unluckiest player ever", "The careers the bounces went against"],
+       ["/hockey/unluckiest-team.html", "Unluckiest team ever", "Which franchise luck robbed the most"],
        ["/hockey/luckiest.html", "Luckiest player ever", "The most Cups a career didn't earn"],
        ["/hockey/laziest.html", "Laziest player", "Who skates least for his role, all 351 forwards"],
        ["/hockey/hardest-working.html", "Hardest-working player", "Who skates most for his role, all 349 forwards"]]
