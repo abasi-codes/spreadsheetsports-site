@@ -11,6 +11,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     { key: "r", label: "#", num: true, asc: true, fmt: (r) => `${r.r}` },
     { key: "n", label: "Franchise", asc: true, fmt: team },
     { key: "lost", label: "Cups lost to luck", num: true, fmt: (r) => `<b>${r.lost.toFixed(2)}</b>` },
+    { key: "ps", label: "Lost per season", num: true, sortVal: (r) => r.lost / r.seasons, fmt: (r) => `${(r.lost / r.seasons).toFixed(3)}` },
     { key: "won", label: "Cups won", num: true, fmt: (r) => `${r.won}` },
     { key: "seasons", label: "Seasons", num: true, fmt: (r) => `${r.seasons}` },
     { key: "po", label: "Playoff years", num: true, fmt: (r) => `${r.po}` },
