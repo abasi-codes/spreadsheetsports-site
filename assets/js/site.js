@@ -79,6 +79,8 @@ const SS = (() => {
   const NAV = [["Stats", `${P}/leaders/`, HOCKEY ? "Search any NHL player · points, 5v5 defense and goalie leaders" : "Search any player · who's best at scoring, passing, defense"],
                ["Standings", HOCKEY ? "/hockey/cup.html" : "/teams/", HOCKEY ? "Standings for all 32 teams and their Cup odds" : "Standings, rosters and title odds for all 30 teams"],
                ["Shop", "https://shop.spreadsheetsports.com/", "Tees, hoodies and hats from the channel"]];
+  // hockey only: the club-facing consulting page gets its own header link (NBA side never mentions NHL club work)
+  const CONSULT = HOCKEY ? [["Consulting", "/hockey/consulting/", "Analytics for NHL clubs"]] : [];
   // "Tools" menu, same shape for both sports: the data tools that aren't predictions (Lines lives here too).
   const TOOLS = HOCKEY ? [["/hockey/trade-simulator/", "Trade Sim", "Build any NHL trade and check it against the cap"],
                           ["/hockey/salary-cap/", "Salary Cap", "Cap space, cap hits and every contract for all 32 teams"],
@@ -119,12 +121,12 @@ const SS = (() => {
   function chrome() {
     document.body.prepend(h(`<header class="site-head">${SPORT_BAR()}<div class="wrap">
       <a class="brand" href="${HOME}"><img src="${LOGO}" alt="" width="32" height="32">Spreadsheet <b>Sports</b></a>${SPORT()}
-      <nav class="nav-lite" aria-label="Main">${NAV.filter(([t]) => t !== "Shop").map(navLink).join("")}${TOOLS.length ? drop("Tools", TOOLS, toolsOn) : ""}${NAV.filter(([t]) => t === "Shop").map(navLink).join("")}${drop("Predictions", PRED, predOn, HOCKEY ? "" : `<a href="/models/" class="drop-all"><b>All predictions →</b></a>`)}</nav>
+      <nav class="nav-lite" aria-label="Main">${NAV.filter(([t]) => t !== "Shop").map(navLink).join("")}${TOOLS.length ? drop("Tools", TOOLS, toolsOn) : ""}${NAV.filter(([t]) => t === "Shop").map(navLink).join("")}${drop("Predictions", PRED, predOn, HOCKEY ? "" : `<a href="/models/" class="drop-all"><b>All predictions →</b></a>`)}${CONSULT.map(navLink).join("")}</nav>
       <a class="yt-btn" href="${SUB}" target="_blank" rel="noopener">▶ Subscribe</a>
       <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="m-nav"><span></span><span></span><span></span></button>
     </div>
     <nav class="m-nav" id="m-nav" hidden><div class="m-sport"><span>Sport</span>${SPORT("big")}</div>
-      ${NAV.map(([t, u, d]) => `<a href="${u}"><b>${t}</b><small>${d}</small></a>`).join("")}
+      ${[...NAV, ...CONSULT].map(([t, u, d]) => `<a href="${u}"><b>${t}</b><small>${d}</small></a>`).join("")}
       ${TOOLS.length ? `<div class="m-more"><span>Tools</span>${TOOLS.map(([u, t]) => `<a href="${u}">${t}</a>`).join("")}</div>` : ""}
       <div class="m-more"><span>Predictions</span>${PRED.map(([u, t]) => `<a href="${u}">${t}</a>`).join("")}</div>
     </nav></header>`));
