@@ -1,9 +1,9 @@
 {
-"updated":"2026-12-19T10:37:04Z",
-"hash":"1af3cfc92ef14331",
+"updated":"2026-12-19T19:04:24Z",
+"hash":"443d4fe8a0b029be",
 "nhl":{
 "date":"2026-12-19",
-"games":[{"start":"2026-12-19T17:00:00Z","state":"pre","home":"NJD","away":"BOS"},{"start":"2026-12-19T18:00:00Z","state":"pre","home":"FLA","away":"CGY"},{"start":"2026-12-19T20:30:00Z","state":"pre","home":"EDM","away":"UTA"},{"start":"2026-12-20T00:00:00Z","state":"pre","home":"TOR","away":"TBL"},{"start":"2026-12-20T00:00:00Z","state":"pre","home":"WSH","away":"STL"},{"start":"2026-12-20T00:00:00Z","state":"pre","home":"CBJ","away":"LAK"},{"start":"2026-12-20T00:00:00Z","state":"pre","home":"MIN","away":"MTL"},{"start":"2026-12-20T00:00:00Z","state":"pre","home":"WPG","away":"DAL"},{"start":"2026-12-20T03:00:00Z","state":"pre","home":"VAN","away":"SJS"}],
+"games":[{"start":"2026-12-19T17:00:00Z","state":"in","home":"NJD","away":"BOS"},{"start":"2026-12-19T18:00:00Z","state":"in","home":"FLA","away":"CGY"},{"start":"2026-12-19T20:30:00Z","state":"pre","home":"EDM","away":"UTA"},{"start":"2026-12-20T00:00:00Z","state":"pre","home":"TOR","away":"TBL"},{"start":"2026-12-20T00:00:00Z","state":"pre","home":"WSH","away":"STL"},{"start":"2026-12-20T00:00:00Z","state":"pre","home":"CBJ","away":"LAK"},{"start":"2026-12-20T00:00:00Z","state":"pre","home":"MIN","away":"MTL"},{"start":"2026-12-20T00:00:00Z","state":"pre","home":"WPG","away":"DAL"},{"start":"2026-12-20T03:00:00Z","state":"pre","home":"VAN","away":"SJS"}],
 "next":null,
 "cards":733
 },
