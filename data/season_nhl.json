@@ -1,6 +1,6 @@
 {
-"updated":"2026-12-20T10:42:36Z",
-"hash":"098fa2cccb43ecff",
+"updated":"2026-12-20T15:50:15Z",
+"hash":"f55d25b286a6dad2",
 "season":"2026-27",
 "players":{
 "dmitry-orlov":{"t":"SJS","gp":39,"g":3,"a":18,"p":21,"pm":-15,"pim":12,"ppp":11,"sog":45,"sh":6.7,"toi":"17:35","hit":63,"blk":32,"fo":null},
@@ -366,7 +366,7 @@
 "brayden-point":{"t":"TBL","gp":32,"g":7,"a":19,"p":26,"pm":2,"pim":8,"ppp":8,"sog":72,"sh":9.7,"toi":"18:52","hit":5,"blk":12,"fo":51.3},
 "anthony-beauvillier":{"t":"WSH","gp":32,"g":3,"a":7,"p":10,"pm":0,"pim":4,"ppp":0,"sog":34,"sh":8.8,"toi":"12:12","hit":51,"blk":10,"fo":35.7},
 "logan-stanley":{"t":"NYI","gp":32,"g":1,"a":8,"p":9,"pm":4,"pim":40,"ppp":0,"sog":29,"sh":3.4,"toi":"20:48","hit":45,"blk":52,"fo":null},
-"jeffrey-viel":{"t":"TBL","gp":32,"g":1,"a":3,"p":4,"pm":-4,"pim":60,"ppp":0,"sog":31,"sh":3.2,"toi":"10:26","hit":106,"blk":12,"fo":16.7},
+"jeffrey-viel":{"t":"TBL","gp":32,"g":1,"a":3,"p":4,"pm":-4,"pim":60,"ppp":0,"sog":31,"sh":3.2,"toi":"10:26","hit":105,"blk":12,"fo":16.7},
 "quinn-hughes":{"t":"MIN","gp":32,"g":8,"a":33,"p":41,"pm":14,"pim":12,"ppp":16,"sog":84,"sh":9.5,"toi":"28:09","hit":7,"blk":25,"fo":null},
 "ryan-mcleod":{"t":"NYR","gp":32,"g":2,"a":6,"p":8,"pm":-6,"pim":6,"ppp":1,"sog":31,"sh":6.5,"toi":"14:47","hit":9,"blk":6,"fo":50.0},
 "rasmus-dahlin":{"t":"BUF","gp":32,"g":8,"a":22,"p":30,"pm":0,"pim":26,"ppp":11,"sog":81,"sh":9.9,"toi":"25:07","hit":37,"blk":32,"fo":null},

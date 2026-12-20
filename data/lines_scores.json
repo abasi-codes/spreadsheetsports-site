@@ -1,6 +1,6 @@
 {
-"updated":"2026-12-20T10:42:36Z",
-"hash":"f19acfcc22a52973",
+"updated":"2026-12-20T15:50:15Z",
+"hash":"b7fc921876796e6f",
 "v":1,
 "today":"2026-12-20",
 "nba":[
@@ -39,7 +39,7 @@
 {"d":"2026-12-19","id":"2026020573","start":"2026-12-20T00:00:00Z","state":"post","detail":"OFF","home":"MIN","away":"MTL","hs":3,"as":4},
 {"d":"2026-12-19","id":"2026020574","start":"2026-12-20T00:00:00Z","state":"post","detail":"OFF","home":"WPG","away":"DAL","hs":4,"as":2},
 {"d":"2026-12-19","id":"2026020575","start":"2026-12-20T03:00:00Z","state":"post","detail":"OFF","home":"VAN","away":"SJS","hs":1,"as":2},
-{"d":"2026-12-20","id":"2026020577","start":"2026-12-20T13:00:00Z","state":"pre","detail":"FUT","home":"CHI","away":"OTT","hs":0,"as":0},
+{"d":"2026-12-20","id":"2026020577","start":"2026-12-20T13:00:00Z","state":"in","detail":"CRIT","home":"CHI","away":"OTT","hs":2,"as":5},
 {"d":"2026-12-20","id":"2026020576","start":"2026-12-20T18:00:00Z","state":"pre","detail":"FUT","home":"BOS","away":"PHI","hs":0,"as":0},
 {"d":"2026-12-20","id":"2026020578","start":"2026-12-20T22:00:00Z","state":"pre","detail":"FUT","home":"DET","away":"TBL","hs":0,"as":0},
 {"d":"2026-12-20","id":"2026020580","start":"2026-12-20T22:00:00Z","state":"pre","detail":"FUT","home":"WPG","away":"DAL","hs":0,"as":0},
