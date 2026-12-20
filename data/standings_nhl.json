@@ -1,6 +1,6 @@
 {
-"updated":"2026-12-20T04:43:24Z",
-"hash":"aa0be6f92d10f640",
+"updated":"2026-12-20T10:42:36Z",
+"hash":"994643beea246013",
 "season":"2026-27",
 "date":"2026-12-19",
 "teams":[
@@ -22,9 +22,9 @@
 {"t":"BOS","name":"Boston Bruins","short":"Bruins","conf":"Eastern","div":"Atlantic","divseq":5,"confseq":7,"wc":2,"gp":35,"w":19,"l":15,"otl":1,"pts":39,"pp":0.557,"gf":120,"ga":110,"diff":10,"l10":"4-6-0","strk":"L2"},
 {"t":"BUF","name":"Buffalo Sabres","short":"Sabres","conf":"Eastern","div":"Atlantic","divseq":6,"confseq":8,"wc":3,"gp":35,"w":17,"l":13,"otl":5,"pts":39,"pp":0.557,"gf":112,"ga":116,"diff":-4,"l10":"6-3-1","strk":"W4"},
 {"t":"NYI","name":"New York Islanders","short":"Islanders","conf":"Eastern","div":"Metropolitan","divseq":3,"confseq":9,"wc":0,"gp":35,"w":16,"l":12,"otl":7,"pts":39,"pp":0.557,"gf":101,"ga":101,"diff":0,"l10":"4-4-2","strk":"W1"},
+{"t":"SJS","name":"San Jose Sharks","short":"Sharks","conf":"Western","div":"Pacific","divseq":3,"confseq":10,"wc":0,"gp":39,"w":18,"l":18,"otl":3,"pts":39,"pp":0.5,"gf":112,"ga":146,"diff":-34,"l10":"6-3-1","strk":"W4"},
 {"t":"NYR","name":"New York Rangers","short":"Rangers","conf":"Eastern","div":"Metropolitan","divseq":4,"confseq":10,"wc":4,"gp":36,"w":18,"l":16,"otl":2,"pts":38,"pp":0.528,"gf":100,"ga":113,"diff":-13,"l10":"4-5-1","strk":"L2"},
-{"t":"ANA","name":"Anaheim Ducks","short":"Ducks","conf":"Western","div":"Pacific","divseq":3,"confseq":10,"wc":0,"gp":37,"w":17,"l":17,"otl":3,"pts":37,"pp":0.5,"gf":135,"ga":137,"diff":-2,"l10":"5-3-2","strk":"L1"},
-{"t":"SJS","name":"San Jose Sharks","short":"Sharks","conf":"Western","div":"Pacific","divseq":4,"confseq":11,"wc":5,"gp":38,"w":17,"l":18,"otl":3,"pts":37,"pp":0.487,"gf":110,"ga":145,"diff":-35,"l10":"5-4-1","strk":"W3"},
+{"t":"ANA","name":"Anaheim Ducks","short":"Ducks","conf":"Western","div":"Pacific","divseq":4,"confseq":11,"wc":5,"gp":37,"w":17,"l":17,"otl":3,"pts":37,"pp":0.5,"gf":135,"ga":137,"diff":-2,"l10":"5-3-2","strk":"L1"},
 {"t":"WSH","name":"Washington Capitals","short":"Capitals","conf":"Eastern","div":"Metropolitan","divseq":5,"confseq":11,"wc":5,"gp":33,"w":18,"l":15,"otl":0,"pts":36,"pp":0.545,"gf":118,"ga":112,"diff":6,"l10":"7-3-0","strk":"L2"},
 {"t":"SEA","name":"Seattle Kraken","short":"Kraken","conf":"Western","div":"Pacific","divseq":5,"confseq":12,"wc":6,"gp":34,"w":15,"l":13,"otl":6,"pts":36,"pp":0.529,"gf":116,"ga":123,"diff":-7,"l10":"3-3-4","strk":"OT2"},
 {"t":"PHI","name":"Philadelphia Flyers","short":"Flyers","conf":"Eastern","div":"Metropolitan","divseq":6,"confseq":12,"wc":6,"gp":37,"w":14,"l":17,"otl":6,"pts":34,"pp":0.459,"gf":101,"ga":118,"diff":-17,"l10":"5-5-0","strk":"W4"},
@@ -35,6 +35,6 @@
 {"t":"TOR","name":"Toronto Maple Leafs","short":"Maple Leafs","conf":"Eastern","div":"Atlantic","divseq":7,"confseq":15,"wc":9,"gp":37,"w":12,"l":19,"otl":6,"pts":30,"pp":0.405,"gf":105,"ga":124,"diff":-19,"l10":"2-5-3","strk":"L2"},
 {"t":"DET","name":"Detroit Red Wings","short":"Red Wings","conf":"Eastern","div":"Atlantic","divseq":8,"confseq":16,"wc":10,"gp":35,"w":12,"l":18,"otl":5,"pts":29,"pp":0.414,"gf":91,"ga":111,"diff":-20,"l10":"2-6-2","strk":"L1"},
 {"t":"CHI","name":"Chicago Blackhawks","short":"Blackhawks","conf":"Western","div":"Central","divseq":8,"confseq":15,"wc":9,"gp":35,"w":13,"l":20,"otl":2,"pts":28,"pp":0.4,"gf":88,"ga":133,"diff":-45,"l10":"4-6-0","strk":"W1"},
-{"t":"VAN","name":"Vancouver Canucks","short":"Canucks","conf":"Western","div":"Pacific","divseq":8,"confseq":16,"wc":10,"gp":37,"w":7,"l":28,"otl":2,"pts":16,"pp":0.216,"gf":96,"ga":162,"diff":-66,"l10":"1-8-1","strk":"L2"}
+{"t":"VAN","name":"Vancouver Canucks","short":"Canucks","conf":"Western","div":"Pacific","divseq":8,"confseq":16,"wc":10,"gp":38,"w":7,"l":29,"otl":2,"pts":16,"pp":0.211,"gf":97,"ga":164,"diff":-67,"l10":"1-8-1","strk":"L3"}
 ]
 }
