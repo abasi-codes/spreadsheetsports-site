@@ -1,13 +1,9 @@
 {
-"updated":"2026-12-21T05:14:30Z",
-"hash":"95be3b9ce9f71749",
+"updated":"2026-12-21T14:54:01Z",
+"hash":"327c0eb6dfb25ac9",
 "v":1,
-"today":"2026-12-20",
+"today":"2026-12-21",
 "nba":[
-{"d":"2026-12-19","id":"401910145","start":"2026-12-19T23:00Z","state":"post","detail":"Final/OT","home":"CHA","away":"POR","hs":108,"as":119,"hc":"#008ca8","ac":"#e03a3e"},
-{"d":"2026-12-19","id":"401910146","start":"2026-12-20T00:00Z","state":"post","detail":"Final","home":"ATL","away":"ORL","hs":99,"as":91,"hc":"#c8102e","ac":"#0150b5"},
-{"d":"2026-12-19","id":"401910147","start":"2026-12-20T01:00Z","state":"post","detail":"Final","home":"DAL","away":"CHI","hs":128,"as":107,"hc":"#0064b1","ac":"#ce1141"},
-{"d":"2026-12-19","id":"401910148","start":"2026-12-20T02:00Z","state":"post","detail":"Final","home":"DEN","away":"LAL","hs":106,"as":114,"hc":"#0e2240","ac":"#552583"},
 {"d":"2026-12-20","id":"401910149","start":"2026-12-20T20:00Z","state":"post","detail":"Final","home":"BKN","away":"WAS","hs":105,"as":102,"hc":"#000000","ac":"#e31837"},
 {"d":"2026-12-20","id":"401910150","start":"2026-12-20T20:30Z","state":"post","detail":"Final","home":"TOR","away":"HOU","hs":108,"as":106,"hc":"#d91244","ac":"#ce0e2d"},
 {"d":"2026-12-20","id":"401910151","start":"2026-12-20T21:00Z","state":"post","detail":"Final","home":"MEM","away":"PHX","hs":96,"as":105,"hc":"#5d76a9","ac":"#29127a"},
@@ -17,7 +13,7 @@
 {"d":"2026-12-20","id":"401910155","start":"2026-12-21T00:00Z","state":"post","detail":"Final","home":"NOP","away":"SAS","hs":96,"as":109,"hc":"#0a2240","ac":"#000000"},
 {"d":"2026-12-20","id":"401910156","start":"2026-12-21T01:00Z","state":"post","detail":"Final","home":"BOS","away":"DET","hs":118,"as":115,"hc":"#008348","ac":"#1d428a"},
 {"d":"2026-12-20","id":"401910157","start":"2026-12-21T01:00Z","state":"post","detail":"Final","home":"MIL","away":"GSW","hs":101,"as":116,"hc":"#00471b","ac":"#fdb927"},
-{"d":"2026-12-20","id":"401910158","start":"2026-12-21T03:00Z","state":"in","detail":"3:18 - 4th","home":"LAC","away":"IND","hs":114,"as":119,"hc":"#12173f","ac":"#0c2340"},
+{"d":"2026-12-20","id":"401910158","start":"2026-12-21T03:00Z","state":"post","detail":"Final","home":"LAC","away":"IND","hs":124,"as":132,"hc":"#12173f","ac":"#0c2340"},
 {"d":"2026-12-21","id":"401910159","start":"2026-12-22T00:00Z","state":"pre","detail":"12/21 - 7:00 PM EST","home":"CHA","away":"PHI","hs":0,"as":0,"hc":"#008ca8","ac":"#1d428a"},
 {"d":"2026-12-21","id":"401910160","start":"2026-12-22T00:00Z","state":"pre","detail":"12/21 - 7:00 PM EST","home":"CLE","away":"NYK","hs":0,"as":0,"hc":"#860038","ac":"#1d428a"},
 {"d":"2026-12-21","id":"401910161","start":"2026-12-22T00:00Z","state":"pre","detail":"12/21 - 7:00 PM EST","home":"ORL","away":"SAC","hs":0,"as":0,"hc":"#0150b5","ac":"#5a2d81"},
@@ -27,18 +23,12 @@
 {"d":"2026-12-21","id":"401910165","start":"2026-12-22T01:00Z","state":"pre","detail":"12/21 - 8:00 PM EST","home":"NOP","away":"MEM","hs":0,"as":0,"hc":"#0a2240","ac":"#5d76a9"},
 {"d":"2026-12-21","id":"401910166","start":"2026-12-22T01:00Z","state":"pre","detail":"12/21 - 8:00 PM EST","home":"SAS","away":"MIL","hs":0,"as":0,"hc":"#000000","ac":"#00471b"},
 {"d":"2026-12-21","id":"401910167","start":"2026-12-22T03:00Z","state":"pre","detail":"12/21 - 10:00 PM EST","home":"LAL","away":"IND","hs":0,"as":0,"hc":"#552583","ac":"#0c2340"},
-{"d":"2026-12-21","id":"401910168","start":"2026-12-22T03:30Z","state":"pre","detail":"12/21 - 10:30 PM EST","home":"LAC","away":"DEN","hs":0,"as":0,"hc":"#12173f","ac":"#0e2240"}
+{"d":"2026-12-21","id":"401910168","start":"2026-12-22T03:30Z","state":"pre","detail":"12/21 - 10:30 PM EST","home":"LAC","away":"DEN","hs":0,"as":0,"hc":"#12173f","ac":"#0e2240"},
+{"d":"2026-12-22","id":"401910169","start":"2026-12-23T00:00Z","state":"pre","detail":"12/22 - 7:00 PM EST","home":"WAS","away":"TOR","hs":0,"as":0,"hc":"#e31837","ac":"#d91244"},
+{"d":"2026-12-22","id":"401910170","start":"2026-12-23T01:00Z","state":"pre","detail":"12/22 - 8:00 PM EST","home":"OKC","away":"DET","hs":0,"as":0,"hc":"#007ac1","ac":"#1d428a"},
+{"d":"2026-12-22","id":"401910171","start":"2026-12-23T03:30Z","state":"pre","detail":"12/22 - 10:30 PM EST","home":"GSW","away":"DAL","hs":0,"as":0,"hc":"#fdb927","ac":"#0064b1"}
 ],
 "nhl":[
-{"d":"2026-12-19","id":"2026020567","start":"2026-12-19T17:00:00Z","state":"post","detail":"OFF","home":"NJD","away":"BOS","hs":5,"as":2},
-{"d":"2026-12-19","id":"2026020568","start":"2026-12-19T18:00:00Z","state":"post","detail":"OFF","home":"FLA","away":"CGY","hs":4,"as":1},
-{"d":"2026-12-19","id":"2026020569","start":"2026-12-19T20:30:00Z","state":"post","detail":"OFF","home":"EDM","away":"UTA","hs":3,"as":2},
-{"d":"2026-12-19","id":"2026020570","start":"2026-12-20T00:00:00Z","state":"post","detail":"OFF","home":"TOR","away":"TBL","hs":1,"as":5},
-{"d":"2026-12-19","id":"2026020571","start":"2026-12-20T00:00:00Z","state":"post","detail":"OFF","home":"WSH","away":"STL","hs":2,"as":5},
-{"d":"2026-12-19","id":"2026020572","start":"2026-12-20T00:00:00Z","state":"post","detail":"OFF","home":"CBJ","away":"LAK","hs":6,"as":5},
-{"d":"2026-12-19","id":"2026020573","start":"2026-12-20T00:00:00Z","state":"post","detail":"OFF","home":"MIN","away":"MTL","hs":3,"as":4},
-{"d":"2026-12-19","id":"2026020574","start":"2026-12-20T00:00:00Z","state":"post","detail":"OFF","home":"WPG","away":"DAL","hs":4,"as":2},
-{"d":"2026-12-19","id":"2026020575","start":"2026-12-20T03:00:00Z","state":"post","detail":"OFF","home":"VAN","away":"SJS","hs":1,"as":2},
 {"d":"2026-12-20","id":"2026020577","start":"2026-12-20T13:00:00Z","state":"post","detail":"OFF","home":"CHI","away":"OTT","hs":2,"as":5},
 {"d":"2026-12-20","id":"2026020576","start":"2026-12-20T18:00:00Z","state":"post","detail":"OFF","home":"BOS","away":"PHI","hs":1,"as":4},
 {"d":"2026-12-20","id":"2026020578","start":"2026-12-20T22:00:00Z","state":"post","detail":"OFF","home":"DET","away":"TBL","hs":4,"as":1},
@@ -52,6 +42,17 @@
 {"d":"2026-12-21","id":"2026020586","start":"2026-12-22T00:00:00Z","state":"pre","detail":"FUT","home":"FLA","away":"STL","hs":0,"as":0},
 {"d":"2026-12-21","id":"2026020587","start":"2026-12-22T00:00:00Z","state":"pre","detail":"FUT","home":"PHI","away":"CBJ","hs":0,"as":0},
 {"d":"2026-12-21","id":"2026020588","start":"2026-12-22T02:00:00Z","state":"pre","detail":"FUT","home":"VAN","away":"UTA","hs":0,"as":0},
-{"d":"2026-12-21","id":"2026020589","start":"2026-12-22T03:00:00Z","state":"pre","detail":"FUT","home":"VGK","away":"CAR","hs":0,"as":0}
+{"d":"2026-12-21","id":"2026020589","start":"2026-12-22T03:00:00Z","state":"pre","detail":"FUT","home":"VGK","away":"CAR","hs":0,"as":0},
+{"d":"2026-12-22","id":"2026020590","start":"2026-12-23T00:00:00Z","state":"pre","detail":"FUT","home":"TBL","away":"STL","hs":0,"as":0},
+{"d":"2026-12-22","id":"2026020591","start":"2026-12-23T00:00:00Z","state":"pre","detail":"FUT","home":"NYI","away":"BOS","hs":0,"as":0},
+{"d":"2026-12-22","id":"2026020592","start":"2026-12-23T00:00:00Z","state":"pre","detail":"FUT","home":"NYR","away":"NJD","hs":0,"as":0},
+{"d":"2026-12-22","id":"2026020593","start":"2026-12-23T00:00:00Z","state":"pre","detail":"FUT","home":"PIT","away":"BUF","hs":0,"as":0},
+{"d":"2026-12-22","id":"2026020594","start":"2026-12-23T00:00:00Z","state":"pre","detail":"FUT","home":"CBJ","away":"MTL","hs":0,"as":0},
+{"d":"2026-12-22","id":"2026020595","start":"2026-12-23T00:00:00Z","state":"pre","detail":"FUT","home":"DET","away":"TOR","hs":0,"as":0},
+{"d":"2026-12-22","id":"2026020596","start":"2026-12-23T01:00:00Z","state":"pre","detail":"FUT","home":"NSH","away":"WPG","hs":0,"as":0},
+{"d":"2026-12-22","id":"2026020597","start":"2026-12-23T01:00:00Z","state":"pre","detail":"FUT","home":"DAL","away":"CGY","hs":0,"as":0},
+{"d":"2026-12-22","id":"2026020598","start":"2026-12-23T01:00:00Z","state":"pre","detail":"FUT","home":"MIN","away":"LAK","hs":0,"as":0},
+{"d":"2026-12-22","id":"2026020600","start":"2026-12-23T02:30:00Z","state":"pre","detail":"FUT","home":"ANA","away":"VGK","hs":0,"as":0},
+{"d":"2026-12-22","id":"2026020599","start":"2026-12-23T02:40:00Z","state":"pre","detail":"FUT","home":"SEA","away":"SJS","hs":0,"as":0}
 ]
 }
