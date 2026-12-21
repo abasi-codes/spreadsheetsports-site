@@ -1,5 +1,24 @@
 [
  {
+  "id": "Z-i8hesaZFQ",
+  "title": "Cooper Flagg Just Tied LeBron's Record. In 12 Fewer Games.",
+  "kind": "Deep Dive",
+  "date": "2026-12-21",
+  "publishAt": "2026-12-21T01:00:10Z",
+  "blurb": "On December 19, 2026, Cooper Flagg scored 48 points, then took himself out with 5 minutes left, 2 points away from his 2nd 50-point game.",
+  "auto": true
+ },
+ {
+  "id": "I_s35t2tJrw",
+  "title": "How Antti Niemi Went From Undrafted to Stanley Cup Champion",
+  "kind": "Deep Dive",
+  "sport": "hockey",
+  "date": "2026-12-21",
+  "publishAt": "2026-12-21T00:18:03Z",
+  "blurb": "Antti Niemi, the first goalie from Finland to ever win the Stanley Cup, died on December 19, 2026, at 43. No NHL team ever drafted him.",
+  "auto": true
+ },
+ {
   "id": "qwxyZpEcsg0",
   "title": "I Built a Model to Find the Hardest-Working Player in the NBA",
   "kind": "Model",
