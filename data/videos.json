@@ -1,5 +1,24 @@
 [
  {
+  "id": "gk6X2ViDaiU",
+  "title": "I Built a Model to Find What Would Happen if Derrick Rose Never Got Injured",
+  "kind": "Model",
+  "date": "2026-12-22",
+  "publishAt": "2026-12-22T03:12:18Z",
+  "blurb": "Derrick Rose was named MVP on May 3, 2011, at 22 years old, the youngest MVP the NBA has ever had.",
+  "auto": true
+ },
+ {
+  "id": "eDFmFG2m0uo",
+  "title": "McDavid Changed His Game. Now He's Scoring Like Gretzky and Lemieux.",
+  "kind": "Deep Dive",
+  "sport": "hockey",
+  "date": "2026-12-22",
+  "publishAt": "2026-12-22T00:16:18Z",
+  "blurb": "Connor McDavid has 82 points through 39 games. Nobody has done that since January 1996, when Mario Lemieux and Jaromir Jagr did it on the same team.",
+  "auto": true
+ },
+ {
   "id": "Z-i8hesaZFQ",
   "title": "Cooper Flagg Just Tied LeBron's Record. In 12 Fewer Games.",
   "kind": "Deep Dive",
@@ -29,7 +48,7 @@
  },
  {
   "id": "icANZ6wBNGA",
-  "title": "I Built a Model to Find the Most Consistent Player in the NHL",
+  "title": "Who is REALLY the Most Consistent Player in the NHL?",
   "kind": "Model",
   "sport": "hockey",
   "date": "2026-12-19",

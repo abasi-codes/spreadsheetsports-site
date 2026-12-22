@@ -1,11 +1,11 @@
 {
-"updated":"2026-12-22T06:30:56Z",
-"hash":"bc446c01acdd345e",
+"updated":"2026-12-22T14:53:59Z",
+"hash":"8a385e6cd96abfe8",
 "season":"2026-27",
 "players":{
 "dmitry-orlov":{"t":"SJS","gp":39,"g":3,"a":18,"p":21,"pm":-15,"pim":12,"ppp":11,"sog":45,"sh":6.7,"toi":"17:35","hit":63,"blk":32,"fo":null},
 "anders-lee":{"t":"UTA","gp":39,"g":7,"a":13,"p":20,"pm":-3,"pim":14,"ppp":1,"sog":75,"sh":9.3,"toi":"14:06","hit":41,"blk":15,"fo":41.7},
-"vincent-trocheck":{"t":"UTA","gp":39,"g":10,"a":12,"p":22,"pm":2,"pim":19,"ppp":3,"sog":76,"sh":13.2,"toi":"18:48","hit":106,"blk":24,"fo":60.3},
+"vincent-trocheck":{"t":"UTA","gp":39,"g":10,"a":12,"p":22,"pm":2,"pim":19,"ppp":3,"sog":76,"sh":13.2,"toi":"18:48","hit":106,"blk":24,"fo":60.4},
 "sean-couturier":{"t":"PHI","gp":39,"g":3,"a":10,"p":13,"pm":-1,"pim":8,"ppp":1,"sog":48,"sh":6.2,"toi":"16:01","hit":44,"blk":15,"fo":59.5},
 "connor-murphy":{"t":"EDM","gp":39,"g":0,"a":4,"p":4,"pm":-2,"pim":39,"ppp":0,"sog":42,"sh":0.0,"toi":"20:53","hit":44,"blk":91,"fo":null},
 "mackenzie-weegar":{"t":"UTA","gp":39,"g":2,"a":10,"p":12,"pm":3,"pim":32,"ppp":0,"sog":66,"sh":3.0,"toi":"21:54","hit":106,"blk":86,"fo":null},
@@ -133,7 +133,7 @@
 "alex-newhook":{"t":"MTL","gp":37,"g":8,"a":9,"p":17,"pm":-2,"pim":16,"ppp":2,"sog":44,"sh":18.2,"toi":"16:24","hit":42,"blk":29,"fo":50.7},
 "arseny-gritsyuk":{"t":"NJD","gp":37,"g":15,"a":20,"p":35,"pm":22,"pim":4,"ppp":7,"sog":89,"sh":16.9,"toi":"15:46","hit":37,"blk":20,"fo":44.4},
 "tye-kartye":{"t":"NYR","gp":37,"g":10,"a":8,"p":18,"pm":-10,"pim":29,"ppp":2,"sog":73,"sh":13.7,"toi":"17:18","hit":89,"blk":14,"fo":45.5},
-"marco-rossi":{"t":"VAN","gp":37,"g":9,"a":11,"p":20,"pm":-15,"pim":18,"ppp":7,"sog":64,"sh":14.1,"toi":"16:52","hit":42,"blk":12,"fo":52.5},
+"marco-rossi":{"t":"VAN","gp":37,"g":9,"a":11,"p":20,"pm":-15,"pim":18,"ppp":7,"sog":64,"sh":14.1,"toi":"16:52","hit":42,"blk":12,"fo":52.3},
 "tyler-kleven":{"t":"OTT","gp":37,"g":3,"a":10,"p":13,"pm":12,"pim":23,"ppp":0,"sog":40,"sh":7.5,"toi":"17:49","hit":60,"blk":62,"fo":null},
 "alexis-lafreniere":{"t":"NYR","gp":37,"g":16,"a":21,"p":37,"pm":-3,"pim":34,"ppp":13,"sog":86,"sh":18.6,"toi":"18:43","hit":42,"blk":22,"fo":31.6},
 "will-cuylle":{"t":"NYR","gp":37,"g":13,"a":9,"p":22,"pm":-5,"pim":42,"ppp":3,"sog":87,"sh":14.9,"toi":"17:02","hit":144,"blk":16,"fo":46.4},
