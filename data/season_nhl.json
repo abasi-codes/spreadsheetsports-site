@@ -1,6 +1,6 @@
 {
-"updated":"2026-12-23T13:33:31Z",
-"hash":"0225d7f59b35f581",
+"updated":"2026-12-23T20:35:43Z",
+"hash":"393efd9a644d488c",
 "season":"2026-27",
 "players":{
 "dmitry-orlov":{"t":"SJS","gp":40,"g":3,"a":20,"p":23,"pm":-16,"pim":12,"ppp":13,"sog":46,"sh":6.5,"toi":"17:32","hit":63,"blk":33,"fo":null},
@@ -248,7 +248,7 @@
 "brandon-carlo":{"t":"STL","gp":36,"g":2,"a":5,"p":7,"pm":-2,"pim":37,"ppp":0,"sog":27,"sh":7.4,"toi":"17:48","hit":51,"blk":38,"fo":null},
 "roope-hintz":{"t":"DAL","gp":36,"g":10,"a":19,"p":29,"pm":4,"pim":27,"ppp":8,"sog":63,"sh":15.9,"toi":"16:26","hit":55,"blk":11,"fo":52.6},
 "jack-roslovic":{"t":"TOR","gp":36,"g":12,"a":15,"p":27,"pm":-2,"pim":12,"ppp":2,"sog":84,"sh":14.3,"toi":"17:17","hit":24,"blk":13,"fo":45.3},
-"zach-werenski":{"t":"CBJ","gp":36,"g":9,"a":24,"p":33,"pm":17,"pim":8,"ppp":7,"sog":119,"sh":7.6,"toi":"27:26","hit":16,"blk":65,"fo":null},
+"zach-werenski":{"t":"CBJ","gp":36,"g":9,"a":25,"p":34,"pm":17,"pim":8,"ppp":7,"sog":119,"sh":7.6,"toi":"27:26","hit":16,"blk":65,"fo":null},
 "mitch-marner":{"t":"VGK","gp":36,"g":9,"a":35,"p":44,"pm":-1,"pim":20,"ppp":22,"sog":91,"sh":9.9,"toi":"21:01","hit":17,"blk":21,"fo":40.0},
 "evan-rodrigues":{"t":"NJD","gp":36,"g":8,"a":7,"p":15,"pm":-8,"pim":14,"ppp":2,"sog":52,"sh":15.4,"toi":"15:31","hit":44,"blk":11,"fo":46.2},
 "noel-acciari":{"t":"PHI","gp":36,"g":3,"a":3,"p":6,"pm":-3,"pim":12,"ppp":0,"sog":33,"sh":9.1,"toi":"13:13","hit":70,"blk":30,"fo":53.8},

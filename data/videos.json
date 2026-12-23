@@ -1,5 +1,15 @@
 [
  {
+  "id": "ukhyzv2FwwU",
+  "title": "I Built a Model to Find the Luckiest Team in NHL History",
+  "kind": "Model",
+  "sport": "hockey",
+  "date": "2026-12-23",
+  "publishAt": "2026-12-23T18:42:48Z",
+  "blurb": "Montreal has won 22 Stanley Cups since 1927, twice as many as anybody else.",
+  "auto": true
+ },
+ {
   "id": "G2qnlM8WtJI",
   "title": "KD Went to War With Nike. LeBron Now Has a $1 Billion Decision.",
   "kind": "Deep Dive",
