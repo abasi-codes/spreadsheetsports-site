@@ -1,6 +1,6 @@
 {
-"updated":"2026-12-24T01:21:55Z",
-"hash":"3cbcec1e046c19cb",
+"updated":"2026-12-24T05:50:51Z",
+"hash":"7b19822ea4ea73ec",
 "nhl":{
 "date":"2026-12-23",
 "games":[],
@@ -9,8 +9,8 @@
 },
 "nba":{
 "date":"2026-12-23",
-"games":[{"start":"2026-12-24T00:00Z","state":"in","home":"ATL","away":"DET"},{"start":"2026-12-24T00:00Z","state":"in","home":"ORL","away":"CHA"},{"start":"2026-12-24T00:00Z","state":"in","home":"WAS","away":"CLE"},{"start":"2026-12-24T00:30Z","state":"in","home":"BOS","away":"POR"},{"start":"2026-12-24T00:30Z","state":"in","home":"BKN","away":"SAS"},{"start":"2026-12-24T00:30Z","state":"in","home":"MIA","away":"CHI"},{"start":"2026-12-24T00:30Z","state":"in","home":"NYK","away":"UTA"},{"start":"2026-12-24T00:30Z","state":"in","home":"PHI","away":"HOU"},{"start":"2026-12-24T01:00Z","state":"in","home":"MEM","away":"TOR"},{"start":"2026-12-24T01:00Z","state":"in","home":"MIL","away":"MIN"},{"start":"2026-12-24T01:00Z","state":"in","home":"NOP","away":"OKC"},{"start":"2026-12-24T02:00Z","state":"pre","home":"PHX","away":"IND"},{"start":"2026-12-24T03:00Z","state":"pre","home":"LAL","away":"DEN"},{"start":"2026-12-24T03:00Z","state":"pre","home":"SAC","away":"DAL"},{"start":"2026-12-24T03:30Z","state":"pre","home":"LAC","away":"GSW"}],
+"games":[{"start":"2026-12-24T00:00Z","state":"post","home":"ATL","away":"DET"},{"start":"2026-12-24T00:00Z","state":"post","home":"ORL","away":"CHA"},{"start":"2026-12-24T00:00Z","state":"post","home":"WAS","away":"CLE"},{"start":"2026-12-24T00:30Z","state":"post","home":"BOS","away":"POR"},{"start":"2026-12-24T00:30Z","state":"post","home":"BKN","away":"SAS"},{"start":"2026-12-24T00:30Z","state":"post","home":"MIA","away":"CHI"},{"start":"2026-12-24T00:30Z","state":"post","home":"NYK","away":"UTA"},{"start":"2026-12-24T00:30Z","state":"post","home":"PHI","away":"HOU"},{"start":"2026-12-24T01:00Z","state":"post","home":"MEM","away":"TOR"},{"start":"2026-12-24T01:00Z","state":"post","home":"MIL","away":"MIN"},{"start":"2026-12-24T01:00Z","state":"post","home":"NOP","away":"OKC"},{"start":"2026-12-24T02:00Z","state":"post","home":"PHX","away":"IND"},{"start":"2026-12-24T03:00Z","state":"post","home":"LAL","away":"DEN"},{"start":"2026-12-24T03:00Z","state":"post","home":"SAC","away":"DAL"},{"start":"2026-12-24T03:30Z","state":"in","home":"LAC","away":"GSW"}],
 "next":null,
-"cards":1877
+"cards":1871
 }
 }
