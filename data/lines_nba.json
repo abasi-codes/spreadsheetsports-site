@@ -1,13 +1,13 @@
 {
-"updated":"2026-12-25T13:30:23Z",
-"hash":"2168325179d8e285",
+"updated":"2026-12-25T17:23:34Z",
+"hash":"8f54a837bde08e89",
 "v":1,
 "sport":"nba",
 "slate_date":"2026-12-25",
 "sample":"Last two seasons (2025-26 and 2026-27), regular season, play-in and playoffs.",
 "prices":null,
 "games":[
-{"id":"401909097","start":"2026-12-25T17:00Z","state":"pre","detail":"12/25 - 12:00 PM EST","home":"NYK","away":"SAS","hs":0,"as":0},
+{"id":"401909097","start":"2026-12-25T17:00Z","state":"in","detail":"5:57 - 1st","home":"NYK","away":"SAS","hs":12,"as":8},
 {"id":"401909098","start":"2026-12-25T19:30Z","state":"pre","detail":"12/25 - 2:30 PM EST","home":"BOS","away":"MIA","hs":0,"as":0},
 {"id":"401909099","start":"2026-12-25T22:00Z","state":"pre","detail":"12/25 - 5:00 PM EST","home":"LAL","away":"PHI","hs":0,"as":0},
 {"id":"401909100","start":"2026-12-26T01:00Z","state":"pre","detail":"12/25 - 8:00 PM EST","home":"MIN","away":"OKC","hs":0,"as":0},
