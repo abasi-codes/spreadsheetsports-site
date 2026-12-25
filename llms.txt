@@ -101,6 +101,7 @@
 
 ## NHL hardest-working player model
 
+- [Laziest team in the NBA](https://spreadsheetsports.com/models/laziest-team.html): companion page for the video "I Built a Model to Find the Laziest Team in the NBA" (https://youtu.be/LVl7ftSFnMI). All 30 teams ranked by effort gap (movement and hustle v what their situation predicts), NBA.com tracking through Dec 22, 2026. #1 Sacramento Kings.
 - [Hardest-working player in the NHL](https://spreadsheetsports.com/hockey/hardest-working.html): companion page for the video "I Built a Model to Find the Hardest-Working Player in the NHL" (https://youtu.be/cNz_Y6YmTbE). All 349 qualifying NHL forwards ranked by effort gap: how much more (or less) each skates than his age, ice time, shift length, power-play and penalty-kill time, offensive-zone time and team predict, from NHL EDGE skating tracking (distance per 60, sprint bursts over 18/20/22 mph, top speed), 2023-24 to 2025-26 weighted 20/30/50 by games played, injury seasons at half weight, plus 2026-27 so far (through Dec 11, 2026). Answer: Ryan McLeod (+3.268, traded Buffalo → New York Rangers on Dec 10, 2026), by a hair over Connor McDavid (+3.266); McLeod came out ahead in 59% of 5,000 resamples and won 7 of 11 rule variants. Forwards only; the model measures skating, not scoring or defensive quality. The other end of the same model: https://spreadsheetsports.com/hockey/laziest.html
 
 ## NHL power rankings model

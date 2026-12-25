@@ -1,5 +1,15 @@
 [
  {
+  "id": "LVl7ftSFnMI",
+  "title": "I Built a Model to Find the Laziest Team in the NBA",
+  "kind": "Model",
+  "date": "2026-12-24",
+  "publishAt": "2026-12-25T03:34:00Z",
+  "blurb": "Nobody in the NBA runs less than the Rockets. Then the model gave every team a fair shot.",
+  "auto": true,
+  "page": "/models/laziest-team.html"
+ },
+ {
   "id": "ukhyzv2FwwU",
   "title": "I Built a Model to Find the Luckiest Team in NHL History",
   "kind": "Model",
