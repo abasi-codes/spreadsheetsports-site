@@ -1,6 +1,6 @@
 {
-"updated":"2026-12-26T01:04:20Z",
-"hash":"7033b66c03403a64",
+"updated":"2026-12-26T05:39:25Z",
+"hash":"6c09d49e9d3cdba2",
 "nhl":{
 "date":"2026-12-25",
 "games":[],
@@ -9,7 +9,7 @@
 },
 "nba":{
 "date":"2026-12-25",
-"games":[{"start":"2026-12-25T17:00Z","state":"post","home":"NYK","away":"SAS"},{"start":"2026-12-25T19:30Z","state":"post","home":"BOS","away":"MIA"},{"start":"2026-12-25T22:00Z","state":"post","home":"LAL","away":"PHI"},{"start":"2026-12-26T01:00Z","state":"pre","home":"MIN","away":"OKC"},{"start":"2026-12-26T03:30Z","state":"pre","home":"GSW","away":"DEN"}],
+"games":[{"start":"2026-12-25T17:00Z","state":"post","home":"NYK","away":"SAS"},{"start":"2026-12-25T19:30Z","state":"post","home":"BOS","away":"MIA"},{"start":"2026-12-25T22:00Z","state":"post","home":"LAL","away":"PHI"},{"start":"2026-12-26T01:00Z","state":"post","home":"MIN","away":"OKC"},{"start":"2026-12-26T03:30Z","state":"in","home":"GSW","away":"DEN"}],
 "next":null,
 "cards":575
 }
