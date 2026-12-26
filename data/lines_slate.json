@@ -1,6 +1,6 @@
 {
-"updated":"2026-12-26T12:49:28Z",
-"hash":"e7c32f1a6a0be9cd",
+"updated":"2026-12-26T19:23:13Z",
+"hash":"46a914893134cbb7",
 "nhl":{
 "date":"2026-12-26",
 "games":[{"start":"2026-12-26T23:00:00Z","state":"pre","home":"FLA","away":"TBL"},{"start":"2026-12-27T00:00:00Z","state":"pre","home":"BOS","away":"NYI"},{"start":"2026-12-27T00:00:00Z","state":"pre","home":"BUF","away":"NJD"},{"start":"2026-12-27T00:00:00Z","state":"pre","home":"MTL","away":"TOR"},{"start":"2026-12-27T00:00:00Z","state":"pre","home":"CAR","away":"PIT"},{"start":"2026-12-27T00:00:00Z","state":"pre","home":"NSH","away":"DET"},{"start":"2026-12-27T00:00:00Z","state":"pre","home":"MIN","away":"WPG"},{"start":"2026-12-27T01:00:00Z","state":"pre","home":"WSH","away":"CBJ"},{"start":"2026-12-27T03:00:00Z","state":"pre","home":"CGY","away":"VAN"},{"start":"2026-12-27T03:00:00Z","state":"pre","home":"LAK","away":"UTA"},{"start":"2026-12-27T03:00:00Z","state":"pre","home":"SJS","away":"VGK"}],
@@ -9,8 +9,8 @@
 },
 "nba":{
 "date":"2026-12-26",
-"games":[{"start":"2026-12-26T18:00Z","state":"pre","home":"WAS","away":"POR"},{"start":"2026-12-26T20:30Z","state":"pre","home":"ATL","away":"CHA"},{"start":"2026-12-26T22:00Z","state":"pre","home":"UTA","away":"IND"},{"start":"2026-12-26T23:00Z","state":"pre","home":"BKN","away":"NOP"},{"start":"2026-12-27T00:00Z","state":"pre","home":"ORL","away":"TOR"},{"start":"2026-12-27T01:00Z","state":"pre","home":"CHI","away":"DET"},{"start":"2026-12-27T01:00Z","state":"pre","home":"DAL","away":"PHX"},{"start":"2026-12-27T03:30Z","state":"pre","home":"LAC","away":"MEM"}],
+"games":[{"start":"2026-12-26T18:00Z","state":"in","home":"WAS","away":"POR"},{"start":"2026-12-26T20:30Z","state":"pre","home":"ATL","away":"CHA"},{"start":"2026-12-26T22:00Z","state":"pre","home":"UTA","away":"IND"},{"start":"2026-12-26T23:00Z","state":"pre","home":"BKN","away":"NOP"},{"start":"2026-12-27T00:00Z","state":"pre","home":"ORL","away":"TOR"},{"start":"2026-12-27T01:00Z","state":"pre","home":"CHI","away":"DET"},{"start":"2026-12-27T01:00Z","state":"pre","home":"DAL","away":"PHX"},{"start":"2026-12-27T03:30Z","state":"pre","home":"LAC","away":"MEM"}],
 "next":null,
-"cards":1016
+"cards":978
 }
 }
