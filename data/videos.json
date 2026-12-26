@@ -1,5 +1,15 @@
 [
  {
+  "id": "j4vTk5UKqag",
+  "title": "In-Depth World Juniors Prediction. Ranking Every Line & Player.",
+  "kind": "Deep Dive",
+  "sport": "hockey",
+  "date": "2026-12-26",
+  "publishAt": "2026-12-26T02:54:56Z",
+  "blurb": "I rated every player at the 2027 World Juniors, put every line side by side, and built a model to predict who wins gold.",
+  "auto": true
+ },
+ {
   "id": "LVl7ftSFnMI",
   "title": "I Built a Model to Rank the Laziest Teams in the NBA",
   "kind": "Model",
