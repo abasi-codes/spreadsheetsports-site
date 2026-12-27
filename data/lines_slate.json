@@ -1,6 +1,6 @@
 {
-"updated":"2026-12-27T12:59:30Z",
-"hash":"12d919547ae8a78a",
+"updated":"2026-12-27T17:05:45Z",
+"hash":"ba8987eecef650a7",
 "nhl":{
 "date":"2026-12-27",
 "games":[{"start":"2026-12-27T20:00:00Z","state":"pre","home":"CHI","away":"PHI"},{"start":"2026-12-27T22:00:00Z","state":"pre","home":"STL","away":"NYR"},{"start":"2026-12-27T23:00:00Z","state":"pre","home":"CBJ","away":"EDM"},{"start":"2026-12-28T00:00:00Z","state":"pre","home":"MTL","away":"DAL"},{"start":"2026-12-28T00:00:00Z","state":"pre","home":"NJD","away":"BOS"},{"start":"2026-12-28T00:00:00Z","state":"pre","home":"NYI","away":"OTT"},{"start":"2026-12-28T01:00:00Z","state":"pre","home":"ANA","away":"COL"}],
@@ -11,6 +11,6 @@
 "date":"2026-12-27",
 "games":[{"start":"2026-12-27T20:30Z","state":"pre","home":"HOU","away":"OKC"},{"start":"2026-12-27T23:00Z","state":"pre","home":"CLE","away":"WAS"},{"start":"2026-12-27T23:00Z","state":"pre","home":"MIA","away":"CHA"},{"start":"2026-12-27T23:00Z","state":"pre","home":"NYK","away":"BKN"},{"start":"2026-12-27T23:00Z","state":"pre","home":"ORL","away":"MIL"},{"start":"2026-12-27T23:00Z","state":"pre","home":"SAC","away":"UTA"},{"start":"2026-12-28T00:00Z","state":"pre","home":"DET","away":"POR"},{"start":"2026-12-28T00:00Z","state":"pre","home":"SAS","away":"ATL"},{"start":"2026-12-28T01:00Z","state":"pre","home":"DEN","away":"IND"},{"start":"2026-12-28T01:30Z","state":"pre","home":"GSW","away":"MIN"},{"start":"2026-12-28T02:00Z","state":"pre","home":"LAC","away":"PHI"},{"start":"2026-12-28T02:00Z","state":"pre","home":"LAL","away":"MEM"}],
 "next":null,
-"cards":1480
+"cards":1479
 }
 }
