@@ -1,6 +1,6 @@
 {
-"updated":"2026-12-28T05:56:54Z",
-"hash":"1f45443f05dcd093",
+"updated":"2026-12-28T16:14:59Z",
+"hash":"7d9319fb652254a0",
 "season":"2026-27",
 "players":{
 "dmitry-orlov":{"t":"SJS","gp":41,"g":3,"a":20,"p":23,"pm":-16,"pim":12,"ppp":13,"sog":46,"sh":6.5,"toi":"17:29","hit":65,"blk":33,"fo":null},
@@ -463,7 +463,7 @@
 "kailer-yamamoto":{"t":"UTA","gp":29,"g":3,"a":11,"p":14,"pm":2,"pim":10,"ppp":4,"sog":43,"sh":7.0,"toi":"15:21","hit":42,"blk":14,"fo":29.4},
 "michael-rasmussen":{"t":"DET","gp":29,"g":1,"a":3,"p":4,"pm":-11,"pim":2,"ppp":1,"sog":42,"sh":2.4,"toi":"13:52","hit":44,"blk":22,"fo":48.0},
 "owen-tippett":{"t":"PHI","gp":29,"g":7,"a":5,"p":12,"pm":-7,"pim":11,"ppp":4,"sog":68,"sh":10.3,"toi":"15:06","hit":54,"blk":15,"fo":50.0},
-"joel-kiviranta":{"t":"DAL","gp":29,"g":4,"a":1,"p":5,"pm":1,"pim":5,"ppp":0,"sog":26,"sh":15.4,"toi":"11:31","hit":60,"blk":10,"fo":23.1},
+"joel-kiviranta":{"t":"DAL","gp":29,"g":4,"a":1,"p":5,"pm":1,"pim":5,"ppp":0,"sog":26,"sh":15.4,"toi":"11:31","hit":61,"blk":10,"fo":23.1},
 "luca-del-bel-belluz":{"t":"CBJ","gp":29,"g":7,"a":8,"p":15,"pm":5,"pim":0,"ppp":2,"sog":23,"sh":30.4,"toi":"12:41","hit":21,"blk":18,"fo":42.3},
 "aleksanteri-kaskimaki":{"t":"STL","gp":29,"g":4,"a":7,"p":11,"pm":10,"pim":6,"ppp":0,"sog":39,"sh":10.3,"toi":"13:52","hit":25,"blk":27,"fo":40.0},
 "zeev-buium":{"t":"VAN","gp":29,"g":3,"a":7,"p":10,"pm":-9,"pim":8,"ppp":0,"sog":26,"sh":11.5,"toi":"22:09","hit":9,"blk":28,"fo":null},
