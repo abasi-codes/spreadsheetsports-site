@@ -1,9 +1,9 @@
 {
-"updated":"2026-12-28T16:14:59Z",
-"hash":"ff143942df842f34",
+"updated":"2026-12-28T21:07:13Z",
+"hash":"b404274df2d53613",
 "nhl":{
 "date":"2026-12-28",
-"games":[{"start":"2026-12-28T19:00:00Z","state":"pre","home":"MIN","away":"VGK"},{"start":"2026-12-29T00:00:00Z","state":"pre","home":"BUF","away":"DET"},{"start":"2026-12-29T00:00:00Z","state":"pre","home":"FLA","away":"NSH"},{"start":"2026-12-29T00:00:00Z","state":"pre","home":"WSH","away":"EDM"},{"start":"2026-12-29T00:00:00Z","state":"pre","home":"CAR","away":"TBL"},{"start":"2026-12-29T00:00:00Z","state":"pre","home":"WPG","away":"SJS"},{"start":"2026-12-29T02:30:00Z","state":"pre","home":"VAN","away":"LAK"}],
+"games":[{"start":"2026-12-28T19:00:00Z","state":"in","home":"MIN","away":"VGK"},{"start":"2026-12-29T00:00:00Z","state":"pre","home":"BUF","away":"DET"},{"start":"2026-12-29T00:00:00Z","state":"pre","home":"FLA","away":"NSH"},{"start":"2026-12-29T00:00:00Z","state":"pre","home":"WSH","away":"EDM"},{"start":"2026-12-29T00:00:00Z","state":"pre","home":"CAR","away":"TBL"},{"start":"2026-12-29T00:00:00Z","state":"pre","home":"WPG","away":"SJS"},{"start":"2026-12-29T02:30:00Z","state":"pre","home":"VAN","away":"LAK"}],
 "next":null,
 "cards":594
 },
@@ -11,6 +11,6 @@
 "date":"2026-12-28",
 "games":[{"start":"2026-12-29T00:30Z","state":"pre","home":"TOR","away":"NOP"},{"start":"2026-12-29T01:00Z","state":"pre","home":"BOS","away":"CLE"},{"start":"2026-12-29T02:00Z","state":"pre","home":"PHX","away":"GSW"},{"start":"2026-12-29T03:30Z","state":"pre","home":"DEN","away":"MIN"}],
 "next":null,
-"cards":509
+"cards":489
 }
 }
