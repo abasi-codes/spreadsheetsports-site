@@ -1,5 +1,15 @@
 [
  {
+  "id": "goNocXWGfuA",
+  "title": "I Built a Model to Find Out Why the Leafs Coach Jim Hiller Just Got Fired Twice in 1 Year",
+  "kind": "Model",
+  "sport": "hockey",
+  "date": "2026-12-29",
+  "publishAt": "2026-12-29T01:36:44Z",
+  "blurb": "Jim Hiller got fired by the Los Angeles Kings on March 1st, and then by the Toronto Maple Leafs on December 27th. That's 2 firings in 301 days.",
+  "auto": true
+ },
+ {
   "id": "OJx8SKeBGpY",
   "title": "I Built a Model to Find Out If Matthews Has Given Up on the Leafs",
   "kind": "Model",
