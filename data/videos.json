@@ -1,5 +1,14 @@
 [
  {
+  "id": "R3Xhvspsbko",
+  "title": "I Built a Model to Find the Most Overpaid Player in the NBA",
+  "kind": "Model",
+  "date": "2026-12-29",
+  "publishAt": "2026-12-29T18:13:22Z",
+  "blurb": "Paul George makes $54 million a year, and 2 different writers called it the NBA's worst contract before this season.",
+  "auto": true
+ },
+ {
   "id": "goNocXWGfuA",
   "title": "I Built a Model to Find Out Why the Leafs Coach Jim Hiller Just Got Fired Twice in 1 Year",
   "kind": "Model",
