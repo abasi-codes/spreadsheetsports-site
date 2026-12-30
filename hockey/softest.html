@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSBYLFEM9T"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSBYLFEM9T');</script>
+<title>Softest Player in the NHL: I Built a Model, All 342 Forwards · Spreadsheet Sports</title>
+<meta name="description" content="Artemi Panarin is the softest player in the NHL by hits, blocks and shots from in front, even adjusted for his job. Search all 342 forwards in my model.">
+<link rel="canonical" href="https://spreadsheetsports.com/hockey/softest.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spreadsheet Sports">
+<meta property="og:title" content="Softest Player in the NHL: I Built a Model, All 342 Forwards · Spreadsheet Sports">
+<meta property="og:description" content="Artemi Panarin is the softest player in the NHL by hits, blocks and shots from in front, even adjusted for his job. Search all 342 forwards in my model.">
+<meta property="og:url" content="https://spreadsheetsports.com/hockey/softest.html">
+<meta property="og:image" content="https://spreadsheetsports.com/assets/img/og-hockey.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://spreadsheetsports.com/assets/img/og-hockey.png">
+<meta name="theme-color" content="#08090b">
+<link rel="icon" href="/assets/img/logo-hockey.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=43">
+<script src="/assets/js/site.js?v=42" defer></script>
+<style>
+.sf-hero { padding-top: 44px; }
+.sf-hero h1 { font-size: clamp(36px, 5.4vw, 68px); }
+.sf-hero .lead { margin-top: 30px; }
+.sf-find { max-width: 720px; margin: 22px 0 0; }
+.sf-find .quick { justify-content: flex-start; }
+.lz-def { max-width: 720px; font-size: 15px; margin: 22px 0 0; }
+.lz-rank { font: 400 34px/1 var(--display); margin: 8px 0 4px; }
+.lz-more { display: grid; gap: 14px; }
+a.sf-why { color: var(--yellow); text-decoration: underline; text-underline-offset: 2px; }
+.quick a.sf-why { color: var(--text); text-decoration: none; }
+#card:not(:empty) { margin-top: 22px; max-width: 720px; scroll-margin-top: 84px; }
+.sf-top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 18px; align-items: center; }
+.sf-big { font: 400 54px/1 var(--display); color: var(--yellow); }
+.sf-big small { display: block; font: 600 12px var(--mono); color: var(--dim); margin-top: 4px; }
+.sf-top h2 { margin: 0; font-size: 26px; line-height: 1.15; }
+.sf-top p { margin: 4px 0 0; font-size: 13px; }
+.sf-say { margin: 16px 0 14px; font-size: 16px; }
+.sf-parts { width: 100%; }
+.sf-parts th { cursor: default; position: static; }
+.sf-parts td:first-child { white-space: normal; }
+.sf-parts td small { display: block; color: var(--dim); font-size: 12px; margin-top: 2px; }
+.sf-foot { margin: 14px 0 0; font-size: 13px; }
+#rows .lz-meta { white-space: nowrap; }
+#rows th { white-space: normal; vertical-align: bottom; line-height: 1.35; }
+#rows th, #rows td { padding-left: 11px; padding-right: 11px; }
+@media (max-width: 560px) { #rows .lz-meta { display: block; font-size: 11px; margin-top: 2px; }
+  #card .card { padding: 16px; } .sf-big { font-size: 42px; } .sf-top h2 { font-size: 21px; }
+  .sf-parts th, .sf-parts td { padding: 10px 7px; } .sf-parts th { font-size: 9.5px; letter-spacing: .04em; white-space: normal; }
+  .sf-hero { padding-top: 28px; } .sf-hero h1 br { display: none; }
+  .ub-row { grid-template-columns: 22px minmax(0, 1fr) 46px 50px 56px; gap: 6px; } .ub-gap { font-size: 20px; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="page-hero sf-hero">
+    <div class="wrap">
+      <span class="eyebrow">Softest model · NHL forwards</span>
+      <h1 class="display">I built a model to find the <br><span class="hl">softest player</span> in the NHL</h1>
+      <p class="lead">It's Artemi Panarin. Look up any of the 342 forwards to see where he ranks and why.</p>
+      <div class="sf-find"><div id="find"></div><nav class="quick" aria-label="Popular players"><span>Popular</span><a class="sf-why" href="#Artemi-Panarin">Panarin</a><a class="sf-why" href="#Connor-McDavid">McDavid</a><a class="sf-why" href="#Auston-Matthews">Matthews</a><a class="sf-why" href="#William-Nylander">Nylander</a><a class="sf-why" href="#Elias-Pettersson">Pettersson</a><a class="sf-why" href="#Mitch-Marner">Marner</a></nav></div>
+      <div id="card" aria-live="polite"></div>
+      <p class="muted lz-def">"Soft" here is only a playing style: how often he throws a hit, takes a hit, blocks a shot and shoots from right in front of the net, compared with what his job asks for. It says nothing about anyone's courage, character or health.</p>
+      <div class="meta-row"><span><b>342</b> forwards ranked</span><span><b>3</b> seasons, since October 2024</span><span>Games through <b>December 28, 2026</b></span></div>
+    </div>
+  </section>
+  <section style="padding-top:16px">
+    <div class="wrap grid g2" style="align-items:start">
+      <div class="card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap"><span class="card-label">The 10 softest</span><span class="tag red">Final model · version 6</span></div>
+        <div class="ub-row"><span class="ub-n">1</span><span class="ub-name"><a href="/hockey/players/artemi-panarin/">Artemi Panarin</a><small>L · LAK · <a class="sf-why" href="#Artemi-Panarin">why?</a></small></span><span class="ub-r"><b>11%</b><small>he hits</small></span><span class="ub-r"><b>41%</b><small>job asks</small></span><span class="ub-gap">+3.33</span></div><div class="ub-row"><span class="ub-n">2</span><span class="ub-name"><a href="/hockey/players/teuvo-teravainen/">Teuvo Teravainen</a><small>C · CHI · <a class="sf-why" href="#Teuvo-Teravainen">why?</a></small></span><span class="ub-r"><b>24%</b><small>he hits</small></span><span class="ub-r"><b>137%</b><small>job asks</small></span><span class="ub-gap">+3.11</span></div><div class="ub-row"><span class="ub-n">3</span><span class="ub-name"><a href="/hockey/players/will-smith/">Will Smith</a><small>C · SJS · <a class="sf-why" href="#Will-Smith">why?</a></small></span><span class="ub-r"><b>16%</b><small>he hits</small></span><span class="ub-r"><b>73%</b><small>job asks</small></span><span class="ub-gap">+2.72</span></div><div class="ub-row"><span class="ub-n">4</span><span class="ub-name"><a href="/hockey/players/ryan-mcleod/">Ryan McLeod</a><small>C · NYR · <a class="sf-why" href="#Ryan-McLeod">why?</a></small></span><span class="ub-r"><b>18%</b><small>he hits</small></span><span class="ub-r"><b>99%</b><small>job asks</small></span><span class="ub-gap">+2.70</span></div><div class="ub-row"><span class="ub-n">5</span><span class="ub-name"><a href="/hockey/players/chandler-stephenson/">Chandler Stephenson</a><small>C · SEA · <a class="sf-why" href="#Chandler-Stephenson">why?</a></small></span><span class="ub-r"><b>23%</b><small>he hits</small></span><span class="ub-r"><b>87%</b><small>job asks</small></span><span class="ub-gap">+2.60</span></div><div class="ub-row"><span class="ub-n">6</span><span class="ub-name"><a href="/hockey/players/nikolaj-ehlers/">Nikolaj Ehlers</a><small>L · CAR · <a class="sf-why" href="#Nikolaj-Ehlers">why?</a></small></span><span class="ub-r"><b>24%</b><small>he hits</small></span><span class="ub-r"><b>91%</b><small>job asks</small></span><span class="ub-gap">+2.10</span></div><div class="ub-row"><span class="ub-n">7</span><span class="ub-name"><a href="/hockey/players/victor-olofsson/">Victor Olofsson</a><small>L · VGK · <a class="sf-why" href="#Victor-Olofsson">why?</a></small></span><span class="ub-r"><b>25%</b><small>he hits</small></span><span class="ub-r"><b>118%</b><small>job asks</small></span><span class="ub-gap">+2.10</span></div><div class="ub-row"><span class="ub-n">8</span><span class="ub-name"><a href="/hockey/players/claude-giroux/">Claude Giroux</a><small>R · OTT · <a class="sf-why" href="#Claude-Giroux">why?</a></small></span><span class="ub-r"><b>67%</b><small>he hits</small></span><span class="ub-r"><b>106%</b><small>job asks</small></span><span class="ub-gap">+2.07</span></div><div class="ub-row"><span class="ub-n">9</span><span class="ub-name"><a href="/hockey/players/tyler-toffoli/">Tyler Toffoli</a><small>C · SJS · <a class="sf-why" href="#Tyler-Toffoli">why?</a></small></span><span class="ub-r"><b>47%</b><small>he hits</small></span><span class="ub-r"><b>128%</b><small>job asks</small></span><span class="ub-gap">+1.88</span></div><div class="ub-row"><span class="ub-n">10</span><span class="ub-name"><a href="/hockey/players/yegor-sharangovich/">Yegor Sharangovich</a><small>C · CGY · <a class="sf-why" href="#Yegor-Sharangovich">why?</a></small></span><span class="ub-r"><b>18%</b><small>he hits</small></span><span class="ub-r"><b>95%</b><small>job asks</small></span><span class="ub-gap">+1.87</span></div>
+        <details class="fold-note" style="margin-top:16px"><summary>How to read this</summary><p>Big number = his softness score, in standard deviations. 0 is a normal forward for that job, and higher is softer. "He hits" is how often he throws a hit next to an average forward, so 11% means about 1 hit for every 9. "Job asks" is what the model expects from his job. Tap "why?" for all 4 parts.</p></details>
+      </div>
+      <div class="reveal"><div id="video"></div>
+        <p class="muted" style="font-size:14px;margin:14px 2px 0">Watch the model get built, version by version. More like this: <a href="/hockey/laziest.html">the laziest player in the NHL →</a></p></div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">Every forward</span><h2 class="display" style="margin-top:12px">All 342 forwards, ranked</h2></div>
+        <p class="muted" style="max-width:460px;margin:0">#1 is the softest for his job. Tap a column to sort, or "why?" to see a player's 4 parts.</p></div>
+      <div id="rows"></div>
+      <details class="fold-note" style="margin-top:14px"><summary>How to read this table</summary><p>Score = softness in standard deviations (0 = normal for his job, higher = softer). The 4 middle columns are plain 5-on-5 counts for every 60 minutes since October 2024, before any adjustment. An average forward throws 5.9 hits, takes 4.3, blocks 2.1 shots and takes 2.7 shots from within 15 feet. "Before job" = his rank in version 5, before I adjusted for his job. "This season" = the same model on 2026-27 games only. It is a smaller sample and not the final ranking.</p></details>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap lz-more">
+      <details class="card lb-every"><summary>How the ranking works</summary>
+        <div class="steps" style="margin-top:22px">
+          <div class="step"><div><h3>4 things get counted</h3><p>Hits he throws (35% of the score), hits he takes (15%), shots he blocks (20%), and shots he takes from within 15 feet of the net (30%). Fewer of each means softer.</p></div></div>
+          <div class="step"><div><h3>Only forwards, only 5-on-5</h3><p>To be ranked, a forward needs 1,000 minutes at 5-on-5 since October 2024, and 200 of those have to be this season. 342 forwards have that. 64 more only miss the 200 this season, like Troy Terry and Zach Hyman, so they show up in the search as not ranked. (When I let Terry in as a test, he came 9th and Panarin was still 1st.) This season counts 3 times, 2025-26 counts twice and 2024-25 counts once. Blocks on the penalty kill count too.</p></div></div>
+          <div class="step"><div><h3>The setting is evened out</h3><p>Some arenas count far more hits than others, and you can't hit anybody while your team has the puck. So I adjust for the arena, the score, home ice, puck time and how each team plays.</p></div></div>
+          <div class="step"><div><h3>Then his job</h3><p>The model looks at where he starts his shifts, how much he plays and how many faceoffs he takes. It works out how much contact to expect from that job, and the score is how far he falls short of it.</p></div></div>
+          <div class="step"><div><h3>What the job changes</h3><p>A scorer who starts in the offensive zone gets a break. Connor McDavid goes from 74th to 280th, because the model never expected him to hit much.</p></div></div>
+        </div>
+      </details>
+      <details class="card lb-every"><summary>What it doesn't measure</summary>
+        <ul class="muted" style="margin:18px 0 0;padding-left:18px;line-height:1.7">
+          <li>Courage, character, effort or playing hurt. This is a style of play, in numbers.</li>
+          <li>Puck battles. That data isn't public. John Tortorella, who coached Panarin in Columbus, said in 2019 that he was one of the hardest guys in the league on pucks.</li>
+          <li>Hits a player turned down, and screens in front that never became his own shot.</li>
+          <li>Whether he's good. Panarin had 84 points in 2025-26, and I'd still take him on my team.</li>
+          <li>Defencemen. The final version only ranks forwards, because a defenceman's job is so different. You can still look one up, and you'll see how often he throws a hit (version 1, 538 skaters).</li>
+          <li>Size and age. They aren't part of anybody's job, so they aren't in the final model.</li>
+        </ul>
+      </details>
+      <details class="card lb-every"><summary>Version by version</summary>
+        <p class="muted" style="margin:16px 0 18px">I built the model one version at a time, each fixing a hole in the last one. Panarin's rank at each step.</p>
+        <div class="grid g3" style="gap:12px"><div class="card" style="padding:14px"><span class="card-label">V1 · Hits thrown</span><div class="lz-rank">#7</div><div class="dim" style="font-size:13px">Panarin's rank of 538 · leader: Shea Theodore</div><p class="muted" style="font-size:13px;margin:10px 0 0">The fewest hits for every 60 minutes, all skaters. Defencemen and forwards have different jobs, so from version 2 on I only rank forwards.</p></div><div class="card" style="padding:14px"><span class="card-label">V2 · Puck time</span><div class="lz-rank">#6</div><div class="dim" style="font-size:13px">Panarin's rank of 342 · leader: Jack Hughes</div><p class="muted" style="font-size:13px;margin:10px 0 0">You can only hit the guy who has the puck. This one is 5-on-5 only and gives a break to players whose team has the puck a lot.</p></div><div class="card" style="padding:14px"><span class="card-label">V3 · The arena</span><div class="lz-rank">#3</div><div class="dim" style="font-size:13px">Panarin's rank of 342 · leader: Jack Hughes</div><p class="muted" style="font-size:13px;margin:10px 0 0">Every arena's scorer counts hits differently. This adjusts for the arena, the score, home ice and how each team plays.</p></div><div class="card" style="padding:14px"><span class="card-label">V4 · Both sides</span><div class="lz-rank">#1</div><div class="dim" style="font-size:13px">Panarin's rank of 342 · leader: Artemi Panarin</div><p class="muted" style="font-size:13px;margin:10px 0 0">Adds the hits he takes and the shots he blocks.</p></div><div class="card" style="padding:14px"><span class="card-label">V5 · The net</span><div class="lz-rank">#1</div><div class="dim" style="font-size:13px">Panarin's rank of 342 · leader: Artemi Panarin</div><p class="muted" style="font-size:13px;margin:10px 0 0">Adds shots from within 15 feet of the net.</p></div><div class="card" style="padding:14px"><span class="card-label">V6 · His job</span><div class="lz-rank">#1</div><div class="dim" style="font-size:13px">Panarin's rank of 342 · leader: Artemi Panarin</div><p class="muted" style="font-size:13px;margin:10px 0 0">Compares him with what his job asks: where he starts his shifts, how much he plays and how many faceoffs he takes. Penalty kill blocks count too.</p></div></div>
+      </details>
+      <details class="card lb-every"><summary>How sure is it about Panarin?</summary>
+        <div class="grid g2" style="margin-top:22px;align-items:start">
+          <div class="card"><span class="card-label">1,000 replays</span><p class="muted" style="margin:10px 0 0">I shuffled the games and changed how much each part counts, 1,000 times. Panarin was 1st in 70% of them and Teuvo Teravainen was 1st in 23%. He's the clear favourite, not a lock.</p></div>
+          <div class="card"><span class="card-label">16 other sets of rules</span><p class="muted" style="margin:10px 0 0">Panarin was 1st in 13, Teravainen in 2 and Will Smith in 1. Panarin was also 1st in each of the 3 seasons on its own, at home and on the road.</p></div>
+          <div class="card"><span class="card-label">What he does and what his job asks</span><p class="muted" style="margin:10px 0 0">The model expected 41% of an average forward's hits, and he threw 11%. It expected 68% of the blocks, and he had 28%.</p></div>
+          <div class="card"><span class="card-label">One choice to know about</span><p class="muted" style="margin:10px 0 0">An earlier try at version 6 also used size and age, and Teravainen came out 1st. I took them out after I'd seen the names. With both put back into the final version, Panarin is still 1st, but only just (3.09 to 3.07).</p></div>
+        </div>
+      </details>
+      <details class="card lb-every"><summary>Is it bad to be soft?</summary>
+        <p class="muted" style="margin:16px 0 0;max-width:760px">Not really. I looked at almost 3,300 forward seasons since 2016, using hits and blocks only. The softest fifth scored about 2.5 points for every 60 minutes, and the least soft fifth scored about 1.6. They didn't stay healthier once I compared players with the same ice time and scoring.</p>
+      </details>
+      <p class="dim" style="font-size:13px;margin:6px 2px 0">Source: NHL play-by-play and shift reports. Every game from October 2024 through December 28, 2026. Team = his latest team.</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="section-head"><div><span class="eyebrow">More models</span><h2 class="display" style="margin-top:12px">Keep digging</h2></div></div>
+      <div class="grid g4">
+        <a class="card reveal" href="/hockey/laziest.html" style="display:block"><span class="card-label">Laziest player</span><h3 style="margin:10px 0 6px">Who skates the least →</h3><p class="muted" style="margin:0">NHL tracking data on who skates least for his role.</p></a>
+        <a class="card reveal" href="/hockey/hardest-working.html" style="display:block"><span class="card-label">Hardest-working player</span><h3 style="margin:10px 0 6px">Who skates the most →</h3><p class="muted" style="margin:0">The same tracking data, ranked from the top.</p></a>
+        <a class="card reveal" href="/hockey/overrated.html" style="display:block"><span class="card-label">Most overrated</span><h3 style="margin:10px 0 6px">The experts vs the data →</h3><p class="muted" style="margin:0">Which players the experts rank far higher than what they did on the ice, on every team.</p></a>
+        <a class="card reveal" href="/hockey/leaders/hits-per-60/" style="display:block"><span class="card-label">Hits leaders</span><h3 style="margin:10px 0 6px">Who hits the most →</h3><p class="muted" style="margin:0">Every skater's hits for every 60 minutes, sortable.</p></a>
+      </div>
+    </div>
+  </section>
+  <section id="newsletter"><div class="wrap"><div class="card news reveal">
+    <div><span class="eyebrow">The newsletter</span><h2 class="display" style="margin:12px 0 10px">The numbers that didn't make the video</h2>
+      <p class="muted" style="margin:0 0 16px">Extra charts, cut segments and tracker updates between videos. Free.</p>
+      <a class="btn red" id="sub-page" href="https://www.youtube.com/@spreadsheetsportshockey?sub_confirmation=1" target="_blank" rel="noopener">▶&nbsp; Subscribe on YouTube</a></div>
+    <div id="nl-page"></div></div></div></section>
+</main>
+<script src="/assets/js/hockey-softest.js?v=1" defer></script>
+</body>
+</html>

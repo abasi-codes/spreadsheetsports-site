@@ -60,8 +60,9 @@ const SS = (() => {
        ["/hockey/unluckiest.html", "Unluckiest player ever", "The careers the bounces went against"],
        ["/hockey/unluckiest-team.html", "Unluckiest team ever", "Which franchise luck robbed the most"],
        ["/hockey/luckiest.html", "Luckiest player ever", "The most Cups a career didn't earn"],
-       // the team-facing consulting page never shows the "laziest" wording, not even in the menu
-       ...(location.pathname.startsWith("/hockey/consulting") ? [] : [["/hockey/laziest.html", "Laziest player", "Who skates least for his role, all 351 forwards"]]),
+       // the team-facing consulting page never shows the "laziest" or "softest" wording, not even in the menu
+       ...(location.pathname.startsWith("/hockey/consulting") ? [] : [["/hockey/laziest.html", "Laziest player", "Who skates least for his role, all 351 forwards"],
+         ["/hockey/softest.html", "Softest player", "Who plays the least physical style for his job, all 342 forwards"]]),
        ["/hockey/hardest-working.html", "Hardest-working player", "Who skates most for his role, all 349 forwards"]]
     : [["/models/mvp.html", "MVP tracker", "2027 MVP odds for every projected starter"],
        ["/models/title.html", "Title odds", "All 30 teams, 10,000 simulated seasons"],

@@ -1,5 +1,15 @@
 [
  {
+  "id": "kzwa_mmBdEU",
+  "title": "I Built a Model to Find the Softest Player in the NHL",
+  "kind": "Model",
+  "sport": "hockey",
+  "date": "2026-12-30",
+  "publishAt": "2026-12-30T16:10:40Z",
+  "blurb": "Almost 197,000 hits since the fall of 2023, and an answer I really didn't want. Look up any forward to see where he ranks.",
+  "page": "/hockey/softest.html"
+ },
+ {
   "id": "cbvOpdLcUFM",
   "title": "Why the Warriors' New Super Team Can Win It All (Film & Stats Breakdown)",
   "kind": "Film Breakdown",
