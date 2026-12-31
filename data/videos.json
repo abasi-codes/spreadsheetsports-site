@@ -1,5 +1,15 @@
 [
  {
+  "id": "yc5L_ppGVik",
+  "title": "NHL MVP Kucherov Suspended. I Built a Model to See Where He Lands.",
+  "kind": "Model",
+  "sport": "hockey",
+  "date": "2026-12-31",
+  "publishAt": "2026-12-31T17:35:26Z",
+  "blurb": "The Tampa Bay Lightning suspended Nikita Kucherov without pay, 6 months after he won MVP.",
+  "auto": true
+ },
+ {
   "id": "kzwa_mmBdEU",
   "title": "I Built a Model to Find the Softest Player in the NHL",
   "kind": "Model",
