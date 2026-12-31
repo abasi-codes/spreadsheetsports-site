@@ -1,5 +1,14 @@
 [
  {
+  "id": "4NDeprdt97Y",
+  "title": "I Built a Model to Rank All 30 NBA Teams",
+  "kind": "Model",
+  "date": "2026-12-31",
+  "publishAt": "2026-12-31T18:41:56Z",
+  "blurb": "The Philadelphia 76ers are 22-12, and they've been outscored this season.",
+  "auto": true
+ },
+ {
   "id": "yc5L_ppGVik",
   "title": "NHL MVP Kucherov Suspended. I Built a Model to See Where He Lands.",
   "kind": "Model",
