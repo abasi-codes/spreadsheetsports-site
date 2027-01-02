@@ -1,8 +1,8 @@
 {
-"updated":"2027-01-02T02:38:04Z",
-"hash":"abdbeb93c4d85598",
+"updated":"2027-01-02T17:04:52Z",
+"hash":"b2b84482d1a2fee2",
 "season":"2026-27",
-"date":"2027-01-01",
+"date":"2027-01-02",
 "teams":[
 {"t":"CAR","name":"Carolina Hurricanes","short":"Hurricanes","conf":"Eastern","div":"Metropolitan","divseq":1,"confseq":1,"wc":0,"gp":40,"w":31,"l":6,"otl":3,"pts":65,"pp":0.812,"gf":169,"ga":88,"diff":81,"l10":"8-2-0","strk":"W4"},
 {"t":"EDM","name":"Edmonton Oilers","short":"Oilers","conf":"Western","div":"Pacific","divseq":1,"confseq":1,"wc":0,"gp":42,"w":29,"l":9,"otl":4,"pts":62,"pp":0.738,"gf":151,"ga":113,"diff":38,"l10":"8-2-0","strk":"W1"},
