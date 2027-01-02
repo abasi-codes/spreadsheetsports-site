@@ -1,6 +1,6 @@
 {
-"updated":"2027-01-02T02:38:04Z",
-"hash":"f4ae4d2303f15d67",
+"updated":"2027-01-02T05:51:05Z",
+"hash":"c05401266511f563",
 "nhl":{
 "date":"2027-01-01",
 "games":[{"start":"2027-01-01T19:00:00Z","state":"post","home":"NSH","away":"FLA"},{"start":"2027-01-01T20:00:00Z","state":"post","home":"CHI","away":"BOS"},{"start":"2027-01-01T21:00:00Z","state":"post","home":"ANA","away":"NJD"},{"start":"2027-01-01T21:00:00Z","state":"post","home":"SJS","away":"PHI"},{"start":"2027-01-01T23:00:00Z","state":"post","home":"PIT","away":"MIN"}],
@@ -9,7 +9,7 @@
 },
 "nba":{
 "date":"2027-01-01",
-"games":[{"start":"2027-01-01T22:00Z","state":"post","home":"WAS","away":"SAS"},{"start":"2027-01-02T00:30Z","state":"in","home":"DET","away":"ORL"},{"start":"2027-01-02T00:30Z","state":"in","home":"TOR","away":"LAC"},{"start":"2027-01-02T01:00Z","state":"in","home":"MIL","away":"PHI"},{"start":"2027-01-02T01:30Z","state":"in","home":"HOU","away":"DAL"},{"start":"2027-01-02T02:30Z","state":"pre","home":"UTA","away":"BOS"}],
+"games":[{"start":"2027-01-01T22:00Z","state":"post","home":"WAS","away":"SAS"},{"start":"2027-01-02T00:30Z","state":"post","home":"DET","away":"ORL"},{"start":"2027-01-02T00:30Z","state":"post","home":"TOR","away":"LAC"},{"start":"2027-01-02T01:00Z","state":"post","home":"MIL","away":"PHI"},{"start":"2027-01-02T01:30Z","state":"post","home":"HOU","away":"DAL"},{"start":"2027-01-02T02:30Z","state":"post","home":"UTA","away":"BOS"}],
 "next":null,
 "cards":684
 }
